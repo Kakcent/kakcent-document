@@ -1,0 +1,226 @@
+# Design system — កាក់សេន (Kaksen)
+
+**Status:** In force for all UI code. The palette comes from the approved logo
+(`brand-identity.md`). A future rebrand changes only the token values in
+`src/app/globals.css`, never the component code.
+
+**Source of truth:** `src/app/globals.css` (tokens) and `src/components/` (components).
+This file explains how to use them. If the two disagree, the code is right and this
+file needs a fix.
+
+## 1. Principles
+
+1. **Tokens, not values.** Components use semantic classes (`bg-card`, `text-muted-foreground`,
+   `text-expense`). No hex codes, no Tailwind palette colours (`text-red-500`), no
+   arbitrary sizes (`text-[11px]`) in feature code.
+2. **Khmer first.** Every screen must read well in Khmer: taller line height, no
+   negative letter spacing, no uppercase styling on Khmer text, room for labels that
+   are longer than their English version.
+3. **Phone first.** Layouts start at 360px wide with a bottom tab bar and grow into
+   the sidebar layout at `md`. Touch targets are at least 44px tall on phones.
+4. **Money is exact and calm.** Amounts use `MoneyText`, tabular digits, and colour
+   only when direction matters (income / expense). Currencies are never mixed in one
+   total.
+5. **Both themes always.** Every token has a light and a dark value. Never style
+   for one theme only.
+
+## 2. Colour tokens
+
+Use the Tailwind class built from the token name: `bg-primary`, `text-primary-foreground`,
+`border-border`, `ring-ring`.
+
+### Surfaces and text
+
+| Token                            | Use for                                            |
+| -------------------------------- | -------------------------------------------------- |
+| `background` / `foreground`      | Page background and default text                   |
+| `card` / `card-foreground`       | Cards and raised panels                            |
+| `popover` / `popover-foreground` | Menus, selects, dialogs, sheets                    |
+| `muted` / `muted-foreground`     | Quiet backgrounds; secondary text, hints, metadata |
+| `border`, `input`, `ring`        | Dividers, form control borders, focus ring         |
+| `sidebar-*`                      | Sidebar only                                       |
+
+### Brand and actions
+
+| Token                                      | Use for                                                                                                                                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `primary` / `primary-foreground`           | The one main action per view; active nav item; links                                                                                        |
+| `secondary` / `secondary-foreground`       | Supporting actions                                                                                                                          |
+| `accent` / `accent-foreground`             | Soft highlight: icon tiles, hover and selected rows. It is a **background**; pair it with `text-accent-foreground`, never use `text-accent` |
+| `brand-ocean`, `brand-steel`, `brand-cyan` | Logo and illustration only. Do not build UI surfaces with these                                                                             |
+
+Primary is Logo Blue in light mode and Tech Cyan in dark mode, so it keeps contrast on
+both backgrounds. Tech Cyan is too light for text or buttons on a white background;
+in light mode it appears only in charts and the logo.
+
+### Meaning
+
+| Token                 | Use for                                                    |
+| --------------------- | ---------------------------------------------------------- |
+| `income`              | Money in: positive amounts, income totals                  |
+| `expense`             | Money out, when direction needs emphasis                   |
+| `success`             | A completed or healthy state (goal reached, reconciled)    |
+| `warning`             | Needs attention soon: budget near its limit, stale balance |
+| `destructive`         | Errors and irreversible actions (delete, remove user)      |
+| `chart-1` … `chart-5` | Data series, in that order                                 |
+
+Rules:
+
+- Colour is never the only signal. Pair it with a sign (`+` / `−`), an icon or a label.
+- `expense` is not `destructive`. Spending money is normal; deleting data is dangerous.
+- Tinted panels use the token with opacity: `border-warning/40 bg-warning/10`.
+
+## 3. Typography
+
+One family for Khmer and Latin: **Kantumruy Pro** (`font-sans`, also `font-heading`).
+**Geist Mono** (`font-mono`) is for references, IDs and audit data only.
+
+| Role                 | Classes                                                         | Where                                           |
+| -------------------- | --------------------------------------------------------------- | ----------------------------------------------- |
+| Page title           | `font-heading text-xl font-semibold tracking-tight md:text-2xl` | `PageHeader`                                    |
+| Hero amount          | `text-2xl` or `text-3xl font-semibold tabular`                  | Dashboard spendable, account total              |
+| Section / card title | `font-heading text-base font-medium`                            | `CardTitle`, `EmptyState`                       |
+| Body                 | `text-sm`                                                       | Default for almost everything                   |
+| Secondary            | `text-sm text-muted-foreground`                                 | Descriptions                                    |
+| Caption              | `text-xs text-muted-foreground`                                 | Hints, timestamps, field errors                 |
+| Micro                | `text-2xs` (11px)                                               | Tab-bar labels, audit metadata. Nothing smaller |
+
+- Weights: `font-medium` for emphasis, `font-semibold` for titles and totals. No `font-bold`.
+- Khmer text gets `line-height: 1.7` automatically through `:lang(km)`. Do not set a
+  tight `leading-*` on text that can be Khmer, and do not apply `uppercase` or
+  `tracking-*` to it.
+- Mark Khmer text inside an English screen with `lang="km"`.
+
+## 4. Spacing and layout
+
+Tailwind's 4px scale. The steps actually used:
+
+| Step                  | Use                                      |
+| --------------------- | ---------------------------------------- |
+| `gap-1` / `gap-1.5`   | Icon to label, inside a control          |
+| `gap-2`               | Items in a row (buttons, chips)          |
+| `gap-3` / `space-y-3` | Rows in a list, fields in a compact form |
+| `space-y-4`           | Fields in a form, content inside a card  |
+| `space-y-6`           | Sections of a page                       |
+
+- Page container: `mx-auto w-full max-w-5xl px-4 md:px-6` (set once in the app layout;
+  pages do not add their own outer padding).
+- Cards own their padding through `--card-spacing` (16px, or 12px with `size="sm"`).
+- Breakpoints: design for phone, then `sm` (640) for two-column forms, `md` (768) for
+  the sidebar layout. Avoid `lg` and up unless a table truly needs it.
+- Fixed bars respect the device edges with `pb-safe` / `pt-safe`. Page content keeps
+  `pb-24` on phones so the tab bar never covers the last row.
+
+## 5. Shape, elevation and motion
+
+| Token                          | Value  | Use                          |
+| ------------------------------ | ------ | ---------------------------- |
+| `rounded-md`                   | 9.6px  | Small controls, menu items   |
+| `rounded-lg`                   | 12px   | Buttons, inputs, icon tiles  |
+| `rounded-xl`                   | 16.8px | Cards, dialogs, empty states |
+| `rounded-full` / `rounded-4xl` | pill   | Avatars, badges              |
+
+All radii derive from `--radius` (0.75rem); change that one value to restyle the app.
+
+- **Elevation:** cards are flat with a hairline (`ring-1 ring-foreground/10`), not a
+  shadow. Shadows are for things that float above the page: `shadow-md` for menus and
+  popovers, `shadow-lg` for dialogs and sheets.
+- **Motion:** `duration-100` for hover and press, `duration-200` for overlays entering,
+  with `ease-standard`. Animate opacity and transform only. Reduced-motion preference is
+  honoured globally; do not add motion that carries meaning on its own.
+- **Focus:** every interactive element shows the `ring-ring/50` focus ring. Never remove
+  an outline without replacing it.
+
+## 6. Components
+
+Three levels. Reach for the lowest one that fits before writing a new one.
+
+### Primitives — `src/components/ui/`
+
+shadcn/ui (style `base-nova`, on Base UI). Add new ones with `npx shadcn add <name>`;
+do not hand-write a primitive that shadcn provides, and do not put app or domain logic
+in this folder.
+
+Available: `alert-dialog`, `badge`, `button`, `card`, `dialog`, `dropdown-menu`, `input`,
+`label`, `select`, `separator`, `sheet`, `sidebar`, `skeleton`, `sonner`, `tabs`, `tooltip`.
+
+**Button**
+
+| Variant       | Use when                                   |
+| ------------- | ------------------------------------------ |
+| `default`     | The single main action of a view or dialog |
+| `outline`     | Secondary actions next to a main one       |
+| `secondary`   | A filled but quiet action                  |
+| `ghost`       | Toolbar and icon buttons                   |
+| `destructive` | Delete, remove, sign out everywhere        |
+| `link`        | Inline navigation inside text              |
+
+Sizes `xs`, `sm`, `default`, `lg` and the matching `icon-*`. Use `lg` (36px) or taller for
+primary actions on phone forms. Icon-only buttons need an `aria-label`. Links that look
+like buttons use `render={<Link href="…" />}`.
+
+### App components — `src/components/`
+
+| Component                  | Folder   | Use                                                       |
+| -------------------------- | -------- | --------------------------------------------------------- |
+| `PageHeader`               | `shell/` | Title, description and actions at the top of every page   |
+| `EmptyState`               | `shell/` | A list with nothing in it: icon, one sentence, one action |
+| `Field`                    | `forms/` | Label + control + hint or error for every form control    |
+| `SubmitButton`             | `forms/` | Submit with pending state                                 |
+| `NativeSelect`, `Textarea` | `forms/` | Form controls styled to match `Input`                     |
+| `MoneyText`                | `money/` | **Every** amount shown to the user                        |
+| `BrandMark`, `BrandLockup` | `brand/` | Logo                                                      |
+| `VoiceInput`               | `voice/` | Speech-to-text button with its privacy note               |
+
+### Feature components — `src/features/<feature>/components/`
+
+Screens and domain widgets (`AccountCard`, `EntryForm`, `SpendableCard`). They compose
+the two levels above and are not shared across features. If two features need the same
+widget, move it down into `src/components/`.
+
+## 7. Patterns
+
+- **Page:** `PageHeader`, then sections separated by `space-y-6`. Data sections sit in a
+  `Suspense` boundary with a `Skeleton` that matches the final height.
+- **List row:** icon tile (`size-9 rounded-lg bg-accent text-accent-foreground`), title
+  and caption on the left, `MoneyText` on the right.
+- **Forms:** one column on phones. Validate with the feature's Zod schema; show field
+  errors through `Field`, and action failures as a toast translated from the error code
+  (`useActionErrorMessage`). Buttons stay enabled; the submit shows pending state.
+- **Create / edit:** `Dialog` on desktop-sized content, `Sheet` for longer flows on
+  phones. Destructive confirmation always uses `AlertDialog` and names what is deleted.
+- **Feedback:** `sonner` toast for the result of an action; an inline tinted panel for a
+  condition that persists (stale balance, offline, budget warning).
+- **Loading and empty:** every list has a skeleton and an `EmptyState`. Never show a
+  zero balance as a stand-in for "failed to load".
+- **Copy:** all text comes from `messages/en.json` and `messages/km.json`. No string
+  literals in components; both languages are added in the same change.
+
+## 8. Accessibility baseline
+
+- Text contrast at least 4.5:1 (3:1 for large text and icons) in both themes.
+- Everything works with the keyboard; dialogs trap and return focus (Base UI does this,
+  so use the primitives).
+- Inputs have a visible `Label`; errors use `role="alert"` (built into `Field`).
+- Decorative icons get `aria-hidden="true"`.
+- `html lang` follows the locale so screen readers pick the right voice.
+
+## 9. Changing the system
+
+- **New colour or size:** add a token in `globals.css` (light and dark), map it in
+  `@theme inline`, document it here. Do not add a one-off value in a component.
+- **New shared component:** build it in the feature first; move it to `src/components/`
+  when a second feature needs it.
+- **Rebrand:** edit the `:root` and `.dark` blocks only, then update the three hex
+  values that cannot read CSS variables: `themeColor` in `src/app/[locale]/layout.tsx`,
+  and `theme_color` / `background_color` in `src/app/manifest.ts`.
+
+## 10. Relation to Finora
+
+Kaksen keeps Finora's visual direction (deep blue with a cyan accent, slate-tinted
+neutrals, phone-first cards) but not its implementation. Finora used raw `brand-*` /
+`accent-*` colour scales directly in pages; Kaksen uses semantic tokens so themes and a
+future rebrand need no component changes. Finora utilities carried over as tokens or
+utilities here: safe-area padding, hidden scrollbars for swipe rows, tabular digits and
+print styling. Not carried over: the 10-step colour scales, the `mobile-carousel` /
+`mobile-sheet` override classes, and custom scrollbar styling.

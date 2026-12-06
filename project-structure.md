@@ -1,0 +1,99 @@
+# Project structure
+
+**Status:** Describes the repository as built. The import rules below are enforced by
+ESLint (`eslint.config.mjs`), so `npm run lint` fails when a layer is crossed.
+
+## Layout
+
+```
+kaksen/
+├── src/
+│   ├── app/                      Routes only: pages, layouts, route handlers
+│   │   ├── [locale]/(auth)/      Sign-in, sign-up, password reset
+│   │   ├── [locale]/(app)/       Signed-in product pages
+│   │   ├── [locale]/(admin)/     Admin site
+│   │   └── api/                  Route handlers (auth callback, export, jobs)
+│   ├── features/<feature>/       One folder per business capability
+│   ├── components/
+│   │   ├── ui/                   shadcn primitives (generated, generic)
+│   │   ├── forms/ money/ brand/ voice/ pwa/ charts/   Shared app components
+│   │   └── shell/                App frame: sidebar, header, tab bar, page header
+│   ├── lib/                      Framework-free helpers and infrastructure
+│   │   ├── supabase/             Clients and database types
+│   │   ├── auth/                 Session and admin guards
+│   │   └── money/                Exact money arithmetic and formatting
+│   ├── i18n/                     next-intl routing and request config
+│   ├── hooks/                    Generic React hooks
+│   └── proxy.ts                  Locale routing and session refresh
+├── messages/                     en.json and km.json (kept in step by a test)
+├── supabase/
+│   ├── migrations/               Forward-only SQL migrations
+│   └── tests/                    pgTAP: RLS and ledger invariants
+├── tests/
+│   ├── unit/                     Cross-cutting unit tests
+│   └── e2e/                      Playwright
+├── scripts/                      Build and job scripts
+└── docs/
+```
+
+## Dependency rule
+
+Imports point one way:
+
+```
+app  ->  features  ->  components  ->  lib / i18n / hooks
+```
+
+- `lib`, `i18n`, `hooks` and `components` never import from `features` or `app`.
+- `features` never import from `app`.
+- `components/ui` stays generic: no shell, money or Supabase imports.
+- `components/shell` is the one exception. It is the application frame, so it may
+  compose features (profile, sign-out, offline state).
+
+A feature may import another feature's **non-UI** modules (`queries`, `schemas`, pure
+logic), for example the dashboard reading account balances. It should not import
+another feature's `components/`. When two features need the same widget, move it to
+`src/components/`.
+
+## Inside a feature
+
+```
+features/<feature>/
+├── schemas.ts        Zod input schemas and their inferred types
+├── queries.ts        Server-only reads (`import "server-only"`, wrapped in `cache`)
+├── actions.ts        Server Actions ("use server"): authorize, validate, write, revalidate
+├── <logic>.ts        Pure domain logic, with <logic>.test.ts beside it
+└── components/       Server and client components for this feature
+```
+
+Conventions:
+
+- A page in `app/` is thin: read params, render a feature component inside `Suspense`.
+- Every action re-checks the session, parses input with the feature schema and returns
+  `ActionResult` from `lib/actions.ts` (an error **code**, translated on the client).
+- Queries throw on database errors; they never return a fake empty or zero result.
+- Money is integer minor units end to end; only `lib/money` formats or converts it.
+- Calculations that matter (spendable, schedules, forecasts, parsers) are pure functions
+  with unit tests, not code inside components.
+- Split a file when it passes roughly 300 lines or mixes two jobs.
+
+## Adding a feature
+
+1. Migration in `supabase/migrations/` with RLS, plus a pgTAP test.
+2. `npm run db:types` to regenerate `src/lib/supabase/database.types.ts`.
+3. `features/<name>/` with `schemas.ts`, `queries.ts`, `actions.ts`, `components/`.
+4. Route in `src/app/[locale]/(app)/<name>/page.tsx` and a nav entry in
+   `components/shell/nav-items.ts`.
+5. Messages in both `messages/en.json` and `messages/km.json`.
+6. UI built from `docs/design-system.md`.
+
+## Known debt
+
+- `src/lib/supabase/product.types.ts` hand-declares the tables and functions added after
+  the first migrations, and `database.types.ts` was edited to merge it in. Running
+  `npm run db:types` today would overwrite that edit. Regenerate from the local stack
+  (needs Docker), delete `product.types.ts`, and keep only the RPC JSON payload types.
+- `offline` and `transactions` import each other (`offline/queue.ts` calls the record
+  action, the entry forms call `recordOrQueue`). The queue rules in
+  `offline/queue-core.ts` already receive the send function as a parameter; only the
+  browser wiring in `queue.ts` still imports the action directly.

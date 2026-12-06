@@ -1,0 +1,154 @@
+# Decision log
+
+Architecture and product decisions (ADRs). The table gives the current state; the
+sections below hold the reasoning for the decisions that needed one.
+
+**Statuses.** _Accepted_: decided, and the code follows it. _Paused_: deliberately on
+hold. _Open_: not decided. A new decision gets the next number and is added in the same
+pull request as the code that implements it. Decisions are not deleted; a replaced one is
+marked _Superseded by ADR-nnn_.
+
+Last reviewed against the code: 2026-12-06.
+
+| ID      | Topic                                     | Decision                                                                                                                                                                                                                          | Status                                                                         | Still open                                                                                             |
+| ------- | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| ADR-001 | Application architecture                  | Next.js 16 full-stack modular monolith on Supabase; no separate backend service.                                                                                                                                                  | Accepted, implemented                                                          | Hosting plan and scheduler (see ADR-006)                                                               |
+| ADR-002 | Auth and isolation                        | Supabase Auth, authorization re-checked on the server, Row Level Security on every user table.                                                                                                                                    | Accepted, implemented for email and password, account deletion and data export | Google sign-in is coded and switched off until it is verified ([google-sign-in.md](google-sign-in.md)) |
+| ADR-003 | USD/KHR money                             | Exact integer minor units, explicit rounding, currencies never summed; display estimates from a configured or daily market rate. [Detail](#adr-003-usdkhr-monetary-representation)                                                | Accepted, implemented                                                          | Confirm the market-rate provider (open.er-api.com) and its terms before launch                         |
+| ADR-004 | AI model integration                      | Paused in research by the owner. The assistant is deterministic: a local matcher maps a question to a fixed read intent and application code computes every figure. [Detail](#adr-004-ai-model-integration)                       | Paused                                                                         | Provider, privacy and retention terms, cost, Khmer quality, evaluation method                          |
+| ADR-005 | Offline sync                              | Zero-setup local queue for expense and income, idempotent replay, refused entries kept visible, optional passphrase encryption. [Detail](#adr-005-offline-queue)                                                                  | Accepted (owner), implemented                                                  | Whether transfers should ever queue                                                                    |
+| ADR-006 | Background jobs and notification delivery | Job state in PostgreSQL, one scheduled HTTP worker (`/api/jobs/run`), Web Push with VAPID and email through Resend, each optional. [Detail](#adr-006-background-jobs-and-notification-delivery)                                   | Accepted (owner), implemented; migration not yet applied                       | Scheduler choice per hosting plan; amounts on the lock screen                                          |
+| ADR-007 | Brand system                              | Khmer-first identity. The blue tech pig logo and the palette taken from it were approved by the owner on 2026-12-06 and are in the code as tokens ([brand-identity.md](brand-identity.md), [design-system.md](design-system.md)). | Accepted, implemented                                                          | Font licence check for Kantumruy Pro and Geist Mono; a vector master of the logo (only a PNG exists)   |
+| ADR-008 | Release slicing                           | FR-01 to FR-15 stay in the SRS; delivery is staged ([roadmap.md](roadmap.md)).                                                                                                                                                    | Accepted                                                                       | Which features make the first public release; voice benchmark; FR-15 stays conditional                 |
+| ADR-009 | Cross-currency transfer rates             | Store the rate implied by the two entered amounts. A configured or market rate may be offered as a suggestion only. [Detail](#adr-009-cross-currency-transfer-rates)                                                              | Accepted, implemented                                                          | None                                                                                                   |
+| ADR-010 | Locale routing                            | Locale is a URL prefix (`/km`, `/en`), Khmer default. [Detail](#adr-010-locale-in-the-url)                                                                                                                                        | Accepted, implemented                                                          | None                                                                                                   |
+| ADR-011 | Branch model                              | `main` is production, `develop` is integration, work happens on short-lived branches merged by squash ([CONTRIBUTING.md](../CONTRIBUTING.md)). Replaces the earlier single-branch GitHub Flow proposal.                           | Accepted (owner)                                                               | Branch protection must be switched on in GitHub settings                                               |
+
+## ADR-003: USD/KHR monetary representation
+
+**Context.** FR-04 requires exact arithmetic, preserved original currency, stored conversion rates and explicit rounding. JavaScript floats and PostgreSQL `float` are unsuitable for money.
+
+**Status.** Accepted and implemented. Open before launch: confirm the terms of the market-rate provider.
+
+**Decision (implemented in `src/lib/money` and `supabase/migrations`).**
+
+1. Amounts are stored as `bigint` _minor units_: **USD in cents (2 decimals), KHR in whole riel (0 decimals)**. Sub-riel input is rejected; "100.00 KHR" is accepted as 100.
+2. Every transaction carries its own `currency`, which must equal the account currency (enforced by a database trigger).
+3. **USD and KHR are never summed together in the ledger.** Balances, totals and dashboard figures are reported per currency. The profile's display currency is used only for the labelled estimates described in point 6.
+4. Conversion uses an explicit rate (decimal string, 1 major unit of source = `rate` major units of target), an explicit rounding mode, and **round-half-even (banker's rounding) by default**. Rates are tagged `historical | configured | live | implied`.
+5. Direction is carried by the transaction `kind`; amounts are always positive.
+6. **Display rates (owner decision, implemented in `src/lib/fx`, `src/features/fx` and migration `20261206000040_fx_rates.sql`).** One pair exists, 1 USD = _rate_ KHR, with two sources in priority order:
+   - `configured`: a rate the user sets in Settings (`fx_user_rates`, bounded 1,000 to 20,000).
+   - `live`: the latest daily market rate, fetched server-side by the scheduled worker (`/api/jobs/run`, at most one successful fetch per UTC day, upsert per pair and day into `fx_rates`) from the free, key-less endpoint `https://open.er-api.com/v6/latest/USD` (`rates.KHR`), overridable with `FX_RATE_URL`. The answer is validated with Zod and the same sanity bounds. A market rate older than 3 days is flagged as old; older than 30 days it is not used.
+   - No rate available, or the migration not applied: per-currency totals only, exactly as before.
+
+   A display rate only produces _estimates_ in the display currency (net worth on Accounts and the dashboard, a combined month total in Reports, a combined year of spending in Insights). Every converted figure shows "≈" with the rate, its source and its date, and is computed in exact minor units with `decimal.js` and round-half-even (KHR to USD divides by the rate). Per-currency figures stay primary, the ledger is never converted, and stored transfer rates (`implied`, ADR-009) are untouched.
+
+| Rate tag     | Meaning                                                       | Status                                                                    |
+| ------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `implied`    | Derived from the two amounts of a transfer and stored with it | Implemented (ADR-009)                                                     |
+| `configured` | Set by the user in Settings; wins over `live`                 | Implemented                                                               |
+| `live`       | Daily market rate from the provider                           | Implemented                                                               |
+| `historical` | A past rate applied to a past period                          | Not used: period estimates convert at the current display rate and say so |
+
+**Consequences.** No floating point in storage or totals; formatting is the only place a float appears, derived from the integer. Introducing a third currency requires only a new entry in the currency table and enum, plus a rate pair. The app depends on a third-party endpoint with no service guarantee, so a failed fetch is recorded in the job run, retried at most hourly, and the last stored rate keeps being used (and aged) meanwhile. Estimates of past periods use today's rate, so they move when the rate moves.
+
+## ADR-004: AI model integration
+
+**Status.** Paused. The owner is researching model integration; no model is called by
+the running application in its default configuration.
+
+**Context.** FR-08 and FR-09 describe an assistant and voice features. The fixed rules
+from the SRS are that monetary totals come from deterministic calculations and never from
+model arithmetic, that the assistant only reads data the user is authorized to see, and
+that data sent to a provider is minimized.
+
+**What exists (`src/features/assistant`).**
+
+1. `intent.ts` maps a question in English or Khmer to one of a fixed list of read intents
+   (balance, spending by period or category, comparison, bills, budgets, goals, allowance,
+   affordability, briefing) with keyword rules. No network call.
+2. `answers.ts` and `answers-planning.ts` build the answer from the user’s own rows, read
+   through the normal RLS-protected queries. Every amount is computed in application code.
+3. `provider.ts` can ask an OpenAI model to pick the intent when the local matcher
+   cannot. It is reachable only when `ASSISTANT_EXTERNAL_AI_ENABLED` is exactly `true`,
+   both `OPENAI_*` values are set and the user ticks the consent box for that question
+   (`config.ts`). Only the question text is sent, never ledger data. The flag is off by
+   default and the consent box is hidden while it is off.
+4. Voice uses the browser’s own speech recognition and synthesis
+   (`src/components/voice`); no speech provider is integrated.
+
+**Rules while paused.** Do not add model calls, SDKs or keys. Do not turn the flag on in
+any shared environment. New assistant abilities are added as deterministic intents.
+
+**To resume, decide and record here:** provider and model; what leaves the server and
+how long the provider keeps it; cost ceiling; how answers are evaluated, especially in
+Khmer; failure behaviour when the provider is unavailable.
+
+## ADR-005: Offline queue
+
+**Context.** FR-14 asks for offline capture, a local queue with retry, idempotent synchronisation, conflict visibility and a clear line between pending and confirmed entries. The first implementation only queued after the user created a passphrase-encrypted vault in Settings, and the passphrase had to be re-entered after every reload. In practice nobody set it up, so offline entry did not work when it was needed. The older Finora app queued with no setup.
+
+**Status.** Accepted (owner decision) and implemented.
+
+**Decision (implemented in `src/features/offline`).**
+
+1. **Default, no setup.** For every signed-in user, an expense or income entry that cannot reach the server (device offline, or the request fails at the network level) is saved to IndexedDB (`kaksen-queue-v1`) and sent automatically on app start, when the connection returns, and on "Sync now".
+2. **Idempotent replay.** A queued entry is stored under the idempotency key generated when the form opened and is always sent with it. The server answers a repeat with `duplicate`, which the queue treats as success, so a lost response or two tabs replaying can never record an entry twice.
+3. **Refused entries are parked, not dropped.** `validation`, `not_found` and `conflict` answers mark the entry "needs attention"; it is never retried automatically and stays until the user retries or discards it. Temporary server failures are retried on later runs and parked after 5 attempts. A network failure or a missing session stops the run and leaves entries pending.
+4. **Per user, per device.** Every entry carries the user id. Reads and replays filter on it, and the sync action (`syncQueuedEntryAction`) refuses to write unless the session belongs to that same user, so another account on the same device can neither see nor send them. The queue is not synchronised between devices.
+5. **Sign-out.** Sign-out is held back with a warning while entries are waiting; the user either cancels and syncs, or confirms and the entries are deleted. Sign-out is refused while offline. Account deletion and "Clear offline data" remove everything.
+6. **Optional encryption ("extra protection").** The passphrase vault (AES-GCM, key derived with PBKDF2, key held in memory only) remains as a setting. Turning it on or off moves the queued entries between the two stores, writing to the target before removing from the source, so a switch cannot lose an entry. While the vault is locked, entries cannot be queued or synced and the user is told so.
+7. **Scope.** Transfers and expense-with-change entries write two ledger rows atomically and stay online-only, with a clear message. Pending entries are shown apart from confirmed ones and are not counted in balances or totals.
+
+**Privacy trade-off.** The default queue stores pending entries (amount, category, note, date) and the user's account names **unencrypted** in the browser's storage. Anyone with access to the unlocked device and browser profile can read them. This was accepted because the alternative was an offline feature that needed setup before the moment it was needed; the exposure is limited to entries not yet synced, on one device, and ends at sync or sign-out. The Settings panel states this in plain words and offers the encrypted mode. A shared device is the case where the trade-off is worst; the mitigation is the sign-out rule and the encrypted mode, not secrecy.
+
+**Consequences.** Offline entry works on first use. The queue rules are pure functions (`queue-core.ts`) tested without a browser; IndexedDB and the vault are thin adapters. The standalone offline page (`public/offline.html`) writes the same database through `public/offline-store.js`, so the database name, version and store names are a contract between that script and `plain-store.ts`.
+
+## ADR-006: Background jobs and notification delivery
+
+**Context.** FR-13 asks for scheduled briefings, bill reminders, budget alerts, recurring-payment notices, user-controlled preferences, and delivery status with retries. The in-app inbox (`public.notifications`, written by `schedule_notifications()` and `run_recurring_rule()`) already existed; nothing left the app. The owner decided to build both push and email.
+
+**Status.** Accepted (owner decision for both channels) and implemented. The migration has not been applied to any database yet. Open: whether amounts may appear on a lock screen.
+
+**Decision (implemented in `src/features/notifications/delivery`, `src/app/api/jobs/run`, `public/sw.js`, migration `20261206000050_notification_delivery.sql`).**
+
+1. **One worker, PostgreSQL state.** A scheduler calls `/api/jobs/run` with `CRON_SECRET`. `vercel.json` asks for every 10 minutes, which the Vercel Hobby plan does not allow (daily crons only); `.github/workflows/run-jobs.yml` calls the same route every 30 minutes as the alternative. See [release-and-operations.md](release-and-operations.md#scheduled-work). Each run posts recurring entries, creates notices, then delivers. No queue service: job runs, notices and deliveries are rows.
+2. **Push is standard Web Push with VAPID** (`web-push`), no third-party push service. A device row (`push_subscriptions`) holds the endpoint and keys, readable only by its owner; the endpoint is unique and moves to whichever account enabled push on that device last. A 404 or 410 from the push service deletes the device.
+3. **Email is Resend over its HTTPS API** with `fetch`, no SDK: one plain HTML part and one text part, in the user's language, with an idempotency key per delivery.
+4. **Each channel is optional.** Missing or malformed environment values turn that channel off; the app builds and runs with neither, Settings says the channel is not configured, and the inbox is unchanged.
+5. **Preferences.** `profiles.notifications_enabled` stays the master switch. Under it, `notification_preferences` holds in-app / push / email per notice kind. No row means the defaults: **in-app on, push on, email off**. Messages from Kaksen (admin announcements) cannot be hidden from the inbox.
+6. **Delivery tracking and retries.** `notification_deliveries` has one row per notice and outside channel (`pending`, `sent`, `failed`, `skipped`, attempts, last error, next attempt). The worker queues rows for notices of the last two days, claims a bounded batch with `for update skip locked` and a ten-minute claim, and records every outcome. Temporary failures (network, 408, 429, 5xx) are retried after 5 min, 30 min, 2 h and 6 h, five attempts in all; other rejections fail at once. A notice that was already read in the app, is older than 48 hours, or belongs to a suspended account is skipped. Each run handles at most 50 deliveries within about 25 seconds; the rest wait for the next run.
+7. **Content.** Titles and text are built on the server from the notice payload only (name, date, the amount already stored on the notice), in Khmer or English from the profile. The service worker only displays what it receives and opens the localized page.
+
+**Consequences.** A row in a final status is never claimed again, so a normal run cannot send twice. The remaining window is a worker that dies after sending and before recording: the claim expires and the item is sent again, which the push tag (the second replaces the first on the device) and Resend's idempotency key absorb. A notice pushed to several devices counts as sent when any device accepts it, so one unreachable device does not cause repeats on the others. Per-item failures are stored on the delivery row and listed on the job run, which is then marked failed; the admin jobs page shows seven-day delivery counts. Rotating the VAPID keys disconnects every enabled device, so the key pair must be kept. iOS delivers push only to the installed app (16.4 or later). Bill and recurring notices show their amount on the lock screen; that is an open question for the owner.
+
+## ADR-009: Cross-currency transfer rates
+
+**Status.** Accepted and implemented.
+
+**Context.** Users move money between USD and KHR accounts at whatever rate the bank, exchange booth or wallet actually applied. That rate often differs from any published one.
+
+**Decision (implemented in `public.create_transfer()`).** For a transfer between accounts of different currencies the user enters **both** the amount sent and the amount received. The database derives `fx_rate = received_major / sent_major`, stores it on the transfer with `rate_source = 'implied'`, and writes both legs atomically. Same-currency transfers must move equal amounts and store no rate. A caller may pass an explicit rate and source instead; the implied rate is the default.
+
+**Consequences.** Historical calculations always have the true rate that was applied, satisfying FR-04 "store conversion rates used for historical calculations". The transfer form offers the current configured or live rate (ADR-003) as a suggestion beside the last-used rate; the user-confirmed amounts stay authoritative and the stored rate is still the implied one.
+
+## ADR-010: Locale in the URL
+
+**Context.** The app is Khmer-first and bilingual (FR localization). Next.js 16 Cache Components prerender a static shell per route; anything that reads cookies or headers must stream behind Suspense and cannot be part of that shell.
+
+**Status.** Accepted and implemented.
+
+**Decision (implemented in `src/i18n`, `src/app/[locale]`, `src/proxy.ts`).** Every page lives under a `[locale]` root segment with values `km` and `en`; `km` is the default. The proxy redirects prefix-less requests using the saved locale cookie or `Accept-Language`, and the cookie is only a preference hint. Pages read the locale from `next/root-params`, so layouts and shells prerender fully for both locales.
+
+**Consequences.** Links are shareable in a specific language, both locales are statically prerendered, and no layout blocks on request data. The profile's preferred language is applied by redirecting to the matching prefix after login or when it is changed in settings. The cost is a prefix on every URL, including the default locale.
+
+## Settled planning questions
+
+- **Migration or greenfield:** greenfield. Kaksen is a new application; nothing is migrated
+  from Finora and no Finora code, schema or data is copied.
+- **Stack:** Next.js and Supabase were chosen for this system (ADR-001), not inherited.
+- **Logo:** the approved master is the blue tech pig PNG supplied by the owner on
+  2026-12-06 (ADR-007).
+- **Release acceptance:** there are no legacy records to preserve; newly recorded data must
+  reconcile (SRS section 4).
