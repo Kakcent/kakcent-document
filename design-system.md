@@ -47,6 +47,7 @@ Use the Tailwind class built from the token name: `bg-primary`, `text-primary-fo
 | `primary` / `primary-foreground`           | The one main action per view; active nav item; links                                                                                        |
 | `secondary` / `secondary-foreground`       | Supporting actions                                                                                                                          |
 | `accent` / `accent-foreground`             | Soft highlight: icon tiles, hover and selected rows. It is a **background**; pair it with `text-accent-foreground`, never use `text-accent` |
+| `emphasis` / `emphasis-foreground`         | The filled card behind a page's headline balance. Logo Blue in light mode, a deep blue in dark mode (not the bright cyan primary)           |
 | `brand-ocean`, `brand-steel`, `brand-cyan` | Logo and illustration only. Do not build UI surfaces with these                                                                             |
 
 Primary is Logo Blue in light mode and Tech Cyan in dark mode, so it keeps contrast on
@@ -60,7 +61,8 @@ in light mode it appears only in charts and the logo.
 | `income`              | Money in: positive amounts, income totals                  |
 | `expense`             | Money out, when direction needs emphasis                   |
 | `success`             | A completed or healthy state (goal reached, reconciled)    |
-| `warning`             | Needs attention soon: budget near its limit, stale balance |
+| `warning`             | Needs attention soon, as a **fill or tint**: bars, panels  |
+| `warning-strong`      | The same meaning as **text or an icon** on a plain surface |
 | `destructive`         | Errors and irreversible actions (delete, remove user)      |
 | `chart-1` … `chart-5` | Data series, in that order                                 |
 
@@ -69,6 +71,9 @@ Rules:
 - Colour is never the only signal. Pair it with a sign (`+` / `−`), an icon or a label.
 - `expense` is not `destructive`. Spending money is normal; deleting data is dangerous.
 - Tinted panels use the token with opacity: `border-warning/40 bg-warning/10`.
+- `text-warning` fails contrast on white. Use `text-warning-strong` for words and icons.
+- A native `<progress>` is styled from tokens in `globals.css`. Its fill is the text
+  colour, so `text-expense` on the element turns an over-limit bar red.
 
 ## 3. Typography
 
@@ -155,9 +160,12 @@ Available: `alert-dialog`, `badge`, `button`, `card`, `dialog`, `dropdown-menu`,
 | `destructive` | Delete, remove, sign out everywhere        |
 | `link`        | Inline navigation inside text              |
 
-Sizes `xs`, `sm`, `default`, `lg` and the matching `icon-*`. Use `lg` (36px) or taller for
-primary actions on phone forms. Icon-only buttons need an `aria-label`. Links that look
-like buttons use `render={<Link href="…" />}`.
+Sizes `xs`, `sm`, `default`, `lg` and the matching `icon-*`. On touch devices
+(`pointer-coarse`) every size grows by itself: `default` to 40px, `lg` to 44px, inputs
+and selects to 44px. Do not add your own `h-11` for phones. Use `lg` for the primary
+action of a form. Icon-only buttons need an `aria-label`. Links that look
+like buttons use `render={<Link href="…" />}`; `Button` detects this and sets Base UI's
+`nativeButton` itself.
 
 ### App components — `src/components/`
 
@@ -191,6 +199,9 @@ widget, move it down into `src/components/`.
   phones. Destructive confirmation always uses `AlertDialog` and names what is deleted.
 - **Feedback:** `sonner` toast for the result of an action; an inline tinted panel for a
   condition that persists (stale balance, offline, budget warning).
+- **Phone navigation:** the tab bar holds two destinations either side of a centre Add
+  button that opens quick add; everything else is under More. The header shows the
+  brand on phones because the sidebar is hidden there.
 - **Loading and empty:** every list has a skeleton and an `EmptyState`. Never show a
   zero balance as a stand-in for "failed to load".
 - **Copy:** all text comes from `messages/en.json` and `messages/km.json`. No string
