@@ -55,15 +55,15 @@ Facts worth knowing before you start:
 Do this in the Google account that should own the integration (not a personal one).
 
 1. Open <https://console.cloud.google.com/>, create a project (for example
-   `kaksen-auth`) or select the existing one.
+   `kakcent-auth`) or select the existing one.
 2. **Consent screen** (APIs & Services → OAuth consent screen; newer consoles call this
    "Google Auth Platform" with the tabs Branding, Audience, Data Access):
    - User type / Audience: **External**.
-   - App name: `Kaksen` (shown to users). User support email and developer contact
+   - App name: `Kakcent` (shown to users). User support email and developer contact
      email: an address that is monitored.
    - App logo: optional. Uploading one can trigger Google's brand verification; leave
      it out for the first launch if you want to avoid the wait.
-   - Authorised domains: the app's domain (for example `kaksen.app`) and
+   - Authorised domains: the app's domain (for example `kakcent.app`) and
      `supabase.co`.
    - App home page, privacy policy and terms links: required before publishing.
    - Scopes / Data Access: only `openid`, `.../auth/userinfo.email` and
@@ -74,7 +74,7 @@ Do this in the Google account that should own the integration (not a personal on
      production") before real users try it.
 3. **OAuth client** (APIs & Services → Credentials → Create credentials → OAuth client
    ID; or Google Auth Platform → Clients → Create client):
-   - Application type: **Web application**. Name: `Kaksen web`.
+   - Application type: **Web application**. Name: `Kakcent web`.
    - **Authorised JavaScript origins** (the app's own origins, no path, no trailing slash):
 
      | Environment | Value                   |
@@ -107,7 +107,7 @@ and for development, so a leaked development secret cannot affect production.
    and Client secret, leave "Skip nonce checks" off, save.
 2. **Authentication → URL Configuration**:
    - **Site URL**: the production origin, identical to `NEXT_PUBLIC_SITE_URL`
-     (for example `https://kaksen.app`).
+     (for example `https://kakcent.app`).
    - **Redirect URLs**: add every origin the app is served from:
 
      | Environment | Value                      |
@@ -175,7 +175,7 @@ cannot complete there. Keep the flag `false` for preview environments.
   shows "This account is disabled".
 - **User presses Cancel at Google.** Back on the login page with "Google sign-in was
   cancelled". Any other failure shows "Google sign-in did not complete".
-- **Sign-out.** Ends the Kaksen session on this device only. It does not sign the
+- **Sign-out.** Ends the Kakcent session on this device only. It does not sign the
   browser out of Google. The next "Continue with Google" always shows Google's account
   chooser (`prompt=select_account`), so a different account can be picked on a shared
   device.
@@ -189,7 +189,7 @@ Run on local first, then repeat on production.
 
 1. `npm test -- src/features/auth` passes (redirect validation and profile defaults).
 2. The login and sign-up pages show "Continue with Google". With the flag off they do not.
-3. **New user:** sign in with a Google account that has never used Kaksen. Expect the
+3. **New user:** sign in with a Google account that has never used Kakcent. Expect the
    dashboard, in the language the login page was in. In Settings: name from Google,
    sign-in method "Google", email "Verified". In Supabase → Authentication → Users the
    user has provider `google`; in `profiles` there is exactly one row for it.

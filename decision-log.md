@@ -93,7 +93,7 @@ Khmer; failure behaviour when the provider is unavailable.
 
 **Decision (implemented in `src/features/offline`).**
 
-1. **Default, no setup.** For every signed-in user, an expense or income entry that cannot reach the server (device offline, or the request fails at the network level) is saved to IndexedDB (`kaksen-queue-v1`) and sent automatically on app start, when the connection returns, and on "Sync now".
+1. **Default, no setup.** For every signed-in user, an expense or income entry that cannot reach the server (device offline, or the request fails at the network level) is saved to IndexedDB (`kakcent-queue-v1`) and sent automatically on app start, when the connection returns, and on "Sync now".
 2. **Idempotent replay.** A queued entry is stored under the idempotency key generated when the form opened and is always sent with it. The server answers a repeat with `duplicate`, which the queue treats as success, so a lost response or two tabs replaying can never record an entry twice.
 3. **Refused entries are parked, not dropped.** `validation`, `not_found` and `conflict` answers mark the entry "needs attention"; it is never retried automatically and stays until the user retries or discards it. Temporary server failures are retried on later runs and parked after 5 attempts. A network failure or a missing session stops the run and leaves entries pending.
 4. **Per user, per device.** Every entry carries the user id. Reads and replays filter on it, and the sync action (`syncQueuedEntryAction`) refuses to write unless the session belongs to that same user, so another account on the same device can neither see nor send them. The queue is not synchronised between devices.
@@ -117,7 +117,7 @@ Khmer; failure behaviour when the provider is unavailable.
 2. **Push is standard Web Push with VAPID** (`web-push`), no third-party push service. A device row (`push_subscriptions`) holds the endpoint and keys, readable only by its owner; the endpoint is unique and moves to whichever account enabled push on that device last. A 404 or 410 from the push service deletes the device.
 3. **Email is Resend over its HTTPS API** with `fetch`, no SDK: one plain HTML part and one text part, in the user's language, with an idempotency key per delivery.
 4. **Each channel is optional.** Missing or malformed environment values turn that channel off; the app builds and runs with neither, Settings says the channel is not configured, and the inbox is unchanged.
-5. **Preferences.** `profiles.notifications_enabled` stays the master switch. Under it, `notification_preferences` holds in-app / push / email per notice kind. No row means the defaults: **in-app on, push on, email off**. Messages from Kaksen (admin announcements) cannot be hidden from the inbox.
+5. **Preferences.** `profiles.notifications_enabled` stays the master switch. Under it, `notification_preferences` holds in-app / push / email per notice kind. No row means the defaults: **in-app on, push on, email off**. Messages from Kakcent (admin announcements) cannot be hidden from the inbox.
 6. **Delivery tracking and retries.** `notification_deliveries` has one row per notice and outside channel (`pending`, `sent`, `failed`, `skipped`, attempts, last error, next attempt). The worker queues rows for notices of the last two days, claims a bounded batch with `for update skip locked` and a ten-minute claim, and records every outcome. Temporary failures (network, 408, 429, 5xx) are retried after 5 min, 30 min, 2 h and 6 h, five attempts in all; other rejections fail at once. A notice that was already read in the app, is older than 48 hours, or belongs to a suspended account is skipped. Each run handles at most 50 deliveries within about 25 seconds; the rest wait for the next run.
 7. **Content.** Titles and text are built on the server from the notice payload only (name, date, the amount already stored on the notice), in Khmer or English from the profile. The service worker only displays what it receives and opens the localized page.
 
@@ -145,7 +145,7 @@ Khmer; failure behaviour when the provider is unavailable.
 
 ## Settled planning questions
 
-- **Migration or greenfield:** greenfield. Kaksen is a new application; nothing is migrated
+- **Migration or greenfield:** greenfield. Kakcent is a new application; nothing is migrated
   from Finora and no Finora code, schema or data is copied.
 - **Stack:** Next.js and Supabase were chosen for this system (ADR-001), not inherited.
 - **Logo:** the approved master is the blue tech pig PNG supplied by the owner on

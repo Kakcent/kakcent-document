@@ -6,7 +6,7 @@ ESLint (`eslint.config.mjs`), so `npm run lint` fails when a layer is crossed.
 ## Layout
 
 ```
-kaksen/
+kakcent/
 ├── src/
 │   ├── app/                      Routes only: pages, layouts, route handlers
 │   │   ├── [locale]/(auth)/      Sign-in, sign-up, password reset

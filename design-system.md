@@ -1,4 +1,4 @@
-# Design system — កាក់សេន (Kaksen)
+# Design system — កាក់សេន (Kakcent)
 
 **Status:** In force for all UI code. The palette comes from the approved logo
 (`brand-identity.md`). A future rebrand changes only the token values in
@@ -217,9 +217,9 @@ widget, move it down into `src/components/`.
 
 ## 10. Relation to Finora
 
-Kaksen keeps Finora's visual direction (deep blue with a cyan accent, slate-tinted
+Kakcent keeps Finora's visual direction (deep blue with a cyan accent, slate-tinted
 neutrals, phone-first cards) but not its implementation. Finora used raw `brand-*` /
-`accent-*` colour scales directly in pages; Kaksen uses semantic tokens so themes and a
+`accent-*` colour scales directly in pages; Kakcent uses semantic tokens so themes and a
 future rebrand need no component changes. Finora utilities carried over as tokens or
 utilities here: safe-area padding, hidden scrollbars for swipe rows, tabular digits and
 print styling. Not carried over: the 10-step colour scales, the `mobile-carousel` /

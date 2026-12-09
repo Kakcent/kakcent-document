@@ -1,10 +1,10 @@
-# Kaksen: Software Requirements Specification (SRS)
+# Kakcent: Software Requirements Specification (SRS)
 
 |                      |                                                                                                                                                                                          |
 | -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Version**          | 1.2                                                                                                                                                                                      |
 | **Status**           | Requirements baseline. FR-01 to FR-15 are the source of truth for scope. Implementation is under way; each requirement below carries a status line that reflects the code on 2026-12-06. |
-| **Product**          | កាក់សេន (Kaksen), a new standalone application (no legacy migration)                                                                                                                     |
+| **Product**          | កាក់សេន (Kakcent), a new standalone application (no legacy migration)                                                                                                                    |
 | **Platform**         | Responsive web application / Progressive Web App                                                                                                                                         |
 | **Languages**        | Khmer and English                                                                                                                                                                        |
 | **Currencies**       | USD and KHR                                                                                                                                                                              |
@@ -28,7 +28,7 @@ control in [CONTRIBUTING.md](../CONTRIBUTING.md#requirements-and-scope-changes).
 
 ### 1.1 Purpose
 
-Kaksen is an AI-powered personal financial intelligence assistant that helps users understand, record, and manage their finances with minimal daily effort.
+Kakcent is an AI-powered personal financial intelligence assistant that helps users understand, record, and manage their finances with minimal daily effort.
 
 The product's brand promise is:
 
@@ -40,7 +40,7 @@ The system combines financial tracking, automated processing, AI-assisted intera
 
 ### 1.2 Greenfield product objectives
 
-1. Build a new, independent Kaksen application with no Finora data migration.
+1. Build a new, independent Kakcent application with no Finora data migration.
 2. Deliver precise, testable personal finance tracking in USD and KHR.
 3. Design the main experience around a one-minute, data-grounded financial briefing.
 4. Provide Khmer and English across the interface and AI/voice experiences.
@@ -312,7 +312,7 @@ No bank password scraping, PIN collection, or unauthorized transaction-history a
 
 The full release is accepted only when:
 
-1. New Kaksen financial records are durable, correctly persisted, and reconcile to verified ledger/account calculations.
+1. New Kakcent financial records are durable, correctly persisted, and reconcile to verified ledger/account calculations.
 2. Authentication and user isolation pass security tests.
 3. Transactions, transfers, balances, and currency calculations are accurate.
 4. The daily financial briefing works with real recorded data.

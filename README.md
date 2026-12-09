@@ -1,4 +1,4 @@
-# Kaksen — greenfield project documentation
+# Kakcent — greenfield project documentation
 
 **Status:** Sprint 0 draft for product-owner review, 2026-11-10. No repository, database, deployment, or application implementation is asserted by these documents.
 
@@ -16,8 +16,8 @@
 
 ## Project stance
 
-Kaksen is a **new standalone application**, not a migration, fork, or rebrand of Finora. Previous Finora-specific defects, reconciliation tasks, and migration requirements are removed from active Kaksen delivery scope. Original legacy review notes are retained only as a non-actionable historical reference in `legacy-code-stabilization.md`.
+Kakcent is a **new standalone application**, not a migration, fork, or rebrand of Finora. Previous Finora-specific defects, reconciliation tasks, and migration requirements are removed from active Kakcent delivery scope. Original legacy review notes are retained only as a non-actionable historical reference in `legacy-code-stabilization.md`.
 
 ## Version control
 
-Copy these files into the future Kaksen repository under `docs/`, review and approve in a pull request, and link that PR to Linear KAK-5. No GitHub repository or PR has been created as part of this documentation package.
+Copy these files into the future Kakcent repository under `docs/`, review and approve in a pull request, and link that PR to Linear KAK-5. No GitHub repository or PR has been created as part of this documentation package.
