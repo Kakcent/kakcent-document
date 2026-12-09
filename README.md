@@ -13,7 +13,6 @@
 - `decision-log.md`: unresolved product/architecture decisions; **proposals are not approvals**.
 - `documentation-review.md`: audit, transformation and verification evidence.
 - `system-overview.md`: actors, use cases, user flows and the database ERD, for presenting the project.
-- `google-sign-in.md`: setup, verification and rollback for Google sign-in (code present, switched off by default).
 
 ## Project stance
 
