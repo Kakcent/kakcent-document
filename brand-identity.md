@@ -18,12 +18,19 @@ Cambodian students, young professionals, employees, and everyday USD/KHR users. 
 
 ## Colour
 
-Taken from the approved logo; implemented as tokens in `src/app/globals.css`.
+One blue family with a small cyan spark, in the same proportions as the logo (navy
+ground, white mark, a touch of cyan). Implemented as tokens in `src/app/globals.css`.
 
-- Logo Blue: `#085D8E` (primary in light mode)
-- Deep Blue: `#013F6B`
-- Tech Cyan: `#03F5FC` (primary in dark mode; charts and highlights in light mode)
+- Brand Blue: `#005191` (primary in light mode)
+- Sky Blue: `#6FB8F5` (primary in dark mode: the same hue, lifted for contrast)
+- Deep Blue: `#05335F`
+- Spark Cyan: `#26C0CF` (second chart series only)
 - White: `#FFFFFF`
+
+Every tint (secondary, accent, muted, sidebar, borders) sits on the same blue hue.
+Cyan is never a surface or a button: used that way it read as a second, unrelated
+brand colour next to the blue. Changed on 2026-12-10 from the earlier Logo Blue
+`#085D8E` with cyan tints and a cyan dark-mode primary.
 
 ## Logo
 

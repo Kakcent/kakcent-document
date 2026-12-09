@@ -47,12 +47,13 @@ Use the Tailwind class built from the token name: `bg-primary`, `text-primary-fo
 | `primary` / `primary-foreground`           | The one main action per view; active nav item; links                                                                                        |
 | `secondary` / `secondary-foreground`       | Supporting actions                                                                                                                          |
 | `accent` / `accent-foreground`             | Soft highlight: icon tiles, hover and selected rows. It is a **background**; pair it with `text-accent-foreground`, never use `text-accent` |
-| `emphasis` / `emphasis-foreground`         | The filled card behind a page's headline balance. Logo Blue in light mode, a deep blue in dark mode (not the bright cyan primary)           |
+| `emphasis` / `emphasis-foreground`         | The filled card behind a page's headline balance. Brand Blue in light mode, a deeper blue in dark mode                                      |
 | `brand-ocean`, `brand-steel`, `brand-cyan` | Logo and illustration only. Do not build UI surfaces with these                                                                             |
 
-Primary is Logo Blue in light mode and Tech Cyan in dark mode, so it keeps contrast on
-both backgrounds. Tech Cyan is too light for text or buttons on a white background;
-in light mode it appears only in charts and the logo.
+Primary is Brand Blue in light mode and Sky Blue in dark mode: one hue in both themes,
+lifted in dark mode so it keeps contrast. `secondary`, `accent`, `muted` and the sidebar
+tints are the same hue at low strength, so an icon tile and a button read as one colour.
+Cyan appears only as the second chart series.
 
 ### Meaning
 
