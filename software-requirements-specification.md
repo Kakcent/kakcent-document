@@ -70,7 +70,7 @@ The system combines financial tracking, automated processing, AI-assisted intera
 
 ### FR-01 — Authentication and Profile
 
-> **Status (2026-12-06):** Built, except OAuth is unverified. Email and password sign-up with an emailed code or link, sign-in, sign-out, password reset, profile (language, display currency, timezone, briefing time, payday, notifications), per-user isolation by RLS, account deletion, and JSON and CSV export. Google sign-in is coded but switched off and has never run against a real Google client ([google-sign-in.md](google-sign-in.md)).
+> **Status (2026-12-06):** Built, except OAuth is unverified. Email and password sign-up with an emailed code or link, sign-in, sign-out, password reset, profile (language, display currency, timezone, briefing time, payday, notifications), per-user isolation by RLS, account deletion, and JSON and CSV export. Google sign-in is coded but switched off and has never run against a real Google client.
 
 - Email/password authentication and supported OAuth login.
 - Password reset and secure session management.
