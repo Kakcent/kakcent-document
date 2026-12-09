@@ -17,10 +17,10 @@ How to read the status lines:
 - **Not built**: no implementation.
 
 "Built" means the code exists and its checks pass. It does not mean the release
-acceptance criteria in section 4 have been met: nothing has been verified on a hosted
-environment yet, and four database migrations have not been run against any database
-(see [database.md](database.md)). Requirement wording is changed only through the change
-control in [CONTRIBUTING.md](../CONTRIBUTING.md#requirements-and-scope-changes).
+acceptance criteria in section 4 have been met. As of 2026-12-10 all migrations are
+applied to the hosted Supabase project and the main user and admin flows have been run
+against it from a development machine; the app has not been deployed. Requirement
+wording is changed by pull request, like any other change ([git-workflow.md](git-workflow.md)).
 
 ---
 
@@ -343,7 +343,7 @@ These may be considered in future product versions.
 ## 6. Scope interpretation and staging
 
 All of FR-01 to FR-15 remain in the requirements baseline. A requirement being listed
-here does not mean it is implemented or released; the status lines above and
-[roadmap.md](roadmap.md) say what exists. FR-15 remains conditional on official bank
+here does not mean it is implemented or released; the status lines above say what
+exists. FR-15 remains conditional on official bank
 availability and authorization. Security, monetary accuracy and privacy are release gates
 throughout.

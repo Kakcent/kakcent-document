@@ -160,25 +160,18 @@ days only.
 - **Done when:** one backup has been downloaded, decrypted and restored into a local
   database as a test.
 
-## Protecting `main`
+## Protecting `main` and `develop`
 
 GitHub refuses branch protection and rulesets on this repository ("Upgrade to GitHub Pro
-or make this repository public"). Private repositories on the free plan do not have
-either feature. The options:
+or make this repository public"). Private repositories on the free plan have neither.
+What is in place instead, and the ruleset to create once protection is available, is in
+`git-workflow.md`.
 
 | Option                            | Cost          | Effect                                                    |
 | --------------------------------- | ------------- | --------------------------------------------------------- |
 | GitHub Pro on the owner's account | paid, monthly | Real protection: pull request and passing checks required |
 | Make the repository public        | free          | Real protection, but the source code becomes public       |
-| Local guard (in the repo now)     | free          | Stops accidental direct pushes; anyone can bypass it      |
-
-The local guard is `.githooks/pre-push`. It refuses a push to `main` from a developer
-machine and is installed by `npm install`. It is a seat belt, not a lock: `git push
---no-verify` and the GitHub web editor both bypass it.
-
-When real protection becomes available, the ruleset to create is: target the default
-branch; block deletion and force pushes; require a pull request; require the checks
-"Lint, typecheck, unit tests, build", "Migrations and RLS tests" and "Commit messages".
+| CI checks and the local hook      | free          | Make a wrong merge visible; they cannot block it          |
 
 ## Before launch
 

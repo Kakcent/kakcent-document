@@ -37,7 +37,8 @@ brand colour next to the blue. Changed on 2026-12-10 from the earlier Logo Blue
 The approved mark is the blue tech pig (white outline pig with cyan circuit lines on a
 deep blue rounded square), supplied by the product owner on 2026-12-06.
 
-- Source artwork: `public/icons/Kakcent Blue Tech Pig Icon.png` (1254px, white background).
+- Source artwork: `docs/brand/kakcent-logo-source.png` (1254px, white background). Kept out of
+  `public/` so the 1.6 MB original is not served by the app.
 - Exports generated from it: `public/brand/kakcent-mark.png` (in-app mark),
   `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` (PWA),
   `src/app/icon.png` (favicon) and `src/app/apple-icon.png`.
