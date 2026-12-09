@@ -12,6 +12,7 @@
 - `implementation-roadmap.md`, `initial-backlog.md`: milestone plan and Sprint 0.
 - `decision-log.md`: unresolved product/architecture decisions; **proposals are not approvals**.
 - `documentation-review.md`: audit, transformation and verification evidence.
+- `tooling-setup-plan.md`: step-by-step plan for hosting, email, monitoring, analytics, bot protection and backups on free plans, and the options for protecting `main`.
 - `system-overview.md`: actors, use cases, user flows and the database ERD, for presenting the project.
 
 ## Project stance
