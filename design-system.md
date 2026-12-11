@@ -203,7 +203,8 @@ widget, move it down into `src/components/`.
 - **Feedback:** `sonner` toast for the result of an action; an inline tinted panel for a
   condition that persists (stale balance, offline, budget warning).
 - **Phone navigation:** the tab bar holds two destinations either side of a raised
-  centre Add button that opens quick add. More opens a bottom sheet with every other
+  centre Add button that opens voice and slip capture (typing is one tap further, on
+  that screen). More opens a bottom sheet with every other
   page as a three-column launcher grid, within reach of the thumb; the sidebar is a
   desktop pattern and is not used on phones. The header shows the brand on phones.
 - **Loading and empty:** every list has a skeleton and an `EmptyState`. Never show a

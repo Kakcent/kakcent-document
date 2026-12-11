@@ -8,7 +8,7 @@ the detailed version and uses the same UC numbers.
 role. _Scheduler_: the Supabase Cron job that calls the worker every 10 minutes.
 
 **Where things are on a phone.** The tab bar holds Home, Transactions, the raised Add
-button, Budgets and More. More opens a sheet with every other page. The header holds
+button (voice and slip capture), Budgets and More. More opens a sheet with every other page. The header holds
 language, theme, the assistant, the notification bell and the account menu.
 
 ## Use cases
@@ -50,15 +50,15 @@ language, theme, the assistant, the notification bell and the account menu.
 
 ### UC-04 Record an expense or income
 
-|                 |                                                                                                                                                                                        |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                                                                   |
-| **Goal**        | Save an entry in a few taps                                                                                                                                                            |
-| **Starts from** | The raised Add button, on any page                                                                                                                                                     |
-| **Steps**       | 1. Quick add opens on Expense. 2. Type the amount on the keypad and pick USD or KHR. 3. Pick a category chip. 4. Save.                                                                 |
-| **Other paths** | Switch to Income. Type or speak a phrase such as "coffee 2.5" and let it fill the form. Add a note. Use the detailed form for a date, another account, or an expense paid with change. |
-| **Afterwards**  | On Transactions: move between months, search notes, filter, edit an entry, delete it with undo.                                                                                        |
-| **Result**      | One ledger entry. Balances, budgets, the allowance and reports change with it. A repeated submit of the same form does not create a second entry                                       |
+|                 |                                                                                                                                                                                                                                                   |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                                                              |
+| **Goal**        | Save an entry by saying it or showing it; typing is the fallback                                                                                                                                                                                  |
+| **Starts from** | The raised Add button, on any page. It opens the Add screen: a large microphone button, Take a photo, Upload a picture, and Type it instead                                                                                                       |
+| **Steps**       | 1. Tap the microphone and say the entry, for example "lunch 8000 riel" (UC-14), or take or upload a picture of the slip (UC-06). 2. The form appears filled in. 3. Check amount, currency, account, category, date and note. 4. Confirm and save. |
+| **Other paths** | Type it instead: quick add with the keypad, currency switch and category chips, or a typed phrase such as "coffee 2.5". Switch to Income. Use the detailed form for another account, a transfer, or an expense paid with change.                  |
+| **Afterwards**  | On Transactions: move between months, search notes, filter, edit an entry, delete it with undo.                                                                                                                                                   |
+| **Result**      | One ledger entry. Balances, budgets, the allowance and reports change with it. A repeated submit of the same form does not create a second entry                                                                                                  |
 
 ### UC-05 Transfer between accounts
 
@@ -74,14 +74,15 @@ language, theme, the assistant, the notification bell and the account menu.
 
 ### UC-06 Capture a payment slip
 
-|                 |                                                                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                         |
-| **Goal**        | Turn a bank or KHQR slip into an entry without typing it                                                                                     |
-| **Starts from** | More, Capture slip; or "From slip" on Transactions; or sharing an image to Kakcent from another app                                          |
-| **Steps**       | 1. Take or choose the picture. 2. The text is read on the device. 3. Check amount, currency, date, account and category. 4. Confirm and save |
-| **Other paths** | Correct any field before saving, or cancel. Nothing is saved without the confirmation step                                                   |
-| **Result**      | One entry. The image is not kept                                                                                                             |
+|                 |                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Goal**        | Turn a slip, receipt or invoice into an entry without typing it, and keep the picture with the entry                                                                                                                                                                                                                                                                                                                   |
+| **Starts from** | The Add button, then Take a photo or Upload a picture; or "From slip" on Transactions; or sharing an image to Kakcent from another app                                                                                                                                                                                                                                                                                 |
+| **Steps**       | 1. Take or choose the picture. 2. With "Read with AI" on, the picture is shrunk on the phone, sent to the AI service and the form is filled; otherwise tap Read image and the text is read on the phone. 3. Check amount, currency, date, account and category. 4. Confirm and save. 5. The picture is stored privately with the entry.                                                                                |
+| **Other paths** | Correct any field before saving, or cancel. If AI finds no amount or does not answer, read the picture on the phone or type the entry. Open the picture later from the paperclip on the entry in Transactions                                                                                                                                                                                                          |
+| **Rules**       | AI reading is off until the server owner enables it and the user switches it on, on that device. What is sent: the picture, the user's category names and currencies. Never balances, past entries or account names. The reply is checked: the amount must be exact for its currency, the category must be one the user has, an implausible date is dropped. An entry saved while offline is saved without its picture |
+| **Result**      | One entry and its picture. The picture is in a private Supabase Storage bucket, in the user's own folder; it opens only through a link that expires after a minute. It is removed when the account is deleted                                                                                                                                                                                                          |
 
 ### UC-07 Import a bank statement
 
@@ -165,14 +166,14 @@ language, theme, the assistant, the notification bell and the account menu.
 
 ### UC-14 Use voice
 
-|                 |                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------ |
-| **Actor**       | User                                                                                                               |
-| **Goal**        | Speak instead of type                                                                                              |
-| **Starts from** | The microphone in quick add or in the assistant                                                                    |
-| **Steps**       | 1. Tap the microphone and allow it. 2. Say the entry or the question. 3. Check what was understood. 4. Save or ask |
-| **Limits**      | Uses the browser's own speech service, so it depends on the device; Khmer works where the device supports it       |
-| **Result**      | A filled form or a question, never a saved entry without a check                                                   |
+|                 |                                                                                                                                                                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                                                                |
+| **Goal**        | Speak instead of type                                                                                                                                                                                                                               |
+| **Starts from** | The large microphone on the Add screen; also the microphone in quick add and in the assistant                                                                                                                                                       |
+| **Steps**       | 1. Tap the microphone and allow it. 2. Say the entry or the question. 3. The words fill the form at once on the phone; with "Read with AI" on, the AI service then improves the reading (Khmer amounts, category, date). 4. Check, then save or ask |
+| **Limits**      | Uses the browser's own speech service, so it depends on the device; Khmer works where the device supports it                                                                                                                                        |
+| **Result**      | A filled form or a question, never a saved entry without a check                                                                                                                                                                                    |
 
 ### UC-15 Receive notifications
 
@@ -258,18 +259,21 @@ flowchart LR
 ```mermaid
 flowchart LR
   A([Any page]) --> B[Tap the raised Add button]
-  B --> C[Quick add opens on Expense]
+  B --> C[Add screen]
   C --> D{How to enter?}
-  D -- Keypad --> E[Amount, currency]
-  D -- Phrase or voice --> F[Form is filled from the text]
-  E --> G[Pick a category chip]
+  D -- Speak --> F[Words fill the form; AI improves it when switched on]
+  D -- Photo or upload --> P[Picture read by AI, or on the phone]
+  D -- Type it instead --> E[Quick add: keypad, currency, category]
+  P --> G[Check every field]
   F --> G
-  G --> H[Save expense]
+  E --> G
+  G --> H[Confirm and save]
   H --> I{Connection?}
   I -- Yes --> J[Entry saved]
   I -- No --> K[Waiting to sync on this phone]
   K -- Back online --> J
-  J --> L([Lists, balances and budgets update])
+  J --> M[Picture, if any, stored privately with the entry]
+  M --> L([Lists, balances and budgets update])
 ```
 
 ### C. Finding a page on a phone
@@ -280,8 +284,9 @@ flowchart LR
   B -- Home --> C[Dashboard]
   B -- Transactions --> D[Month list, search, filters]
   B -- Budgets --> E[Budgets]
-  B -- More --> F[Sheet with 12 pages]
-  F --> G[Accounts, This week, Capture slip]
+  B -- Add --> K[Voice and slip capture]
+  B -- More --> F[Sheet with 11 pages]
+  F --> G[Accounts, This week]
   F --> H[Goals, Bills, Reports, Insights]
   F --> I[Assistant, Categories, Imports, Notifications, Settings]
   G --> J([Sheet closes, page opens, More stays highlighted])
@@ -310,15 +315,19 @@ flowchart LR
 ```mermaid
 flowchart LR
   A([Have a slip or a file]) --> B{Which?}
-  B -- Slip --> C[Capture slip, or share the image to Kakcent]
-  C --> D[Text read on the phone]
-  D --> E[Check every field]
+  B -- Slip or invoice --> C[Add: take a photo, upload, or share the image to Kakcent]
+  C --> D{Read with AI on?}
+  D -- Yes --> D1[Shrunk on the phone, read by the AI service]
+  D -- No, or AI failed --> D2[Text read on the phone]
+  D1 --> E[Check every field]
+  D2 --> E
   E --> F[Confirm and save]
+  F --> F1[Picture stored privately with the entry]
   B -- Statement --> G[Imports: choose file and account]
   G --> H[Preview rows]
   H --> I[Tick the confirmation]
   I --> J[Import: duplicates skipped]
-  F --> K([Entries in the ledger])
+  F1 --> K([Entries in the ledger])
   J --> K
 ```
 
