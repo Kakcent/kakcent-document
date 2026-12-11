@@ -49,9 +49,19 @@ in the requirements specification and are not optional.
   from `.env.local` (Supabase URL and keys, `CRON_SECRET`, the three VAPID values), with
   `NEXT_PUBLIC_SITE_URL` set to the deployed address and
   `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.
-- **Changes in the repo:** `vercel.json` schedules `/api/jobs/run` every 10 minutes, which
-  Hobby rejects. Change it to once a day, or remove it and rely on the GitHub Actions
-  workflow in step 3.
+- **Changes in the repo:** none. `vercel.json` calls `/api/jobs/run` once a day, which
+  every plan accepts. The real schedule (every 10 minutes) runs inside Supabase:
+  after `supabase db push`, store the two values the database job needs, once, in the
+  SQL editor of the hosted project:
+
+  ```sql
+  select vault.create_secret('https://<deployed address>', 'kakcent_app_url');
+  select vault.create_secret('<the app''s CRON_SECRET>', 'kakcent_cron_secret');
+  ```
+
+  Check it with `select public.scheduler_status();` or under Admin, Background jobs.
+  The GitHub Actions workflow in step 3 is then only a fallback.
+
 - **Done when:** the landing page loads at the Vercel address and email sign-in works.
 
 ## 2. Supabase and Google (production address)

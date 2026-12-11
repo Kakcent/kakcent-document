@@ -1,7 +1,7 @@
 # Design system — កាក់សេន (Kakcent)
 
-**Status:** In force for all UI code. The palette comes from the approved logo
-(`brand-identity.md`). A future rebrand changes only the token values in
+**Status:** In force for all UI code. The palette and phone navigation follow Finora
+(owner decision, 2026-12-11); the logo keeps its own colours (`brand-identity.md`). A future rebrand changes only the token values in
 `src/app/globals.css`, never the component code.
 
 **Source of truth:** `src/app/globals.css` (tokens) and `src/components/` (components).
@@ -47,13 +47,14 @@ Use the Tailwind class built from the token name: `bg-primary`, `text-primary-fo
 | `primary` / `primary-foreground`           | The one main action per view; active nav item; links                                                                                        |
 | `secondary` / `secondary-foreground`       | Supporting actions                                                                                                                          |
 | `accent` / `accent-foreground`             | Soft highlight: icon tiles, hover and selected rows. It is a **background**; pair it with `text-accent-foreground`, never use `text-accent` |
-| `emphasis` / `emphasis-foreground`         | The filled card behind a page's headline balance. Brand Blue in light mode, a deeper blue in dark mode                                      |
+| `emphasis` / `emphasis-foreground`         | The filled card behind a page's headline balance. Brand blue in both themes                                                                 |
 | `brand-ocean`, `brand-steel`, `brand-cyan` | Logo and illustration only. Do not build UI surfaces with these                                                                             |
 
-Primary is Brand Blue in light mode and Sky Blue in dark mode: one hue in both themes,
-lifted in dark mode so it keeps contrast. `secondary`, `accent`, `muted` and the sidebar
-tints are the same hue at low strength, so an icon tile and a button read as one colour.
-Cyan appears only as the second chart series.
+Primary is Finora's brand blue (`#1b4d72`) in light mode and its teal (`#64b3c2`) in dark
+mode, where the blue is too dark to read as text or an active state. `accent` and the
+sidebar tints are the blue at low strength; `secondary`, `muted` and borders are neutral
+zinc greys on a slate page (`#f8fafc`, dark `#090e15`). Teal is also the second chart
+series. Income is emerald, expense is rose, warning is amber.
 
 ### Meaning
 
@@ -119,17 +120,18 @@ Tailwind's 4px scale. The steps actually used:
 
 ## 5. Shape, elevation and motion
 
-| Token                          | Value  | Use                          |
-| ------------------------------ | ------ | ---------------------------- |
-| `rounded-md`                   | 9.6px  | Small controls, menu items   |
-| `rounded-lg`                   | 12px   | Buttons, inputs, icon tiles  |
-| `rounded-xl`                   | 16.8px | Cards, dialogs, empty states |
-| `rounded-full` / `rounded-4xl` | pill   | Avatars, badges              |
+| Token                          | Value  | Use                         |
+| ------------------------------ | ------ | --------------------------- |
+| `rounded-md`                   | 9.6px  | Small controls, menu items  |
+| `rounded-lg`                   | 12px   | Buttons, inputs, icon tiles |
+| `rounded-xl`                   | 16.8px | Dialogs, empty states       |
+| `rounded-2xl`                  | 21.6px | Cards, launcher tiles       |
+| `rounded-full` / `rounded-4xl` | pill   | Avatars, badges             |
 
 All radii derive from `--radius` (0.75rem); change that one value to restyle the app.
 
-- **Elevation:** cards are flat with a hairline (`ring-1 ring-foreground/10`), not a
-  shadow. Shadows are for things that float above the page: `shadow-md` for menus and
+- **Elevation:** cards have a hairline (`ring-1 ring-foreground/8`) and the faintest
+  shadow (`shadow-xs`), as in Finora. Shadows are for things that float above the page: `shadow-md` for menus and
   popovers, `shadow-lg` for dialogs and sheets.
 - **Motion:** `duration-100` for hover and press, `duration-200` for overlays entering,
   with `ease-standard`. Animate opacity and transform only. Reduced-motion preference is
@@ -162,8 +164,8 @@ Available: `alert-dialog`, `badge`, `button`, `card`, `dialog`, `dropdown-menu`,
 | `link`        | Inline navigation inside text              |
 
 Sizes `xs`, `sm`, `default`, `lg` and the matching `icon-*`. On touch devices
-(`pointer-coarse`) every size grows by itself: `default` to 40px, `lg` to 44px, inputs
-and selects to 44px. Do not add your own `h-11` for phones. Use `lg` for the primary
+(`pointer-coarse`) every size grows by itself: `sm`, `default` and the icon sizes to
+40px, `lg` to 44px, inputs, selects and tab lists to 44px. Do not add your own `h-11` for phones. Use `lg` for the primary
 action of a form. Icon-only buttons need an `aria-label`. Links that look
 like buttons use `render={<Link href="…" />}`; `Button` detects this and sets Base UI's
 `nativeButton` itself.
@@ -200,9 +202,10 @@ widget, move it down into `src/components/`.
   phones. Destructive confirmation always uses `AlertDialog` and names what is deleted.
 - **Feedback:** `sonner` toast for the result of an action; an inline tinted panel for a
   condition that persists (stale balance, offline, budget warning).
-- **Phone navigation:** the tab bar holds two destinations either side of a centre Add
-  button that opens quick add; everything else is under More. The header shows the
-  brand on phones because the sidebar is hidden there.
+- **Phone navigation:** the tab bar holds two destinations either side of a raised
+  centre Add button that opens quick add. More opens a bottom sheet with every other
+  page as a three-column launcher grid, within reach of the thumb; the sidebar is a
+  desktop pattern and is not used on phones. The header shows the brand on phones.
 - **Loading and empty:** every list has a skeleton and an `EmptyState`. Never show a
   zero balance as a stand-in for "failed to load".
 - **Copy:** all text comes from `messages/en.json` and `messages/km.json`. No string
@@ -229,8 +232,10 @@ widget, move it down into `src/components/`.
 
 ## 10. Relation to Finora
 
-Kakcent keeps Finora's visual direction (deep blue with a cyan accent, slate-tinted
-neutrals, phone-first cards) but not its implementation. Finora used raw `brand-*` /
+Kakcent has Finora's look: the same brand blue and teal, the same slate page and zinc
+greys, the same emerald and rose for money in and out, rounded cards with a soft
+shadow, and the same phone navigation (raised Add button, More as a launcher sheet). It
+does not share Finora's implementation. Finora used raw `brand-*` /
 `accent-*` colour scales directly in pages; Kakcent uses semantic tokens so themes and a
 future rebrand need no component changes. Finora utilities carried over as tokens or
 utilities here: safe-area padding, hidden scrollbars for swipe rows, tabular digits and

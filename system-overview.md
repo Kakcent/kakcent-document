@@ -29,6 +29,8 @@ Target users are Cambodian students, employees and young professionals who track
 
 ## Use cases
 
+The detailed version of each use case, with more user flows, is in [use-cases.md](use-cases.md).
+
 Grouped by the functional requirements in the specification (FR-01 to FR-15). Status is as recorded in the specification on 6 December 2026.
 
 | ID    | Use case                           | Actor           | What happens                                                                                                                             | Status       |
@@ -152,11 +154,11 @@ flowchart LR
 
 ### 5. Scheduler
 
-Runs on a timer with a shared secret. Each step is safe to repeat, so a retry never creates a second entry or a second notice.
+Supabase Cron calls the worker every 10 minutes with a shared secret kept in Supabase Vault. Each step is safe to repeat, so a retry never creates a second entry or a second notice.
 
 ```mermaid
 flowchart LR
-  A([Timer calls the jobs route]) --> B{Secret valid?}
+  A([Supabase Cron calls the jobs route]) --> B{Secret valid?}
   B -- No --> C[Refuse]
   B -- Yes --> D[Post due recurring entries]
   D --> E[Create briefing, bill and budget notices]

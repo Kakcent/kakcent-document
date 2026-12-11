@@ -154,7 +154,7 @@ If financial information is incomplete, the system must display an appropriate w
 
 ### FR-08 — AI Financial Assistant
 
-> **Status (2026-12-06):** Partly built. A deterministic assistant answers the listed questions from the user’s own records: questions are matched to a fixed set of read intents and every figure comes from application code. No language model is in use. An optional OpenAI step that only picks the intent exists behind `ASSISTANT_EXTERNAL_AI_ENABLED` (off). All AI-model integration is paused while the owner researches it (ADR-004).
+> **Status (2026-12-06):** Partly built. A deterministic assistant answers the listed questions from the user’s own records: questions are matched to a fixed set of read intents and every figure comes from application code. No language model is in use. An optional model step that only picks the intent exists behind `ASSISTANT_EXTERNAL_AI_ENABLED` (off); it calls a FreeLLMAPI gateway chosen by the owner (ADR-004).
 
 Users can ask questions such as:
 
