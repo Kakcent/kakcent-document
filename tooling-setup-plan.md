@@ -63,6 +63,11 @@ in the requirements specification and are not optional.
   The GitHub Actions workflow in step 3 is then only a fallback.
 
 - **Done when:** the landing page loads at the Vercel address and email sign-in works.
+- **Status (2026-12-17):** live at https://kakcent.vercel.app (Vercel project `kakcent`).
+  Vercel's GitHub app is not installed on the Kakcent organisation, so
+  `.github/workflows/deploy-vercel.yml` deploys `main` after every merge instead. It
+  needs the `VERCEL_TOKEN` secret and the `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`
+  variables. Delete that workflow if the GitHub app is connected later.
 
 ## 2. Supabase and Google (production address)
 
