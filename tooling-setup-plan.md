@@ -81,7 +81,10 @@ switched off until a repository variable is set.
 - **You do, in GitHub → Settings → Secrets and variables → Actions:**
   - Secrets: `CRON_SECRET` (same value as in Vercel), `JOBS_URL` and `KEEP_ALIVE_URL`
     (the deployed address).
-  - Variable: `SCHEDULED_JOBS_ENABLED` = `true`.
+  - Variable: `KEEP_ALIVE_ENABLED` = `true` turns on `keep-supabase-active` (twice a
+    week; keeps a free-tier project from pausing).
+  - Variable: `SCHEDULED_JOBS_ENABLED` = `true` turns on `run-jobs`, the fallback for
+    when Supabase Cron cannot be used. Leave it unset while Supabase Cron runs.
 - **Cost:** `run-jobs` runs every 30 minutes, about 1,440 runs a month. A private
   repository has a monthly allowance of free minutes; if that becomes tight, lower the
   frequency in the workflow.
