@@ -176,6 +176,7 @@ like buttons use `render={<Link href="…" />}`; `Button` detects this and sets 
 | -------------------------- | -------- | --------------------------------------------------------- |
 | `PageHeader`               | `shell/` | Title, description and actions at the top of every page   |
 | `EmptyState`               | `shell/` | A list with nothing in it: icon, one sentence, one action |
+| `Explainer`                | `shell/` | How a figure is worked out, folded under one line         |
 | `Field`                    | `forms/` | Label + control + hint or error for every form control    |
 | `SubmitButton`             | `forms/` | Submit with pending state                                 |
 | `NativeSelect`, `Textarea` | `forms/` | Form controls styled to match `Input`                     |
@@ -207,6 +208,11 @@ widget, move it down into `src/components/`.
   that screen). More opens a bottom sheet with every other
   page as a three-column launcher grid, within reach of the thumb; the sidebar is a
   desktop pattern and is not used on phones. The header shows the brand on phones.
+- **Caveats and method notes:** explanations of how an estimate is calculated go in an
+  `Explainer` at the end of the card or section, not as a paragraph under the number.
+  Warnings that change what the user should do stay visible as a tinted panel.
+- **Row actions:** list rows put edit and delete in one `⋯` menu (`DropdownMenu`), so
+  the title and note keep their width on a phone.
 - **Loading and empty:** every list has a skeleton and an `EmptyState`. Never show a
   zero balance as a stand-in for "failed to load".
 - **Copy:** all text comes from `messages/en.json` and `messages/km.json`. No string
