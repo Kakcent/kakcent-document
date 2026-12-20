@@ -1,8 +1,9 @@
 # Tooling setup plan
 
-**Status:** Plan, 2026-12-10. Nothing in this document is set up yet unless a step says
-"already in the repo". Free-tier limits change; check each pricing page before relying
-on a number here.
+**Status:** Plan, 2026-12-10; updated 2026-12-20. Steps 1 to 3 are done: the app is live at
+https://kakcent.vercel.app, Supabase and Google point at it, and the scheduled jobs run
+(Supabase Cron, with the GitHub keep-alive as a backup). Steps 4 to 9 are not set up yet.
+Free-tier limits change; check each pricing page before relying on a number here.
 
 The app works today against the hosted Supabase project on a developer machine. This
 plan takes it to a deployed app with error tracking, uptime checks, analytics, bot
@@ -45,7 +46,7 @@ in the requirements specification and are not optional.
 - **Free plan limits:** the Hobby plan is for personal, non-commercial use, and its cron
   jobs run at most once a day. That is acceptable for a student or practicum project. A
   product that charges money or serves a business needs the Pro plan.
-- **You do:** import `Phanithhh/Kakcent` at vercel.com, and add the environment variables
+- **You do:** import `Kakcent/Kakcent` at vercel.com, and add the environment variables
   from `.env.local` (Supabase URL and keys, `CRON_SECRET`, the three VAPID values), with
   `NEXT_PUBLIC_SITE_URL` set to the deployed address and
   `NEXT_PUBLIC_GOOGLE_AUTH_ENABLED=true`.

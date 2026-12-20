@@ -140,7 +140,7 @@ evaluated, especially in Khmer.
 
 **Context.** FR-13 asks for scheduled briefings, bill reminders, budget alerts, recurring-payment notices, user-controlled preferences, and delivery status with retries. The in-app inbox (`public.notifications`, written by `schedule_notifications()` and `run_recurring_rule()`) already existed; nothing left the app. The owner decided to build both push and email.
 
-**Status.** Accepted (owner decision for both channels) and implemented. The migration has not been applied to any database yet. Open: whether amounts may appear on a lock screen.
+**Status.** Accepted (owner decision for both channels) and implemented. Applied to the hosted project; Supabase Cron calls the worker every 10 minutes (checked 2026-12-20). Open: whether amounts may appear on a lock screen.
 
 **Decision (implemented in `src/features/notifications/delivery`, `src/app/api/jobs/run`, `public/sw.js`, migration `20261206000050_notification_delivery.sql`).**
 
@@ -178,7 +178,7 @@ evaluated, especially in Khmer.
 
 **Context.** FR-11 treated a slip as evidence for one moment: the picture was read on the device and discarded when the entry was saved. With capture by picture as the main way to record, the owner asked on 2026-12-11 for the picture to be kept in Supabase Storage.
 
-**Status.** Accepted (owner) and implemented. The migration is not applied to the hosted project yet.
+**Status.** Accepted (owner) and implemented. Applied to the hosted project on 2026-12-17.
 
 **Decision (implemented in migration `20261211000070_receipts.sql`, `src/features/transactions/receipts.ts` and `receipt-actions.ts`).**
 
