@@ -201,6 +201,12 @@ widget, move it down into `src/components/`.
   (`useActionErrorMessage`). Buttons stay enabled; the submit shows pending state.
 - **Create / edit:** `Dialog` on desktop-sized content, `Sheet` for longer flows on
   phones. Destructive confirmation always uses `AlertDialog` and names what is deleted.
+  A page whose subject is a list (budgets, goals, bills) shows the list; its create
+  form opens from a "New" button at the top (`PlanningFormDialog`), and Edit opens the
+  same dialog filled in. Never leave an empty create form open under a list.
+- **Long settings pages:** group sections into `Tabs` that follow the URL hash
+  (`/settings#notifications`), so other pages can link straight to a section. Keep
+  panels mounted so a half-filled form survives a tab switch.
 - **Feedback:** `sonner` toast for the result of an action; an inline tinted panel for a
   condition that persists (stale balance, offline, budget warning).
 - **Phone navigation:** the tab bar holds two destinations either side of a raised
@@ -211,8 +217,11 @@ widget, move it down into `src/components/`.
 - **Caveats and method notes:** explanations of how an estimate is calculated go in an
   `Explainer` at the end of the card or section, not as a paragraph under the number.
   Warnings that change what the user should do stay visible as a tinted panel.
-- **Row actions:** list rows put edit and delete in one `⋯` menu (`DropdownMenu`), so
-  the title and note keep their width on a phone.
+- **Row actions:** list rows and item cards put edit, delete and any other per-item
+  action in one `⋯` menu (`DropdownMenu`; `ItemActions` on planning cards), so the
+  title and figures keep their width on a phone.
+- **Reference tables:** long day-by-day or audit tables fold into a collapsible card,
+  closed by default, and scroll with the page rather than inside a box of their own.
 - **Loading and empty:** every list has a skeleton and an `EmptyState`. Never show a
   zero balance as a stand-in for "failed to load".
 - **Copy:** all text comes from `messages/en.json` and `messages/km.json`. No string
