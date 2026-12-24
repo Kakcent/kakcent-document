@@ -16,7 +16,7 @@ limits change, so check the providers' pricing pages.
 
 A missing optional setting switches that feature off. The app still builds and runs. Every
 variable is explained in the app's
-[`.env.example`](https://github.com/Kakcent/Kakcent/blob/main/.env.example).
+`.env.example`.
 
 ## 1. Supabase
 

@@ -3,10 +3,9 @@
 **កាក់សេន (Kakcent)** is a personal finance app for Cambodia. It keeps dollars and riel side by
 side, in Khmer and English, on a phone or a laptop.
 
-[Open the app](https://kakcent.vercel.app) · [Code](https://github.com/Kakcent/Kakcent)
+[Open the app](https://kakcent.vercel.app)
 
-New here? The [app's README](https://github.com/Kakcent/Kakcent#readme) has screenshots, a user
-guide and the setup steps. These pages go deeper.
+The source code is in a private repository. File paths in these pages refer to it.
 
 | If you want to…                    | Read                                                                       |
 | ---------------------------------- | -------------------------------------------------------------------------- |
