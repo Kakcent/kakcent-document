@@ -5,10 +5,13 @@ side, in Khmer and English, on a phone or a laptop.
 
 [Open the app](https://kakcent.vercel.app)
 
+![The Kakcent home screen on a laptop and a phone](images/overview.png)
+
 The source code is in a private repository. File paths in these pages refer to it.
 
 | If you want to…                    | Read                                                                       |
 | ---------------------------------- | -------------------------------------------------------------------------- |
+| Learn to use the app               | [User guide](user-guide.md): first steps, screenshots, every feature       |
 | Understand the product quickly     | [System overview](system-overview.md): actors, flows, database             |
 | Follow each feature step by step   | [Use cases and user flows](use-cases.md)                                   |
 | Know what the app must do          | [Requirements specification](software-requirements-specification.md)       |

@@ -1,0 +1,115 @@
+# User guide
+
+How to use Kakcent, and what every part of it does. The screenshots show the real app with
+made-up people and amounts.
+
+Contents: [Your first five minutes](#your-first-five-minutes) · [How do I…](#how-do-i) ·
+[Every feature](#every-feature)
+
+![The landing page in English on a laptop and in Khmer on a phone](images/landing.png)
+
+## Your first five minutes
+
+1. Open [kakcent.vercel.app](https://kakcent.vercel.app) and choose **Create account**, or
+   continue with Google. With email, open the confirmation message and follow the link.
+2. Open **Accounts → New account**. Add one account for each place you keep money, with its
+   currency and what is in it now.
+3. Press the **+** button. Say the expense, photograph the slip, or choose
+   **Type it instead**. Check the fields and save.
+4. Open **Settings** and set your language, payday and briefing time.
+5. Under **Settings → Notifications**, allow push on this device.
+
+To install it, open the browser menu and choose **Install app** or **Add to Home Screen**.
+On an iPhone, push works only in the installed app.
+
+## How do I…
+
+| I want to…                       | Do this                                                                |
+| -------------------------------- | ---------------------------------------------------------------------- |
+| Move money between accounts      | **Transactions → Detailed → Transfer**                                 |
+| Fix or delete an entry           | **Transactions**, then **⋯** on the row. A deleted entry can be undone |
+| Be warned before I overspend     | **Budgets → New budget**, then set the alert percentage                |
+| Record rent or salary by itself  | **Bills → New rule**                                                   |
+| Save for something               | **Goals → New goal**, then add contributions                           |
+| Bring in a bank statement        | **Imports**, choose the file and account, check the rows, confirm      |
+| Correct a balance that looks off | **Accounts → ⋯ → Reconcile**, then enter the real balance              |
+| See where the money went         | **Reports**, then choose the month                                     |
+| Change language or theme         | The account menu, top right                                            |
+| Change my photo or password      | **Settings → Profile**                                                 |
+| Get a copy of my data            | **Settings → Data**                                                    |
+
+On a phone, pages that are not in the bottom bar are under **More**.
+
+## Every feature
+
+### Record money
+
+![Adding an entry, the transaction list and the accounts page on a phone](images/record.png)
+
+| Feature                 | What it does                                                                                         |
+| ----------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Quick add**           | A keypad, or a phrase such as `coffee 2.5` or `lunch 8000 riel`                                      |
+| **Voice**               | Say the entry in Khmer or English, where the browser supports speech                                 |
+| **Payment slips**       | Photograph, upload or share a slip. It is read on your device and the picture is kept with the entry |
+| **Transfers**           | Between your own accounts, also dollars to riel. The rate you really got is stored                   |
+| **Expense with change** | Pay in one account and get change back in another                                                    |
+| **Accounts**            | Cash, bank and e-wallet accounts, with archive, and reconcile to match the real balance              |
+| **Statement import**    | CSV, XLSX or a supported PDF, with a preview. Rows already imported are skipped                      |
+| **Categories**          | A built-in list plus your own, with an icon and colour                                               |
+| **Offline**             | Without signal, expenses and income wait on the device and are sent once you are back online         |
+
+### Plan
+
+![Budgets on a laptop and a phone](images/plan.png)
+
+- **Budgets** for the whole month or one category, with optional rollover.
+- **Spending alerts.** Choose a percentage of the budget (80% at first). When spending
+  reaches it, Kakcent notifies you in the app and, if you turned them on, by push or email.
+- **Daily allowance:** what you can still spend today, and until payday.
+
+![Savings goals, bills and the week view on a phone](images/bills.png)
+
+- **Savings goals** with progress, milestones and the amount to save each week.
+- **Bills and recurring entries** that post themselves on the due date, with a reminder up
+  to three days before.
+
+### Understand
+
+![Reports on a laptop and insights on a phone](images/reports.png)
+
+- **Reports** by month and category, compared with the month before, with a forecast, a
+  printable statement and CSV export.
+- **This week**, day by day.
+- **Insights:** a health score, a year of spending as a heatmap, logging streaks and small
+  repeated expenses.
+- **Daily briefing** at the time you choose.
+
+![The assistant, statement import and settings on a phone](images/assistant.png)
+
+- **Assistant.** Ask "How much did I spend this week?" in Khmer or English. The app
+  calculates every figure from your own records.
+
+### Khmer, English, light and dark
+
+![The app in Khmer, with a Khmer calendar](images/khmer.png)
+
+![The app in dark mode on a laptop and a phone](images/dark.png)
+
+- Switch language and theme from the account menu. The theme can follow your device.
+- Install it on a phone or laptop like an app (PWA).
+- Notifications in the app, by push or by email, chosen per kind. Push messages never show
+  amounts, because they can appear on a locked screen.
+
+### Your account
+
+- Sign in with email and password, or Google.
+- A profile photo, uploaded or taken from your Google account. Change or remove it any time.
+- Change your password, export everything as JSON, or delete your account and its data.
+
+### Admin site
+
+![The admin overview on a laptop and the user list on a phone](images/admin.png)
+
+Administrators land here after signing in. They can manage users and roles, correct
+records, send announcements and watch the background jobs. Changes are written to an
+audit log.
