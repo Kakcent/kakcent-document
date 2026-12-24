@@ -8,28 +8,31 @@ hold. _Open_: not decided. A new decision gets the next number and is added in t
 pull request as the code that implements it. Decisions are not deleted; a replaced one is
 marked _Superseded by ADR-nnn_.
 
-Last reviewed against the code: 2026-12-11.
+Last reviewed against the code: 24 December 2026 (version 1.0.0).
 
-| ID      | Topic                                     | Decision                                                                                                                                                                                                                                                                                                                                                                                                 | Status                                                                                            | Still open                                                                                                                 |
-| ------- | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| ADR-001 | Application architecture                  | Next.js 16 full-stack modular monolith on Supabase; no separate backend service.                                                                                                                                                                                                                                                                                                                         | Accepted, implemented                                                                             | Hosting plan and scheduler (see ADR-006)                                                                                   |
-| ADR-002 | Auth and isolation                        | Supabase Auth, authorization re-checked on the server, Row Level Security on every user table.                                                                                                                                                                                                                                                                                                           | Accepted, implemented for email and password, account deletion and data export                    | Google sign-in is coded and switched off until it is verified                                                              |
-| ADR-003 | USD/KHR money                             | Exact integer minor units, explicit rounding, currencies never summed; display estimates from a configured or daily market rate. [Detail](#adr-003-usdkhr-monetary-representation)                                                                                                                                                                                                                       | Accepted, implemented                                                                             | Confirm the market-rate provider (open.er-api.com) and its terms before launch                                             |
-| ADR-004 | AI model integration                      | The assistant is deterministic: a local matcher maps a question to a fixed read intent and application code computes every figure. Two optional model steps go through a FreeLLMAPI gateway (owner decision, 2026-12-11), both off by default: picking the assistant's intent, and reading a spoken phrase or slip picture into a draft entry the user confirms. [Detail](#adr-004-ai-model-integration) | Accepted (owner) for the gateway; off by default                                                  | Where the gateway is hosted; privacy and retention terms of the free providers behind it; Khmer quality; evaluation method |
-| ADR-005 | Offline sync                              | Zero-setup local queue for expense and income, idempotent replay, refused entries kept visible, optional passphrase encryption. [Detail](#adr-005-offline-queue)                                                                                                                                                                                                                                         | Accepted (owner), implemented                                                                     | Whether transfers should ever queue                                                                                        |
-| ADR-006 | Background jobs and notification delivery | Job state in PostgreSQL, one HTTP worker (`/api/jobs/run`) called every 10 minutes by Supabase Cron (`pg_cron` + `pg_net`), Web Push with VAPID and email through Resend, each optional. [Detail](#adr-006-background-jobs-and-notification-delivery)                                                                                                                                                    | Accepted (owner), implemented; verified on the local stack, not yet applied to the hosted project | Vault values on the hosted project; amounts on the lock screen                                                             |
-| ADR-007 | Brand system                              | Khmer-first identity. The blue tech pig logo was approved by the owner on 2026-12-06. On 2026-12-11 the owner asked for the same look as Finora, so the UI palette (steel blue, teal, zinc greys) and the phone navigation now follow Finora; the logo keeps its own blues. Colours are in the code as tokens ([brand-identity.md](brand-identity.md), [design-system.md](design-system.md)).            | Accepted, implemented                                                                             | Font licence check for Kantumruy Pro and Geist Mono; a vector master of the logo (only a PNG exists)                       |
-| ADR-008 | Release slicing                           | FR-01 to FR-15 stay in the SRS; delivery is staged (status per requirement in the SRS).                                                                                                                                                                                                                                                                                                                  | Accepted                                                                                          | Which features make the first public release; voice benchmark; FR-15 stays conditional                                     |
-| ADR-009 | Cross-currency transfer rates             | Store the rate implied by the two entered amounts. A configured or market rate may be offered as a suggestion only. [Detail](#adr-009-cross-currency-transfer-rates)                                                                                                                                                                                                                                     | Accepted, implemented                                                                             | None                                                                                                                       |
-| ADR-010 | Locale routing                            | Locale is a URL prefix (`/km`, `/en`), Khmer default. [Detail](#adr-010-locale-in-the-url)                                                                                                                                                                                                                                                                                                               | Accepted, implemented                                                                             | None                                                                                                                       |
-| ADR-011 | Branch model                              | `main` is production, `develop` is integration, work happens on short-lived branches merged by squash ([git-workflow.md](git-workflow.md)). Replaces the earlier single-branch GitHub Flow proposal.                                                                                                                                                                                                     | Accepted (owner)                                                                                  | Branch protection must be switched on in GitHub settings                                                                   |
-| ADR-012 | Slip pictures                             | Kept with the entry in a private Supabase Storage bucket, owner only, opened through one-minute signed links. Replaces "the image is discarded after saving". [Detail](#adr-012-slip-pictures-in-storage)                                                                                                                                                                                                | Accepted (owner), implemented; not yet applied to the hosted project                              | Retention period; whether a deleted entry's picture should go at once                                                      |
+| ID      | Topic                        | Decision                                                                                                                                                                                              | Status   | Still open                                                    |
+| ------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------- |
+| ADR-001 | Application architecture     | One Next.js application on Supabase; no separate backend service.                                                                                                                                     | Accepted | None                                                          |
+| ADR-002 | Sign-in and isolation        | Supabase Auth with email and password or Google. Access is checked on the server and again by row-level security on every user table.                                                                 | Accepted | None                                                          |
+| ADR-003 | USD and KHR                  | Exact whole minor units; currencies are never summed; estimates use the user's own or a daily market rate. [Detail](#adr-003-usdkhr-monetary-representation)                                          | Accepted | Terms of the market-rate provider                             |
+| ADR-004 | AI                           | The app calculates every figure. Two optional model steps, both off by default: choosing which question was asked, and reading a phrase or slip into a draft. [Detail](#adr-004-ai-model-integration) | Accepted | Where the gateway runs, provider privacy terms, Khmer quality |
+| ADR-005 | Offline entries              | A queue that needs no setup, for expenses and income, with safe replay and optional encryption. [Detail](#adr-005-offline-queue)                                                                      | Accepted | Whether transfers should queue                                |
+| ADR-006 | Background jobs              | One worker called every 10 minutes by Supabase Cron; Web Push and Resend, each optional. [Detail](#adr-006-background-jobs-and-notification-delivery)                                                 | Accepted | How long to keep old notifications and job logs               |
+| ADR-007 | Brand                        | Khmer-first identity, blue pig logo, steel blue and teal interface. [Brand identity](brand-identity.md)                                                                                               | Accepted | A vector version of the logo                                  |
+| ADR-008 | Scope                        | FR-01 to FR-15 stay in the specification, and are delivered in stages.                                                                                                                                | Accepted | Voice benchmark                                               |
+| ADR-009 | Transfers between currencies | Store the rate implied by the two amounts entered. [Detail](#adr-009-cross-currency-transfer-rates)                                                                                                   | Accepted | None                                                          |
+| ADR-010 | Language in the address      | `/km` and `/en`, Khmer by default. [Detail](#adr-010-locale-in-the-url)                                                                                                                               | Accepted | None                                                          |
+| ADR-011 | Branches                     | `main` is live, `develop` is integration. [Git workflow](git-workflow.md)                                                                                                                             | Accepted | A GitHub ruleset to enforce it                                |
+| ADR-012 | Slip pictures                | Kept with the entry in a private bucket, visible to the owner only. [Detail](#adr-012-slip-pictures-in-storage)                                                                                       | Accepted | How long to keep them                                         |
+| ADR-013 | Profile photos               | One private file per user, uploaded or copied from Google. [Detail](#adr-013-profile-photos)                                                                                                          | Accepted | None                                                          |
+| ADR-014 | Speed between pages          | Reuse visited pages for up to three minutes and run next to the database. [Detail](#adr-014-speed-between-pages)                                                                                      | Accepted | None                                                          |
+| ADR-015 | What counts as spending      | Corrections do not count; future entries wait; deleting an expense deletes its change. [Detail](#adr-015-what-counts-as-spending)                                                                     | Accepted | None                                                          |
 
 ## ADR-003: USD/KHR monetary representation
 
 **Context.** FR-04 requires exact arithmetic, preserved original currency, stored conversion rates and explicit rounding. JavaScript floats and PostgreSQL `float` are unsuitable for money.
 
-**Status.** Accepted and implemented. Open before launch: confirm the terms of the market-rate provider.
+**Status.** Accepted and implemented.
 
 **Decision (implemented in `src/lib/money` and `supabase/migrations`).**
 
@@ -38,7 +41,7 @@ Last reviewed against the code: 2026-12-11.
 3. **USD and KHR are never summed together in the ledger.** Balances, totals and dashboard figures are reported per currency. The profile's display currency is used only for the labelled estimates described in point 6.
 4. Conversion uses an explicit rate (decimal string, 1 major unit of source = `rate` major units of target), an explicit rounding mode, and **round-half-even (banker's rounding) by default**. Rates are tagged `historical | configured | live | implied`.
 5. Direction is carried by the transaction `kind`; amounts are always positive.
-6. **Display rates (owner decision, implemented in `src/lib/fx`, `src/features/fx` and migration `20261206000040_fx_rates.sql`).** One pair exists, 1 USD = _rate_ KHR, with two sources in priority order:
+6. **Display rates (implemented in `src/lib/fx`, `src/features/fx` and migration `20261206000040_fx_rates.sql`).** One pair exists, 1 USD = _rate_ KHR, with two sources in priority order:
    - `configured`: a rate the user sets in Settings (`fx_user_rates`, bounded 1,000 to 20,000).
    - `live`: the latest daily market rate, fetched server-side by the scheduled worker (`/api/jobs/run`, at most one successful fetch per UTC day, upsert per pair and day into `fx_rates`) from the free, key-less endpoint `https://open.er-api.com/v6/latest/USD` (`rates.KHR`), overridable with `FX_RATE_URL`. The answer is validated with Zod and the same sanity bounds. A market rate older than 3 days is flagged as old; older than 30 days it is not used.
    - No rate available, or the migration not applied: per-currency totals only, exactly as before.
@@ -56,7 +59,7 @@ Last reviewed against the code: 2026-12-11.
 
 ## ADR-004: AI model integration
 
-**Status.** Provider decided by the owner on 2026-12-11: AI features go through
+**Status.** Provider chosen on 2026-12-11: AI features go through
 [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi), a self-hosted,
 OpenAI-compatible router over the free tiers of many providers. The step stays off by
 default; no model is called by the running application in its default configuration.
@@ -84,8 +87,7 @@ that data sent to a provider is minimized.
    consent box is hidden while it is off.
 4. Voice uses the browser’s own speech recognition and synthesis
    (`src/components/voice`); no speech provider is integrated.
-5. **AI capture** (owner decision, 2026-12-11: recording should be by voice or by a
-   picture of the slip or invoice, not by typing). `draftEntryWithAiAction`
+5. **AI capture**, so that recording can be by voice or by a picture instead of typing. `draftEntryWithAiAction`
    (`src/features/transactions/ai-actions.ts`) sends the transcript, or the picture
    shrunk in the browser, with the user's category names and currencies, and asks for
    one JSON draft. `parseDraftReply` (`ai-draft.ts`) trusts none of it: the amount must
@@ -118,9 +120,9 @@ evaluated, especially in Khmer.
 
 ## ADR-005: Offline queue
 
-**Context.** FR-14 asks for offline capture, a local queue with retry, idempotent synchronisation, conflict visibility and a clear line between pending and confirmed entries. The first implementation only queued after the user created a passphrase-encrypted vault in Settings, and the passphrase had to be re-entered after every reload. In practice nobody set it up, so offline entry did not work when it was needed. The older Finora app queued with no setup.
+**Context.** FR-14 asks for offline capture, a local queue with retry, idempotent synchronisation, conflict visibility and a clear line between pending and confirmed entries. The first implementation only queued after the user created a passphrase-encrypted vault in Settings, and the passphrase had to be re-entered after every reload. In practice nobody set it up, so offline entry did not work when it was needed.
 
-**Status.** Accepted (owner decision) and implemented.
+**Status.** Accepted and implemented.
 
 **Decision (implemented in `src/features/offline`).**
 
@@ -138,21 +140,21 @@ evaluated, especially in Khmer.
 
 ## ADR-006: Background jobs and notification delivery
 
-**Context.** FR-13 asks for scheduled briefings, bill reminders, budget alerts, recurring-payment notices, user-controlled preferences, and delivery status with retries. The in-app inbox (`public.notifications`, written by `schedule_notifications()` and `run_recurring_rule()`) already existed; nothing left the app. The owner decided to build both push and email.
+**Context.** FR-13 asks for scheduled briefings, bill reminders, budget alerts, recurring-payment notices, user-controlled preferences, and delivery status with retries. The in-app inbox (`public.notifications`, written by `schedule_notifications()` and `run_recurring_rule()`) already existed; nothing left the app. Both push and email were wanted.
 
-**Status.** Accepted (owner decision for both channels) and implemented. Applied to the hosted project; Supabase Cron calls the worker every 10 minutes (checked 2026-12-20). Open: whether amounts may appear on a lock screen.
+**Status.** Accepted and implemented.
 
 **Decision (implemented in `src/features/notifications/delivery`, `src/app/api/jobs/run`, `public/sw.js`, migration `20261206000050_notification_delivery.sql`).**
 
-1. **One worker, PostgreSQL state, scheduled by Supabase.** The scheduler is Supabase Cron: migration `20261211000060_supabase_cron.sql` enables `pg_cron` and `pg_net` and schedules `kakcent-run-jobs` every 10 minutes. Each tick runs `trigger_scheduled_jobs()`, which reads the app URL and `CRON_SECRET` from Supabase Vault (`kakcent_app_url`, `kakcent_cron_secret`) and posts to `/api/jobs/run`; with either value missing the tick does nothing. `scheduler_status()` tells an administrator whether it is configured, when it last ticked and what the worker answered, without revealing the URL or the secret. This works on every hosting plan. `vercel.json` keeps one daily call and `.github/workflows/run-jobs.yml` (off unless enabled) stays as a manual fallback; the route is idempotent, so overlapping callers do no harm. See [tooling-setup-plan.md](tooling-setup-plan.md). Each run posts recurring entries, creates notices, then delivers. No queue service: job runs, notices and deliveries are rows.
+1. **One worker, PostgreSQL state, scheduled by Supabase.** The scheduler is Supabase Cron: migration `20261211000060_supabase_cron.sql` enables `pg_cron` and `pg_net` and schedules `kakcent-run-jobs` every 10 minutes. Each tick runs `trigger_scheduled_jobs()`, which reads the app URL and `CRON_SECRET` from Supabase Vault (`kakcent_app_url`, `kakcent_cron_secret`) and posts to `/api/jobs/run`; with either value missing the tick does nothing. `scheduler_status()` tells an administrator whether it is configured, when it last ticked and what the worker answered, without revealing the URL or the secret. This works on every hosting plan. `vercel.json` keeps one daily call and `.github/workflows/run-jobs.yml` (off unless enabled) stays as a manual fallback; the route is idempotent, so overlapping callers do no harm. See [deployment.md](deployment.md#3-scheduler). Each run posts recurring entries, creates notices, then delivers. No queue service: job runs, notices and deliveries are rows.
 2. **Push is standard Web Push with VAPID** (`web-push`), no third-party push service. A device row (`push_subscriptions`) holds the endpoint and keys, readable only by its owner; the endpoint is unique and moves to whichever account enabled push on that device last. A 404 or 410 from the push service deletes the device.
 3. **Email is Resend over its HTTPS API** with `fetch`, no SDK: one plain HTML part and one text part, in the user's language, with an idempotency key per delivery.
 4. **Each channel is optional.** Missing or malformed environment values turn that channel off; the app builds and runs with neither, Settings says the channel is not configured, and the inbox is unchanged.
 5. **Preferences.** `profiles.notifications_enabled` stays the master switch. Under it, `notification_preferences` holds in-app / push / email per notice kind. No row means the defaults: **in-app on, push on, email off**. Messages from Kakcent (admin announcements) cannot be hidden from the inbox.
-6. **Delivery tracking and retries.** `notification_deliveries` has one row per notice and outside channel (`pending`, `sent`, `failed`, `skipped`, attempts, last error, next attempt). The worker queues rows for notices of the last two days, claims a bounded batch with `for update skip locked` and a ten-minute claim, and records every outcome. Temporary failures (network, 408, 429, 5xx) are retried after 5 min, 30 min, 2 h and 6 h, five attempts in all; other rejections fail at once. A notice that was already read in the app, is older than 48 hours, or belongs to a suspended account is skipped. Each run handles at most 50 deliveries within about 25 seconds; the rest wait for the next run.
-7. **Content.** Titles and text are built on the server from the notice payload only (name, date, the amount already stored on the notice), in Khmer or English from the profile. The service worker only displays what it receives and opens the localized page.
+6. **Delivery tracking and retries.** `notification_deliveries` has one row per notice and outside channel (`pending`, `sent`, `failed`, `skipped`, attempts, last error, next attempt). The worker queues rows for notices of the last two days, claims a bounded batch with `for update skip locked` and a ten-minute claim, and records every outcome. Temporary failures (network, 408, 429, 5xx) are retried after 5 min, 30 min, 2 h and 6 h, five attempts in all; other rejections fail at once. A notice that was already read in the app, is older than 48 hours, or belongs to a suspended account is skipped. A run handles deliveries in batches of 25, up to 1,000 or 45 seconds; the rest wait for the next run.
+7. **Content.** Titles and text are built on the server from the notice payload only, in Khmer or English from the profile. An email may state the amount; a push never does, because it can appear on a locked screen. The service worker only displays what it receives and opens the localized page.
 
-**Consequences.** A row in a final status is never claimed again, so a normal run cannot send twice. The remaining window is a worker that dies after sending and before recording: the claim expires and the item is sent again, which the push tag (the second replaces the first on the device) and Resend's idempotency key absorb. A notice pushed to several devices counts as sent when any device accepts it, so one unreachable device does not cause repeats on the others. Per-item failures are stored on the delivery row and listed on the job run, which is then marked failed; the admin jobs page shows seven-day delivery counts. Rotating the VAPID keys disconnects every enabled device, so the key pair must be kept. iOS delivers push only to the installed app (16.4 or later). Bill and recurring notices show their amount on the lock screen; that is an open question for the owner.
+**Consequences.** A row in a final status is never claimed again, so a normal run cannot send twice. The remaining window is a worker that dies after sending and before recording: the claim expires and the item is sent again, which the push tag (the second replaces the first on the device) and Resend's idempotency key absorb. A notice pushed to several devices counts as sent when any device accepts it, so one unreachable device does not cause repeats on the others. Per-item failures are stored on the delivery row and listed on the job run, which is then marked failed; the admin jobs page shows seven-day delivery counts. Rotating the VAPID keys disconnects every enabled device, so the key pair must be kept. iOS delivers push only to the installed app (16.4 or later).
 
 ## ADR-009: Cross-currency transfer rates
 
@@ -176,9 +178,9 @@ evaluated, especially in Khmer.
 
 ## ADR-012: Slip pictures in storage
 
-**Context.** FR-11 treated a slip as evidence for one moment: the picture was read on the device and discarded when the entry was saved. With capture by picture as the main way to record, the owner asked on 2026-12-11 for the picture to be kept in Supabase Storage.
+**Context.** FR-11 treated a slip as evidence for one moment: the picture was read on the device and discarded when the entry was saved. With capture by picture as the main way to record, the picture became worth keeping.
 
-**Status.** Accepted (owner) and implemented. Applied to the hosted project on 2026-12-17.
+**Status.** Accepted and implemented.
 
 **Decision (implemented in migration `20261211000070_receipts.sql`, `src/features/transactions/receipts.ts` and `receipt-actions.ts`).**
 
@@ -191,12 +193,42 @@ evaluated, especially in Khmer.
 
 **Consequences.** Kakcent now holds images that may contain personal data of the user and of the people they paid; that is a larger privacy responsibility than before and belongs in the privacy notice. A soft-deleted entry keeps its picture until the account is deleted. Storage counts against the Supabase plan (about 200 to 400 KB per picture).
 
-## Settled planning questions
+## ADR-013: Profile photos
 
-- **Migration or greenfield:** greenfield. Kakcent is a new application; nothing is migrated
-  from Finora and no Finora code, schema or data is copied.
-- **Stack:** Next.js and Supabase were chosen for this system (ADR-001), not inherited.
-- **Logo:** the approved master is the blue tech pig PNG supplied by the owner on
-  2026-12-06 (ADR-007).
-- **Release acceptance:** there are no legacy records to preserve; newly recorded data must
-  reconcile (SRS section 4).
+**Context.** People asked for a photo on their profile, and Google users already have one.
+
+**Decision (migration `20261224000090_avatars.sql`, `src/features/profile/avatar.ts`).**
+
+1. A private bucket `avatars` with one file per user, `<user id>/avatar`, 512 KB at most. The
+   picture is cropped and shrunk in the browser first.
+2. Each user manages only their own file. Administrators can see photos, to recognise people in
+   the user list. Photos are served by `/api/avatar/[id]` after a session check.
+3. A Google photo is copied by the server at each Google sign-in, unless the user uploaded or
+   removed one. Only Google's own picture addresses are accepted. Visitors never load a picture
+   from Google.
+
+**Consequences.** Without the migration the app still works and shows initials.
+
+## ADR-014: Speed between pages
+
+**Context.** Every switch between pages loaded again, and each page makes several database
+calls. The app ran in the United States while the database is in Singapore.
+
+**Decision.** `vercel.json` runs the app in Singapore. `staleTimes` in `next.config.ts` lets the
+browser reuse a visited page for up to 180 seconds, and every action that changes data clears
+those copies at once.
+
+**Consequences.** Returning to a page is immediate. A change made on another device, or by the
+scheduler, can take up to three minutes to appear.
+
+## ADR-015: What counts as spending
+
+**Decision.**
+
+- A reconciliation adjustment changes the balance, and is left out of spending, income, budgets
+  and reports.
+- An entry dated after today does not change today's balance.
+- Deleting an expense that was paid with change also deletes the change, and undo brings both
+  back.
+
+**Consequences.** Reports can differ from the change in balance by the size of the corrections.

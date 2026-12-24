@@ -1,26 +1,22 @@
 # Kakcent: Software Requirements Specification (SRS)
 
-|                      |                                                                                                                                                                                          |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Version**          | 1.2                                                                                                                                                                                      |
-| **Status**           | Requirements baseline. FR-01 to FR-15 are the source of truth for scope. Implementation is under way; each requirement below carries a status line that reflects the code on 2026-12-06. |
-| **Product**          | កាក់សេន (Kakcent), a new standalone application (no legacy migration)                                                                                                                    |
-| **Platform**         | Responsive web application / Progressive Web App                                                                                                                                         |
-| **Languages**        | Khmer and English                                                                                                                                                                        |
-| **Currencies**       | USD and KHR                                                                                                                                                                              |
-| **Brand philosophy** | Every Little Amount Matters.                                                                                                                                                             |
+|                |                                                  |
+| -------------- | ------------------------------------------------ |
+| **Version**    | 2.0, 24 December 2026                            |
+| **Describes**  | Kakcent 1.0.0                                    |
+| **Platform**   | Responsive web application, installable as a PWA |
+| **Languages**  | Khmer and English                                |
+| **Currencies** | USD and KHR                                      |
 
-How to read the status lines:
+FR-01 to FR-15 are the source of truth for scope. The status line under each one says what the
+code does today:
 
-- **Built**: implemented and covered by automated tests in this repository.
-- **Partly built**: the listed parts exist; the rest is named.
+- **Built**: implemented, with automated tests.
+- **Partly built**: the rest is named.
 - **Not built**: no implementation.
 
-"Built" means the code exists and its checks pass. It does not mean the release
-acceptance criteria in section 4 have been met. As of 2026-12-10 all migrations are
-applied to the hosted Supabase project and the main user and admin flows have been run
-against it from a development machine; the app has not been deployed. Requirement
-wording is changed by pull request, like any other change ([git-workflow.md](git-workflow.md)).
+"Built" does not mean that every acceptance criterion in [section 4](#4-release-acceptance-criteria)
+has been formally signed off.
 
 ---
 
@@ -28,7 +24,7 @@ wording is changed by pull request, like any other change ([git-workflow.md](git
 
 ### 1.1 Purpose
 
-Kakcent is an AI-powered personal financial intelligence assistant that helps users understand, record, and manage their finances with minimal daily effort.
+Kakcent is a personal finance app that helps people understand, record and manage their money with little daily effort.
 
 The product's brand promise is:
 
@@ -36,18 +32,17 @@ The product's brand promise is:
 
 Supporting experience promise: **"One minute a day to understand your money."**
 
-The system combines financial tracking, automated processing, AI-assisted interactions, bilingual voice capabilities, and daily financial briefings.
+It combines money tracking, automatic bills and notifications, voice and picture entry, and a daily briefing, in two languages.
 
-### 1.2 Greenfield product objectives
+### 1.2 Objectives
 
-1. Build a new, independent Kakcent application with no Finora data migration.
-2. Deliver precise, testable personal finance tracking in USD and KHR.
-3. Design the main experience around a one-minute, data-grounded financial briefing.
-4. Provide Khmer and English across the interface and AI/voice experiences.
-5. Support manual entries, voice entries, receipt scanning and statement imports.
-6. Enable reliable background processing and scheduled notifications.
-7. Provide explainable, auditable financial insights.
-8. Maintain strong privacy, security and financial calculation accuracy.
+1. Deliver precise, testable personal finance tracking in USD and KHR.
+2. Design the main experience around a one-minute, data-grounded financial briefing.
+3. Provide Khmer and English across the interface and AI/voice experiences.
+4. Support manual entries, voice entries, receipt scanning and statement imports.
+5. Enable reliable background processing and scheduled notifications.
+6. Provide explainable, auditable financial insights.
+7. Maintain strong privacy, security and financial calculation accuracy.
 
 ### 1.3 Target users
 
@@ -70,7 +65,7 @@ The system combines financial tracking, automated processing, AI-assisted intera
 
 ### FR-01 — Authentication and Profile
 
-> **Status (2026-12-06):** Built, except OAuth is unverified. Email and password sign-up with an emailed code or link, sign-in, sign-out, password reset, profile (language, display currency, timezone, briefing time, payday, notifications), per-user isolation by RLS, account deletion, and JSON and CSV export. Google sign-in is coded but switched off and has never run against a real Google client.
+> **Status:** Built. Email and password sign-up with an emailed code or link, Google sign-in, password reset and change, profile (photo, language, display currency, timezone, briefing time, payday, notifications), isolation by row-level security, account deletion, JSON export of everything and CSV export of entries.
 
 - Email/password authentication and supported OAuth login.
 - Password reset and secure session management.
@@ -80,7 +75,7 @@ The system combines financial tracking, automated processing, AI-assisted intera
 
 ### FR-02 — Financial Accounts
 
-> **Status (2026-12-06):** Built for manually maintained accounts: cash, bank and e-wallet in USD or KHR, opening balance, archive and restore, balance freshness, cash reconciliation. Every account is labelled manual; synchronized accounts depend on FR-15.
+> **Status:** Built for accounts kept by hand: cash, bank and e-wallet in USD or KHR, opening balance, archive and restore, balance freshness, reconciliation. Synchronized accounts depend on FR-15.
 
 - Create and manage cash, bank, and e-wallet accounts.
 - Support USD and KHR account currencies.
@@ -90,7 +85,7 @@ The system combines financial tracking, automated processing, AI-assisted intera
 
 ### FR-03 — Transaction Management
 
-> **Status (2026-12-06):** Built. Expense, income and atomic two-leg transfers; edit, category, search, filters, soft delete; recurring rules; idempotency keys on every write; duplicate detection on import. No AI extraction exists: entries parsed from text, voice or a slip always open in a form the user confirms.
+> **Status:** Built. Expense, income, transfers with two sides saved together, expense with change, edit, search, filters, delete with undo, recurring entries, protection against duplicates. Anything read from text, voice or a slip opens in a form the user confirms.
 
 - Record expenses, income, and transfers.
 - Edit, categorize, search, filter, and soft-delete transactions.
@@ -102,7 +97,7 @@ The system combines financial tracking, automated processing, AI-assisted intera
 
 ### FR-04 — Currency Management
 
-> **Status (2026-12-06):** Built. Integer minor units, explicit round-half-even conversion, the implied rate stored on cross-currency transfers, and display estimates from a user-set or daily market rate (ADR-003). The `historical` rate tag is not used: estimates of past periods use the current rate and say so. The exchange-rate tables are in a migration that has not been applied yet.
+> **Status:** Built. Whole minor units, round-half-even conversion, the implied rate stored on transfers between currencies, and estimates from the user's own or the daily market rate ([ADR-003](decision-log.md#adr-003-usdkhr-monetary-representation)). Estimates of past periods use today's rate and say so, so the `historical` tag is not used.
 
 - Support USD and KHR.
 - Preserve original transaction currency.
@@ -113,7 +108,7 @@ The system combines financial tracking, automated processing, AI-assisted intera
 
 ### FR-05 — Daily Financial Briefing
 
-> **Status (2026-12-06):** Partly built. The dashboard shows per-currency balances, today and this month, remaining budget, upcoming bills, goal progress, a daily allowance, spendable cash and data freshness, and a daily briefing notice is created at the time the user chose. Not built: a generated written or spoken briefing, and a single chosen insight on the dashboard (insights have their own page).
+> **Status:** Partly built. The home page shows balances, today and this month, remaining budget, upcoming bills, goals, the daily allowance, spendable cash and how fresh the data is. A briefing notification arrives at the chosen time. Not built: a written or spoken summary, and one chosen insight on the home page.
 
 Generate a concise daily overview containing:
 
@@ -132,7 +127,7 @@ If financial information is incomplete, the system must display an appropriate w
 
 ### FR-06 — Budget and Savings Management
 
-> **Status (2026-12-06):** Built. Monthly budgets for all spending or one category with an alert threshold, optional rollover of last month’s unspent amount, daily allowance, savings goals with contributions and milestones, a month-end spending forecast and a 30-day cash-flow projection. Budget allowance and cash-based spendable are shown separately. Rollover and custom categories are in a migration that has not been applied yet.
+> **Status:** Built. Monthly budgets for everything or one category, alert percentage, optional rollover, daily allowance, savings goals with contributions and milestones, a month-end forecast and a 30-day view of scheduled money.
 
 - Monthly and category-specific budgets.
 - Daily spending allowance.
@@ -143,7 +138,7 @@ If financial information is incomplete, the system must display an appropriate w
 
 ### FR-07 — Bills and Recurring Transactions
 
-> **Status (2026-12-06):** Built. Recurring income and expense rules with due dates, pause, edit and an end date; a scheduled worker posts due entries once (idempotent), records failures per rule and retries them on the next run. Upcoming bills appear on the bills page and the cash-flow timeline.
+> **Status:** Built. Recurring income and expenses with pause, edit and end date. The scheduler posts each due date once, records failures per rule and tries again on the next run. Rules pause when their account is archived.
 
 - Configure recurring income and expenses.
 - Track due dates and upcoming bills.
@@ -154,7 +149,7 @@ If financial information is incomplete, the system must display an appropriate w
 
 ### FR-08 — AI Financial Assistant
 
-> **Status (2026-12-06):** Partly built. A deterministic assistant answers the listed questions from the user’s own records: questions are matched to a fixed set of read intents and every figure comes from application code. No language model is in use. An optional model step that only picks the intent exists behind `ASSISTANT_EXTERNAL_AI_ENABLED` (off); it calls a FreeLLMAPI gateway chosen by the owner (ADR-004).
+> **Status:** Built. A question is matched to a fixed list of read questions, and the app calculates every figure. An optional model can do the matching; it is off by default ([ADR-004](decision-log.md#adr-004-ai-model-integration)).
 
 Users can ask questions such as:
 
@@ -172,7 +167,7 @@ The assistant must disclose missing data and avoid presenting estimates as guara
 
 ### FR-09 — Bilingual Voice Assistant
 
-> **Status (2026-12-06):** Partly built. Voice entry and spoken questions use the browser’s speech recognition, and assistant answers can be read aloud with the browser’s speech synthesis, in English and in Khmer where the device provides a Khmer voice. Parsed entries are always confirmed by the user. Not built: a dedicated Khmer speech provider, spoken daily briefings, and the accuracy benchmark this requirement demands before release.
+> **Status:** Partly built. Voice entry, spoken questions and answers read aloud use the browser's speech features, in Khmer where the device supports it. Not built: a dedicated Khmer speech service, spoken briefings and the accuracy benchmark.
 
 - English speech-to-text.
 - Khmer speech-to-text.
@@ -187,7 +182,7 @@ Khmer speech recognition and synthesis must pass a practical accuracy benchmark 
 
 ### FR-10 — Financial Data Import
 
-> **Status (2026-12-06):** Built for CSV, XLSX and text-based PDF statements: column mapping, validation, preview, confirmation, duplicate detection and safe re-import. Files are parsed in the browser. Not done: bank-specific parsers tested against real anonymized statements.
+> **Status:** Built for CSV, XLSX and text-based PDF statements: column mapping, checks, preview, confirmation, duplicate detection. Files are read in the browser. Not done: parsers for specific banks, tested on real anonymized statements.
 
 - CSV statement import.
 - Supported XLSX statement import.
@@ -202,7 +197,7 @@ Bank-specific parsers must be tested against real, appropriately anonymized stat
 
 ### FR-11 — Receipt and Payment Slip Processing
 
-> **Status (2026-12-06):** Built. A slip can be photographed, chosen from the device or shared to the installed app; text is read on the device (Tesseract, English and Khmer), amount, currency, merchant, reference and issuing-bank hints are extracted (the date is not), and the user confirms the entry. Images are not uploaded or stored on the server. OCR confidence is shown for the whole image, not per field.
+> **Status:** Built. A slip can be photographed, uploaded or shared to the installed app. Text is read on the device; amount, currency, merchant and reference are suggested, and the user confirms. The picture is then kept privately with the entry ([ADR-012](decision-log.md#adr-012-slip-pictures-in-storage)). Reading with AI is optional and off by default.
 
 - Upload receipt images and supported payment slips.
 - Extract merchant, date, amount, currency, and reference where available.
@@ -215,7 +210,7 @@ A payment slip is evidence of a transaction, not proof that the user's bank acco
 
 ### FR-12 — Insights and Analytics
 
-> **Status (2026-12-06):** Built. Month report with category breakdown, trend and comparison, week view, printable statement, insights page (health score, spending heatmap, logging streaks, repeated small spending), month-end forecast and a weekly summary. Recommendations are rule-based and come from the same calculations.
+> **Status:** Built. Month report with categories, trend and comparison, week view, printable statement, health score, spending heatmap, streaks, small repeated spending and a month-end forecast. Suggestions follow fixed rules.
 
 - Daily, weekly, and monthly reports.
 - Spending by category.
@@ -227,7 +222,7 @@ A payment slip is evidence of a transaction, not proof that the user's bank acco
 
 ### FR-13 — Notifications
 
-> **Status (2026-12-06):** Built. In-app inbox and bell, daily briefing, bill, budget and recurring notices, per-kind and per-channel preferences, Web Push and email delivery with status and retries. Push and email need their environment variables and a migration that has not been applied yet; without them the inbox works on its own.
+> **Status:** Built. Inbox and bell; briefing, bill, budget and recurring notices, and messages from Kakcent; a choice of channel per kind; Web Push and email with status and retries. A push never shows an amount. Push and email need their keys on the server.
 
 - Scheduled daily briefings.
 - Upcoming bill reminders.
@@ -238,7 +233,7 @@ A payment slip is evidence of a transaction, not proof that the user's bank acco
 
 ### FR-14 — Offline Support
 
-> **Status (2026-12-06):** Built for expense and income. Installable PWA, an offline queue that needs no setup, automatic and manual retry, idempotent replay, refused entries kept visible, pending entries shown apart from confirmed ones, and an optional passphrase-encrypted mode (ADR-005). Transfers and expense-with-change stay online-only.
+> **Status:** Built for expenses and income. Installable, a queue that needs no setup, automatic and manual retry, safe replay, refused entries kept visible, optional encryption ([ADR-005](decision-log.md#adr-005-offline-queue)). Transfers and expense with change need a connection.
 
 - Installable PWA.
 - Offline capture of manual transactions.
@@ -249,7 +244,7 @@ A payment slip is evidence of a transaction, not proof that the user's bank acco
 
 ### FR-15 — External Bank Integration
 
-> **Status (2026-12-06):** Not built. Conditional on an official, authorized bank API; nothing in the product depends on it.
+> **Status:** Not built. It depends on an official bank API, and nothing in the product needs it.
 
 Official bank integrations may be added only where supported and authorized.
 
@@ -340,10 +335,8 @@ The product does not include:
 
 These may be considered in future product versions.
 
-## 6. Scope interpretation and staging
+## 6. Scope
 
-All of FR-01 to FR-15 remain in the requirements baseline. A requirement being listed
-here does not mean it is implemented or released; the status lines above say what
-exists. FR-15 remains conditional on official bank
-availability and authorization. Security, monetary accuracy and privacy are release gates
-throughout.
+All of FR-01 to FR-15 stay in the baseline. Listing a requirement here does not mean it is
+finished; the status lines say what exists. FR-15 stays conditional on an official, authorized
+bank API. Security, exact money and privacy are release gates throughout.

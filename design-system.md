@@ -1,7 +1,7 @@
 # Design system — កាក់សេន (Kakcent)
 
-**Status:** In force for all UI code. The palette and phone navigation follow Finora
-(owner decision, 2026-12-11); the logo keeps its own colours (`brand-identity.md`). A future rebrand changes only the token values in
+In force for all interface code. The logo has its own colours
+([brand-identity.md](brand-identity.md)). A rebrand changes only the token values in
 `src/app/globals.css`, never the component code.
 
 **Source of truth:** `src/app/globals.css` (tokens) and `src/components/` (components).
@@ -50,7 +50,7 @@ Use the Tailwind class built from the token name: `bg-primary`, `text-primary-fo
 | `emphasis` / `emphasis-foreground`         | The filled card behind a page's headline balance. Brand blue in both themes                                                                 |
 | `brand-ocean`, `brand-steel`, `brand-cyan` | Logo and illustration only. Do not build UI surfaces with these                                                                             |
 
-Primary is Finora's brand blue (`#1b4d72`) in light mode and its teal (`#64b3c2`) in dark
+Primary is a steel blue (`#1b4d72`) in light mode and its teal (`#64b3c2`) in dark
 mode, where the blue is too dark to read as text or an active state. `accent` and the
 sidebar tints are the blue at low strength; `secondary`, `muted` and borders are neutral
 zinc greys on a slate page (`#f8fafc`, dark `#090e15`). Teal is also the second chart
@@ -131,7 +131,7 @@ Tailwind's 4px scale. The steps actually used:
 All radii derive from `--radius` (0.75rem); change that one value to restyle the app.
 
 - **Elevation:** cards have a hairline (`ring-1 ring-foreground/8`) and the faintest
-  shadow (`shadow-xs`), as in Finora. Shadows are for things that float above the page: `shadow-md` for menus and
+  shadow (`shadow-xs`). Shadows are for things that float above the page: `shadow-md` for menus and
   popovers, `shadow-lg` for dialogs and sheets.
 - **Motion:** `duration-100` for hover and press, `duration-200` for overlays entering,
   with `ease-standard`. Animate opacity and transform only. Reduced-motion preference is
@@ -150,7 +150,7 @@ do not hand-write a primitive that shadcn provides, and do not put app or domain
 in this folder.
 
 Available: `alert-dialog`, `badge`, `button`, `card`, `dialog`, `dropdown-menu`, `input`,
-`label`, `select`, `separator`, `sheet`, `sidebar`, `skeleton`, `sonner`, `tabs`, `tooltip`.
+`label`, `popover`, `separator`, `sheet`, `sidebar`, `skeleton`, `sonner`, `tabs`, `tooltip`.
 
 **Button**
 
@@ -172,17 +172,19 @@ like buttons use `render={<Link href="…" />}`; `Button` detects this and sets 
 
 ### App components — `src/components/`
 
-| Component                  | Folder   | Use                                                       |
-| -------------------------- | -------- | --------------------------------------------------------- |
-| `PageHeader`               | `shell/` | Title, description and actions at the top of every page   |
-| `EmptyState`               | `shell/` | A list with nothing in it: icon, one sentence, one action |
-| `Explainer`                | `shell/` | How a figure is worked out, folded under one line         |
-| `Field`                    | `forms/` | Label + control + hint or error for every form control    |
-| `SubmitButton`             | `forms/` | Submit with pending state                                 |
-| `NativeSelect`, `Textarea` | `forms/` | Form controls styled to match `Input`                     |
-| `MoneyText`                | `money/` | **Every** amount shown to the user                        |
-| `BrandMark`, `BrandLockup` | `brand/` | Logo                                                      |
-| `VoiceInput`               | `voice/` | Speech-to-text button with its privacy note               |
+| Component                   | Folder   | Use                                                                                                                             |
+| --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `PageHeader`                | `shell/` | Title, description and actions at the top of every page                                                                         |
+| `EmptyState`                | `shell/` | A list with nothing in it: icon, one sentence, one action                                                                       |
+| `Explainer`                 | `shell/` | How a figure is worked out, folded under one line                                                                               |
+| `Field`                     | `forms/` | Label + control + hint or error for every form control                                                                          |
+| `SubmitButton`              | `forms/` | Submit with pending state                                                                                                       |
+| `NativeSelect`, `Textarea`  | `forms/` | Form controls styled to match `Input`                                                                                           |
+| `DatePicker`, `MonthPicker` | `forms/` | Dates and months. Do not use `type="date"` or `type="month"`: browsers draw those in the language of the device, not of the app |
+| `UserAvatar`                | `shell/` | A person's photo, with their initial behind it. Next to a page title, pass it as `media` to `PageHeader`                        |
+| `MoneyText`                 | `money/` | **Every** amount shown to the user                                                                                              |
+| `BrandMark`, `BrandLockup`  | `brand/` | Logo                                                                                                                            |
+| `VoiceInput`                | `voice/` | Speech-to-text button with its privacy note                                                                                     |
 
 ### Feature components — `src/features/<feature>/components/`
 
@@ -245,15 +247,3 @@ widget, move it down into `src/components/`.
 - **Rebrand:** edit the `:root` and `.dark` blocks only, then update the three hex
   values that cannot read CSS variables: `themeColor` in `src/app/[locale]/layout.tsx`,
   and `theme_color` / `background_color` in `src/app/manifest.ts`.
-
-## 10. Relation to Finora
-
-Kakcent has Finora's look: the same brand blue and teal, the same slate page and zinc
-greys, the same emerald and rose for money in and out, rounded cards with a soft
-shadow, and the same phone navigation (raised Add button, More as a launcher sheet). It
-does not share Finora's implementation. Finora used raw `brand-*` /
-`accent-*` colour scales directly in pages; Kakcent uses semantic tokens so themes and a
-future rebrand need no component changes. Finora utilities carried over as tokens or
-utilities here: safe-area padding, hidden scrollbars for swipe rows, tabular digits and
-print styling. Not carried over: the 10-step colour scales, the `mobile-carousel` /
-`mobile-sheet` override classes, and custom scrollbar styling.

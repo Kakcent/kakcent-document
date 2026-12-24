@@ -1,7 +1,7 @@
 # Project structure
 
-**Status:** Describes the repository as built. The import rules below are enforced by
-ESLint (`eslint.config.mjs`), so `npm run lint` fails when a layer is crossed.
+Where things are in the app's repository. ESLint enforces the import rules below, so
+`npm run lint` fails when a layer is crossed.
 
 ## Layout
 
@@ -12,28 +12,31 @@ kakcent/
 │   │   ├── [locale]/(auth)/      Sign-in, sign-up, password reset
 │   │   ├── [locale]/(app)/       Signed-in product pages
 │   │   ├── [locale]/(admin)/     Admin site
-│   │   └── api/                  Route handlers (auth callback, export, jobs)
+│   │   └── api/                  Route handlers: auth, avatar, export, jobs, keep-alive
 │   ├── features/<feature>/       One folder per business capability
 │   ├── components/
-│   │   ├── ui/                   shadcn primitives (generated, generic)
+│   │   ├── ui/                   shadcn primitives (generic)
 │   │   ├── forms/ money/ brand/ voice/ pwa/ charts/   Shared app components
 │   │   └── shell/                App frame: sidebar, header, tab bar, page header
 │   ├── lib/                      Framework-free helpers and infrastructure
 │   │   ├── supabase/             Clients and database types
 │   │   ├── auth/                 Session and admin guards
-│   │   └── money/                Exact money arithmetic and formatting
+│   │   ├── money/                Exact money arithmetic and formatting
+│   │   ├── fx/                   Display exchange rates
+│   │   └── ai/                   Optional AI gateway
 │   ├── i18n/                     next-intl routing and request config
 │   ├── hooks/                    Generic React hooks
 │   └── proxy.ts                  Locale routing and session refresh
 ├── messages/                     en.json and km.json (kept in step by a test)
 ├── supabase/
 │   ├── migrations/               Forward-only SQL migrations
-│   └── tests/                    pgTAP: RLS and ledger invariants
+│   └── tests/                    pgTAP: access rules and ledger rules
 ├── tests/
 │   ├── unit/                     Cross-cutting unit tests
 │   └── e2e/                      Playwright
-├── scripts/                      Build and job scripts
-└── docs/
+├── public/                       Icons, service worker and offline page
+├── scripts/                      Setup and job scripts
+└── .github/                      Checks, deployment, release, README images
 ```
 
 ## Dependency rule
@@ -85,15 +88,35 @@ Conventions:
 4. Route in `src/app/[locale]/(app)/<name>/page.tsx` and a nav entry in
    `components/shell/nav-items.ts`.
 5. Messages in both `messages/en.json` and `messages/km.json`.
-6. UI built from `docs/design-system.md`.
+6. UI built from the [design system](design-system.md).
+
+## Features
+
+| Folder          | Capability                                              |
+| --------------- | ------------------------------------------------------- |
+| `accounts`      | Money accounts, balances, reconciliation                |
+| `admin`         | Admin site                                              |
+| `assistant`     | Questions answered from the user's records              |
+| `auth`          | Sign-up, sign-in, passwords, redirects                  |
+| `categories`    | Built-in and custom categories                          |
+| `dashboard`     | Home page, allowance, spendable estimate                |
+| `fx`            | Exchange rate for estimates                             |
+| `imports`       | Bank statements                                         |
+| `insights`      | Health score, heatmap, streaks, small repeated expenses |
+| `landing`       | Public front page                                       |
+| `notifications` | Inbox, preferences, push and email delivery             |
+| `offline`       | Queue for entries made without signal                   |
+| `planning`      | Budgets, goals, bills                                   |
+| `profile`       | Preferences, photo, data export and account deletion    |
+| `reports`       | Month report, week view, statement, CSV                 |
+| `transactions`  | Entries, transfers, slips, quick add                    |
 
 ## Known debt
 
-- `src/lib/supabase/product.types.ts` hand-declares the tables and functions added after
-  the first migrations, and `database.types.ts` was edited to merge it in. Running
-  `npm run db:types` today would overwrite that edit. Regenerate from the local stack
-  (needs Docker), delete `product.types.ts`, and keep only the RPC JSON payload types.
-- `offline` and `transactions` import each other (`offline/queue.ts` calls the record
-  action, the entry forms call `recordOrQueue`). The queue rules in
-  `offline/queue-core.ts` already receive the send function as a parameter; only the
-  browser wiring in `queue.ts` still imports the action directly.
+- `src/lib/supabase/product.types.ts` and `admin.types.ts` declare some tables and functions
+  by hand, and `database.types.ts` was edited to merge them. `npm run db:types` would
+  overwrite that edit. Regenerate from the local stack, then remove the hand-written types.
+- `offline` and `transactions` import each other. The queue rules in `queue-core.ts` are
+  already independent; only the browser wiring in `queue.ts` imports the action.
+- One browser test, "offline vault encrypts capture", is switched off. It describes an earlier
+  design and needs rewriting.

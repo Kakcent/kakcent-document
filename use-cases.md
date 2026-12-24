@@ -9,44 +9,44 @@ role. _Scheduler_: the Supabase Cron job that calls the worker every 10 minutes.
 
 **Where things are on a phone.** The tab bar holds Home, Transactions, the raised Add
 button (voice and slip capture), Budgets and More. More opens a sheet with every other page. The header holds
-language, theme, the assistant, the notification bell and the account menu.
+the assistant, the notification bell and the account menu, where language and theme are.
 
 ## Use cases
 
 ### UC-01 Create an account and sign in
 
-|                 |                                                                                                                                                                             |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | Guest                                                                                                                                                                       |
-| **Goal**        | Reach the dashboard with an account of their own                                                                                                                            |
-| **Starts from** | Landing page, Sign in or Create account                                                                                                                                     |
-| **Steps**       | 1. Enter name, email and a password that passes the strength check. 2. Open the confirmation email and follow the link or type the code. 3. Sign in. The dashboard opens.   |
-| **Other paths** | Sign in with Google where it is enabled. Forgot password: request a reset link, set a new password. A wrong password or an unconfirmed email shows a message and stays put. |
-| **Refused**     | A disabled account is sent back to sign in with a message, from every entry point. A protected page opened without a session redirects to sign in and returns after it.     |
-| **Result**      | A session, a profile row with the chosen language, and an empty ledger                                                                                                      |
+|                 |                                                                                                                                                                                                                     |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | Guest                                                                                                                                                                                                               |
+| **Goal**        | Reach the dashboard with an account of their own                                                                                                                                                                    |
+| **Starts from** | Landing page, Sign in or Create account                                                                                                                                                                             |
+| **Steps**       | 1. Enter name, email and a password that passes the strength check. 2. Open the confirmation email and follow the link or type the code. 3. Sign in. The dashboard opens; an administrator lands on the admin site. |
+| **Other paths** | Continue with Google; the Google photo is copied to the profile. Forgot password: request a reset link, set a new password. A wrong password or an unconfirmed email shows a message and stays put.                 |
+| **Refused**     | A disabled account is sent back to sign in with a message, from every entry point. A protected page opened without a session redirects to sign in and returns after it.                                             |
+| **Result**      | A session, a profile row with the chosen language, and an empty ledger                                                                                                                                              |
 
 ### UC-02 Manage profile and privacy
 
-|                 |                                                                                                                                                                          |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Actor**       | User                                                                                                                                                                     |
-| **Goal**        | Make the app speak their language and time, and stay in control of their data                                                                                            |
-| **Starts from** | More, Settings                                                                                                                                                           |
-| **Steps**       | 1. Set name, language, display currency, timezone, briefing time and payday. 2. Save.                                                                                    |
-| **Other paths** | Set an own USD to KHR rate for estimates. Export all data as JSON. Delete the account after typing a confirmation; everything the user owns is removed.                  |
-| **Result**      | The interface switches language at once; briefings, the allowance and "today" follow the timezone and payday. Combined totals are estimates in the display currency only |
+|                 |                                                                                                                                                                                                                                                                                                              |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Actor**       | User                                                                                                                                                                                                                                                                                                         |
+| **Goal**        | Make the app speak their language and time, and stay in control of their data                                                                                                                                                                                                                                |
+| **Starts from** | More, Settings                                                                                                                                                                                                                                                                                               |
+| **Steps**       | 1. Upload a photo. 2. Set name, language, display currency, timezone, briefing time and payday. 3. Save.                                                                                                                                                                                                     |
+| **Other paths** | Remove the photo, or go back to the Google one. Change the password after entering the current one; a Google-only user gets a link by email instead. Set an own USD to KHR rate for estimates. Export all data as JSON. Delete the account after typing a confirmation; everything the user owns is removed. |
+| **Result**      | The interface switches language at once; briefings, the allowance and "today" follow the timezone and payday. Combined totals are estimates in the display currency only                                                                                                                                     |
 
 ### UC-03 Manage money accounts
 
-|                 |                                                                                                                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                                                            |
-| **Goal**        | Mirror the places where their money really is                                                                                                                                   |
-| **Starts from** | More, Accounts                                                                                                                                                                  |
-| **Steps**       | 1. New account. 2. Choose cash, bank or e-wallet, the currency (USD or KHR) and the opening balance. 3. Save.                                                                   |
-| **Other paths** | Reconcile: enter the real balance; the difference is recorded as an adjustment entry. Archive an account that is no longer used, and restore it later.                          |
-| **Rules**       | An entry's currency always equals its account's currency. USD and KHR are never added together; a combined figure is shown only as an estimate marked "≈" with the rate it used |
-| **Result**      | Balances per currency on Accounts and on the dashboard                                                                                                                          |
+|                 |                                                                                                                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                         |
+| **Goal**        | Mirror the places where their money really is                                                                                                                                                |
+| **Starts from** | More, Accounts                                                                                                                                                                               |
+| **Steps**       | 1. New account. 2. Choose cash, bank or e-wallet, the currency (USD or KHR) and the opening balance. 3. Save.                                                                                |
+| **Other paths** | Reconcile: enter the real balance; the difference is recorded as an adjustment, which does not count as spending or income. Archive an account that is no longer used, and restore it later. |
+| **Rules**       | An entry's currency always equals its account's currency. USD and KHR are never added together; a combined figure is shown only as an estimate marked "≈" with the rate it used              |
+| **Result**      | Balances per currency on Accounts and on the dashboard                                                                                                                                       |
 
 ### UC-04 Record an expense or income
 
@@ -57,7 +57,7 @@ language, theme, the assistant, the notification bell and the account menu.
 | **Starts from** | The raised Add button, on any page. It opens the Add screen: a large microphone button, Take a photo, Upload a picture, and Type it instead                                                                                                       |
 | **Steps**       | 1. Tap the microphone and say the entry, for example "lunch 8000 riel" (UC-14), or take or upload a picture of the slip (UC-06). 2. The form appears filled in. 3. Check amount, currency, account, category, date and note. 4. Confirm and save. |
 | **Other paths** | Type it instead: quick add with the keypad, currency switch and category chips, or a typed phrase such as "coffee 2.5". Switch to Income. Use the detailed form for another account, a transfer, or an expense paid with change.                  |
-| **Afterwards**  | On Transactions: move between months, search notes, filter, edit an entry, delete it with undo.                                                                                                                                                   |
+| **Afterwards**  | On Transactions: move between months, search notes, filter, edit an entry, delete it with undo. Deleting an expense also deletes the change recorded with it.                                                                                     |
 | **Result**      | One ledger entry. Balances, budgets, the allowance and reports change with it. A repeated submit of the same form does not create a second entry                                                                                                  |
 
 ### UC-05 Transfer between accounts
@@ -108,14 +108,14 @@ language, theme, the assistant, the notification bell and the account menu.
 
 ### UC-09 Set budgets
 
-|                 |                                                                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                         |
-| **Goal**        | Put a monthly limit on all spending or on one category                                                                                       |
-| **Starts from** | Budgets tab                                                                                                                                  |
-| **Steps**       | 1. Choose the month, currency and category (or the overall budget). 2. Enter the amount and the alert percentage. 3. Save                    |
-| **Other paths** | Turn on rollover to add what was left of last month. Edit or delete a budget. Saving the same month, currency and category updates the limit |
-| **Result**      | A progress bar per budget, a warning colour past the alert level, and a budget notice when the level is reached (UC-15)                      |
+|                 |                                                                                                                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                |
+| **Goal**        | Put a monthly limit on all spending or on one category                                                                                                                                              |
+| **Starts from** | Budgets tab                                                                                                                                                                                         |
+| **Steps**       | 1. Choose the month, currency and category (or the overall budget). 2. Enter the amount and the alert percentage. 3. Save                                                                           |
+| **Other paths** | Turn on rollover to add what was left of last month. Edit or delete a budget. Saving the same month, currency and category updates the limit                                                        |
+| **Result**      | A progress bar per budget, a warning colour past the alert level, and one budget notice when the level is reached (UC-15). To hear about 100% as well, change the percentage after the first notice |
 
 ### UC-10 Save towards goals
 
@@ -154,15 +154,15 @@ language, theme, the assistant, the notification bell and the account menu.
 
 ### UC-13 Ask the assistant
 
-|                 |                                                                                                                                                                                                                        |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                                                                                                   |
-| **Goal**        | Get an answer in plain words                                                                                                                                                                                           |
-| **Starts from** | The assistant button in the header, or More, Assistant                                                                                                                                                                 |
-| **Steps**       | 1. Tap a suggested question or type one, in English or Khmer. 2. The app matches it to one of its read tools. 3. The app calculates the answer from the user's records and shows the figures it used                   |
-| **Other paths** | With the AI option switched on by the owner and the consent box ticked, the question text goes to the FreeLLMAPI gateway, which only names the tool to use. If the gateway fails, the built-in matcher answers instead |
-| **Rules**       | The model never sees records and never produces an amount. The assistant reads; it does not change anything                                                                                                            |
-| **Result**      | An answer with its facts, or a help message listing what can be asked                                                                                                                                                  |
+|                 |                                                                                                                                                                                                                |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                           |
+| **Goal**        | Get an answer in plain words                                                                                                                                                                                   |
+| **Starts from** | The assistant button in the header, or More, Assistant                                                                                                                                                         |
+| **Steps**       | 1. Tap a suggested question or type one, in English or Khmer. 2. The app matches it to one of its read tools. 3. The app calculates the answer from the user's records and shows the figures it used           |
+| **Other paths** | With the AI option switched on by the owner and the consent box ticked, the question text goes to the AI gateway, which only names the tool to use. If the gateway fails, the built-in matcher answers instead |
+| **Rules**       | The model never sees records and never produces an amount. The assistant reads; it does not change anything                                                                                                    |
+| **Result**      | An answer with its facts, or a help message listing what can be asked                                                                                                                                          |
 
 ### UC-14 Use voice
 
@@ -213,14 +213,14 @@ language, theme, the assistant, the notification bell and the account menu.
 
 ### UC-18 Administer users
 
-|                 |                                                                                                                                                       |
-| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | Admin                                                                                                                                                 |
-| **Goal**        | Help a user or stop misuse                                                                                                                            |
-| **Starts from** | Account menu, Admin, Users                                                                                                                            |
-| **Steps**       | 1. Search by name or email. 2. Open the user. 3. Change the role, fix the profile, disable or enable, reset the password, export or delete the data   |
-| **Rules**       | Checked in the app and again in the database. A reason is asked for and written to the audit log. A user who is not an admin is sent to the dashboard |
-| **Result**      | The change, and an audit record of who did it and why                                                                                                 |
+|                 |                                                                                                                                                                                                               |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | Admin                                                                                                                                                                                                         |
+| **Goal**        | Help a user or stop misuse                                                                                                                                                                                    |
+| **Starts from** | Admin site, Users                                                                                                                                                                                             |
+| **Steps**       | 1. Search by name or email. 2. Open the user. 3. Change the role, fix the profile, disable or enable, reset the password, export or delete the data                                                           |
+| **Rules**       | Checked in the app and again in the database. A reason is asked for and written to the audit log. A user who is not an admin is sent to the dashboard. An admin can open the normal app from the account menu |
+| **Result**      | The change, and an audit record of who did it and why                                                                                                                                                         |
 
 ### UC-19 Administer records and jobs
 
@@ -361,7 +361,7 @@ flowchart LR
   B --> C[Built-in matcher picks a read tool]
   C --> D{AI option on and consent ticked?}
   D -- No --> F
-  D -- Yes --> E[Question text to the FreeLLMAPI gateway, which names a tool]
+  D -- Yes --> E[Question text to the AI gateway, which names a tool]
   E -- Usable reply --> F[App reads the user's own records]
   E -- Failed or unusable --> F
   F --> G[App calculates every figure]
