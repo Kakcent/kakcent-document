@@ -74,7 +74,32 @@ Check it under **Admin → Background jobs**. Each run posts due bills, creates 
 notifications, and refreshes the exchange rate once a day. Repeating a run is safe.
 
 `vercel.json` also calls it once a day, and `run-jobs.yml` is a fallback that is off by default.
-On the free Supabase plan, `keep-supabase-active.yml` stops the project from being paused.
+
+**Keeping a free Supabase project awake.** Supabase pauses a free project after about a week
+with little activity. Two schedulers that do not depend on each other prevent that:
+
+- Supabase Cron, whose runs read and write the database every 10 minutes.
+- Vercel, which calls `/api/jobs/run` and `/api/keep-alive` once a day each.
+
+`keep-supabase-active.yml` is a third, optional one. It runs only when the repository variable
+`KEEP_ALIVE_ENABLED` is `true`. Supabase does not guarantee that activity prevents a pause;
+only a paid plan does. It sends a warning email first, so read mail from Supabase.
+
+**Clean-up.** Each run also deletes job logs older than 30 days and notifications older than
+90 days. Transactions and the admin audit log are never deleted this way.
+
+### Monitoring
+
+These pages and alerts come with the first release after 1.0.0. Point an uptime monitor at both
+pages, every 5 minutes. They need no sign-in and show only `ok` or `unavailable`.
+
+| Page               | Answers 503 when                                  |
+| ------------------ | ------------------------------------------------- |
+| `/api/health`      | The app cannot reach its database                 |
+| `/api/health/jobs` | No scheduled run has ended in the last 30 minutes |
+
+When a run has problems, every administrator also gets a notification, at most once a day. The
+details are under **Admin → Background jobs**.
 
 ## 4. Optional features
 
@@ -107,5 +132,5 @@ a schema change with a new migration.
 
 - **Backups.** The free Supabase plan keeps none. Use a paid plan, or a scheduled, encrypted
   `pg_dump`, before relying on the app for important records.
-- **Error tracking, uptime checks and usage statistics.** If added, amounts, notes, names and
+- **Error tracking and usage statistics.** If added, amounts, notes, names and
   email addresses must never be sent to them.
