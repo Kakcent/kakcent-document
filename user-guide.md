@@ -37,6 +37,7 @@ On an iPhone, push works only in the installed app.
 | Change language or theme         | The account menu, top right                                            |
 | Change my photo or password      | **Settings → Profile**                                                 |
 | Get a copy of my data            | **Settings → Data**                                                    |
+| See how a figure is worked out   | **Help**                                                               |
 
 On a phone, pages that are not in the bottom bar are under **More**.
 

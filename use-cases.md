@@ -288,7 +288,7 @@ flowchart LR
   B -- More --> F[Sheet with 11 pages]
   F --> G[Accounts, This week]
   F --> H[Goals, Bills, Reports, Insights]
-  F --> I[Assistant, Categories, Imports, Notifications, Settings]
+  F --> I[Assistant, Categories, Imports, Notifications, Settings, Help]
   G --> J([Sheet closes, page opens, More stays highlighted])
   H --> J
   I --> J

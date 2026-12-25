@@ -176,7 +176,7 @@ like buttons use `render={<Link href="…" />}`; `Button` detects this and sets 
 | --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `PageHeader`                | `shell/` | Title, description and actions at the top of every page                                                                         |
 | `EmptyState`                | `shell/` | A list with nothing in it: icon, one sentence, one action                                                                       |
-| `Explainer`                 | `shell/` | How a figure is worked out, folded under one line                                                                               |
+| `Explainer`                 | `shell/` | One folded line of explanation. Home only, for the rate behind the estimates                                                    |
 | `Field`                     | `forms/` | Label + control + hint or error for every form control                                                                          |
 | `SubmitButton`              | `forms/` | Submit with pending state                                                                                                       |
 | `NativeSelect`, `Textarea`  | `forms/` | Form controls styled to match `Input`                                                                                           |
@@ -216,9 +216,12 @@ widget, move it down into `src/components/`.
   that screen). More opens a bottom sheet with every other
   page as a three-column launcher grid, within reach of the thumb; the sidebar is a
   desktop pattern and is not used on phones. The header shows the brand on phones.
-- **Caveats and method notes:** explanations of how an estimate is calculated go in an
-  `Explainer` at the end of the card or section, not as a paragraph under the number.
-  Warnings that change what the user should do stay visible as a tinted panel.
+- **No "how it works" text on ordinary screens.** Explanations of how a figure is
+  calculated go on the Help page (`help.topics` in the message files), in both languages.
+  Pages have a title and no descriptive subtitle; the admin site is the exception.
+  Keep on the screen: errors and warnings, what is deleted or cannot be undone, consent and
+  what leaves the device, "≈" with its rate, source and date (or one tap away), an
+  "Estimate" badge on projected figures, and a field hint only when it prevents a mistake.
 - **Row actions:** list rows and item cards put edit, delete and any other per-item
   action in one `⋯` menu (`DropdownMenu`; `ItemActions` on planning cards), so the
   title and figures keep their width on a phone.
