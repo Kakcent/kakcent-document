@@ -33,28 +33,29 @@ The detailed version of each use case, with more user flows, is in [use-cases.md
 
 They follow the functional requirements in the [specification](software-requirements-specification.md).
 
-| ID    | Use case                           | Actor           | What happens                                                                                                                                               | Status                                    |
-| ----- | ---------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| UC-01 | Create an account and sign in      | Guest           | Signs up with email and password or Google, confirms the email by link or code, signs in, resets a forgotten password.                                     | Built                                     |
-| UC-02 | Manage profile and privacy         | User            | Sets a photo, language, display currency, timezone, briefing time and payday. Changes the password, exports all data or deletes the account.               | Built                                     |
-| UC-03 | Manage money accounts              | User            | Adds cash, bank and e-wallet accounts in USD or KHR with an opening balance; archives, restores and reconciles them.                                       | Built                                     |
-| UC-04 | Record an expense or income        | User            | Uses quick add (keypad, typed phrase or voice) or the detailed form. Edits, searches, filters and deletes entries, with undo.                              | Built                                     |
-| UC-05 | Transfer between accounts          | User            | Moves money between two accounts, including USD to KHR. Both sides are saved together and the rate used is stored.                                         | Built                                     |
-| UC-06 | Capture a payment slip             | User            | Photographs or shares a bank slip. Text is read on the device, the user checks every field, and the picture is kept privately with the entry after saving. | Built                                     |
-| UC-07 | Import a bank statement            | User            | Uploads CSV, XLSX or a supported PDF, maps columns, previews rows and confirms. Duplicates are skipped.                                                    | Built                                     |
-| UC-08 | Read the daily briefing            | User            | Opens the dashboard: balances per currency, today and this month, remaining budget, upcoming bills, goal progress and today's allowance.                   | Built, except a written or spoken summary |
-| UC-09 | Set budgets                        | User            | Sets a monthly limit for all spending or one category, with an alert threshold and optional rollover.                                                      | Built                                     |
-| UC-10 | Save towards goals                 | User            | Creates a savings goal with a target and date, adds contributions and follows progress.                                                                    | Built                                     |
-| UC-11 | Manage bills and recurring entries | User, Scheduler | Creates recurring income or expense rules; pauses, edits or ends them. The scheduler posts each due entry once.                                            | Built                                     |
-| UC-12 | Review reports and insights        | User            | Reads the week view, month report, printable statement, health score, spending heatmap and streaks; exports CSV.                                           | Built                                     |
-| UC-13 | Ask the assistant                  | User            | Asks a question such as "How much did I spend this week?". Answers are calculated by the app from the user's own records.                                  | Built                                     |
-| UC-14 | Use voice                          | User            | Speaks an entry or a question and can have answers read aloud, in English and in Khmer where the device supports it.                                       | Built, except spoken briefings            |
-| UC-15 | Receive notifications              | User, Scheduler | Gets briefing, bill and budget notices in the app, by push or by email, and chooses which kinds go to which channel.                                       | Built                                     |
-| UC-16 | Record while offline               | User            | Adds an expense or income without signal. It waits in a queue on the device and is sent once when the connection returns.                                  | Built                                     |
-| UC-17 | Manage custom categories           | User            | Adds own categories with a name, icon and colour, next to the built-in list; archives and restores them.                                                   | Built                                     |
-| UC-18 | Administer users                   | Admin           | Searches and creates users, changes roles, disables accounts, resets passwords, exports or deletes a user's data.                                          | Built                                     |
-| UC-19 | Administer records and jobs        | Admin           | Browses and corrects any user's entries, budgets, goals and rules, sends announcements, checks job runs and reads the audit log.                           | Built                                     |
-| UC-20 | Connect a bank directly            | User            | Sync balances from an official bank API. Only if a bank offers an authorized API; nothing depends on it.                                                   | Not built                                 |
+| ID    | Use case                           | Actor           | What happens                                                                                                                                       | Status                                    |
+| ----- | ---------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| UC-01 | Create an account and sign in      | Guest           | Signs up with email and password or Google, confirms the email by link or code, signs in, resets a forgotten password.                             | Built                                     |
+| UC-02 | Manage profile and privacy         | User            | Sets a photo, language, display currency, timezone, briefing time and payday. Changes the password, exports all data or deletes the account.       | Built                                     |
+| UC-03 | Manage money accounts              | User            | Adds cash, bank and e-wallet accounts in USD or KHR with an opening balance; archives, restores and reconciles them.                               | Built                                     |
+| UC-04 | Record an expense or income        | User            | Says or photographs it and checks later, or types it with quick add or the detailed form. Edits, searches, filters and deletes entries, with undo. |
+| UC-05 | Transfer between accounts          | User            | Moves money between two accounts, including USD to KHR. Both sides are saved together and the rate used is stored.                                 | Built                                     |
+| UC-06 | Capture a payment slip             | User            | Photographs or shares a slip and leaves. The picture is kept privately and read in the background; an unclear amount is left for the user.         |
+| UC-07 | Import a bank statement            | User            | Uploads CSV, XLSX or a supported PDF, maps columns, previews rows and confirms. Duplicates are skipped.                                            | Built                                     |
+| UC-08 | Read the daily briefing            | User            | Opens the dashboard: balances per currency, today and this month, remaining budget, upcoming bills, goal progress and today's allowance.           | Built, except a written or spoken summary |
+| UC-09 | Set budgets                        | User            | Sets a monthly limit for all spending or one category, with an alert threshold and optional rollover.                                              | Built                                     |
+| UC-10 | Save towards goals                 | User            | Creates a savings goal with a target and date, adds contributions and follows progress.                                                            | Built                                     |
+| UC-11 | Manage bills and recurring entries | User, Scheduler | Creates recurring income or expense rules; pauses, edits or ends them. The scheduler posts each due entry once.                                    | Built                                     |
+| UC-12 | Review reports and insights        | User            | Reads the week view, month report, printable statement, health score, spending heatmap and streaks; exports CSV.                                   | Built                                     |
+| UC-13 | Ask the assistant                  | User            | Asks a question such as "How much did I spend this week?". Answers are calculated by the app from the user's own records.                          | Built                                     |
+| UC-14 | Use voice                          | User            | Speaks an entry or a question and can have answers read aloud, in English and in Khmer where the device supports it.                               | Built, except spoken briefings            |
+| UC-15 | Receive notifications              | User, Scheduler | Gets briefing, bill and budget notices in the app, by push or by email, and chooses which kinds go to which channel.                               | Built                                     |
+| UC-16 | Record while offline               | User            | Adds an expense or income without signal. It waits in a queue on the device and is sent once when the connection returns.                          | Built                                     |
+| UC-17 | Manage custom categories           | User            | Adds own categories with a name, icon and colour, next to the built-in list; archives and restores them.                                           | Built                                     |
+| UC-18 | Administer users                   | Admin           | Searches and creates users, changes roles, disables accounts, resets passwords, exports or deletes a user's data.                                  | Built                                     |
+| UC-19 | Administer records and jobs        | Admin           | Browses and corrects any user's entries, budgets, goals and rules, sends announcements, checks job runs and reads the audit log.                   | Built                                     |
+| UC-20 | Connect a bank directly            | User            | Sync balances from an official bank API. Only if a bank offers an authorized API; nothing depends on it.                                           | Not built                                 |
+| UC-21 | Check the day                      | User            | Goes through everything captured, corrects what is unclear and confirms all at once.                                                               |
 
 ## User flows
 
@@ -86,18 +87,19 @@ flowchart LR
 
 ### 2. Record money
 
-The most frequent task. Four ways in, one confirmation step, and an offline queue when there is no signal.
+The most frequent task. Four ways in. What is said or photographed on the Add screen is kept at once and checked later, together; nothing counts before it is confirmed.
 
 ```mermaid
 flowchart LR
   A([Add button]) --> B{How?}
-  B -- Quick add --> C[Keypad, typed phrase or voice]
+  B -- Quick add --> C[Keypad or typed phrase]
   B -- Detailed --> D[Full form: expense, income, transfer]
-  B -- Slip --> E[Photo or shared slip, read on device]
+  B -- "Snap or speak" --> E[Kept as a capture, read in the background]
   B -- Statement --> F[Upload file, map columns, preview]
   C --> G[Check amount, account, category]
   D --> G
-  E --> G
+  E --> M[Check today, once a day]
+  M --> I
   F --> G
   G --> H{Online?}
   H -- Yes --> I[Save entry]
@@ -162,7 +164,7 @@ flowchart LR
   A([Supabase Cron calls the jobs route]) --> B{Secret valid?}
   B -- No --> C[Refuse]
   B -- Yes --> D[Post due recurring entries]
-  D --> E[Create briefing, bill and budget notices]
+  D --> E[Create briefing, evening check, bill and budget notices]
   E --> F[Deliver by push and email, retry failures]
   F --> G[Refresh the USD to KHR rate once a day]
   G --> H[(Record the job run)]
@@ -171,7 +173,7 @@ flowchart LR
 
 ## Database ERD
 
-21 tables in Postgres, plus `auth.users`, which Supabase Auth owns. Every user-owned table carries `user_id` and is protected by row-level security. Main columns are shown; timestamps such as `created_at` are left out.
+22 tables in Postgres, plus `auth.users`, which Supabase Auth owns. Every user-owned table carries `user_id` and is protected by row-level security. Main columns are shown; timestamps such as `created_at` are left out.
 
 ```mermaid
 erDiagram
@@ -185,6 +187,7 @@ erDiagram
   AUTH_USERS ||--o{ PUSH_SUBSCRIPTIONS : registers
   AUTH_USERS ||--o| FX_USER_RATES : sets
   AUTH_USERS ||--o{ ADMIN_AUDIT_LOG : "acts as admin"
+  AUTH_USERS ||--o{ CAPTURES : "to check"
   ACCOUNTS ||--o{ TRANSACTIONS : holds
   ACCOUNTS ||--o{ TRANSFERS : "from and to"
   ACCOUNTS ||--o{ RECURRING_RULES : "posts to"
@@ -206,6 +209,7 @@ erDiagram
     text timezone
     text display_currency
     time briefing_time
+    time review_time
     smallint payday_day
     user_role role
     timestamptz disabled_at
@@ -247,6 +251,17 @@ erDiagram
     rate_source rate_source
     text idempotency_key
     timestamptz deleted_at
+  }
+  CAPTURES {
+    uuid id PK "becomes the transaction id"
+    uuid user_id FK
+    text source
+    text status "waiting or read"
+    bigint amount_minor "empty when unclear"
+    uuid account_id FK
+    text words
+    boolean has_picture
+    timestamptz captured_at
   }
   TRANSACTION_RECEIPTS {
     uuid user_id FK
@@ -382,6 +397,7 @@ erDiagram
 | -------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Identity       | `auth.users`, `profiles`                                                                     | Supabase Auth owns the login. A trigger creates one profile per user holding preferences, role and disabled state. |
 | Ledger         | `accounts`, `transactions`, `transfers`, `transaction_receipts`, `account_reconciliations`   | Where money is and every change to it. A transfer is one row plus two transaction legs.                            |
+| Capture        | `captures`                                                                                   | What was said or photographed and is not confirmed yet. Confirming turns a row into a transaction and deletes it.  |
 | Planning       | `budgets`, `savings_goals`, `goal_contributions`, `recurring_rules`, `categories`            | Limits, targets, scheduled entries and the user's own categories.                                                  |
 | Import         | `import_batches`                                                                             | One row per statement file, with inserted and duplicate counts.                                                    |
 | Notifications  | `notifications`, `notification_deliveries`, `notification_preferences`, `push_subscriptions` | The in-app inbox, each push or email attempt, per-channel choices and registered devices.                          |

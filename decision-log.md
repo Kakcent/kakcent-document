@@ -27,6 +27,7 @@ Last reviewed against the code: 24 December 2026 (version 1.0.0).
 | ADR-013 | Profile photos               | One private file per user, uploaded or copied from Google. [Detail](#adr-013-profile-photos)                                                                                                          | Accepted | None                                                          |
 | ADR-014 | Speed between pages          | Reuse visited pages for up to three minutes and run next to the database. [Detail](#adr-014-speed-between-pages)                                                                                      | Accepted | None                                                          |
 | ADR-015 | What counts as spending      | Corrections do not count; future entries wait; deleting an expense deletes its change. [Detail](#adr-015-what-counts-as-spending)                                                                     | Accepted | None                                                          |
+| ADR-016 | Capture first, check later   | Photos and spoken words are kept at once, read in the background and confirmed together. [Detail](#adr-016-capture-first-check-later)                                                                 | Accepted | Accuracy on real slips and voices; a paid reader              |
 
 ## ADR-003: USD/KHR monetary representation
 
@@ -232,3 +233,30 @@ scheduler, can take up to three minutes to appear.
   back.
 
 **Consequences.** Reports can differ from the change in balance by the size of the corrections.
+
+## ADR-016: Capture first, check later
+
+**Context.** The main use of Kakcent is to snap a slip or say a spend in seconds and to check the
+whole day in one minute. The first version made the user wait for the reading and complete a form
+for every entry. There is no budget for a paid reading service.
+
+**Decision (migration `20261225000110_captures.sql`, `src/features/captures`).**
+
+1. A photo or phrase becomes a row in `captures`, separate from `transactions`, so nothing counts
+   in a balance, budget or report before the user confirms it.
+2. It is written to the device first, then sent. Its id is made on the device and becomes the id of
+   the entry, so sending or confirming twice changes nothing and the picture never has to move.
+3. Pictures are read by Tesseract on the device while Kakcent is open, one at a time, for at most
+   60 seconds each. A browser cannot do this after the app is closed; reading continues at the next
+   visit.
+4. **A doubtful amount is left empty.** A total must be labelled or be the only sum of money, and
+   two readings of the picture must agree. The user types it with the picture beside the field.
+5. Voice uses the browser's speech service. Every attempt ends in words or in a message, and the
+   same words can be typed.
+6. The scheduler sends an evening reminder, at the user's own time, only when something waits.
+7. The reading step has one interface (`draft.ts`), which the optional AI reader already uses. A
+   paid service can replace it without changing the screens or the database.
+
+**Consequences.** There is no running cost. Free reading will leave some amounts for the user, and
+its accuracy has so far been measured only on made-up slips, not on real ones. Browser speech in
+Khmer depends on the phone. Items that are never confirmed stay in Check today.

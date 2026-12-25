@@ -56,19 +56,20 @@ An admin is also a user. Steps for each use case are in [use-cases.md](use-cases
 
 The nouns of the requirements, and what became of each one:
 
-| Noun                          | Object                                 | Main responsibility                                     |
-| ----------------------------- | -------------------------------------- | ------------------------------------------------------- |
-| Person                        | `Profile`                              | Preferences, role, photo, whether the account is active |
-| Cash, bank, wallet            | `Account`                              | Holds one currency and an opening balance               |
-| Spending, income              | `Transaction`                          | One change to one account                               |
-| Moving money                  | `Transfer`                             | Pairs two transactions and stores the rate              |
-| Amount                        | `Money` (a value, not a table)         | Exact amount with its currency                          |
-| Limit                         | `Budget`                               | A month, a currency, a category and an alert percentage |
-| Target                        | `SavingsGoal`, `GoalContribution`      | What is saved towards what                              |
-| Bill, salary                  | `RecurringRule`                        | When the next entry is due                              |
-| Slip                          | `TransactionReceipt`                   | Links a private picture to an entry                     |
-| Notice                        | `Notification`, `NotificationDelivery` | What to say, and each attempt to send it                |
-| Balance, report, health score | None: calculated                       | Worked out from the entries, so they cannot disagree    |
+| Noun                          | Object                                 | Main responsibility                                                |
+| ----------------------------- | -------------------------------------- | ------------------------------------------------------------------ |
+| Person                        | `Profile`                              | Preferences, role, photo, whether the account is active            |
+| Cash, bank, wallet            | `Account`                              | Holds one currency and an opening balance                          |
+| Spending, income              | `Transaction`                          | One change to one account                                          |
+| Moving money                  | `Transfer`                             | Pairs two transactions and stores the rate                         |
+| Amount                        | `Money` (a value, not a table)         | Exact amount with its currency                                     |
+| Limit                         | `Budget`                               | A month, a currency, a category and an alert percentage            |
+| Target                        | `SavingsGoal`, `GoalContribution`      | What is saved towards what                                         |
+| Bill, salary                  | `RecurringRule`                        | When the next entry is due                                         |
+| Slip                          | `TransactionReceipt`                   | Links a private picture to an entry                                |
+| Capture                       | `Capture`                              | Something said or photographed that the user has not confirmed yet |
+| Notice                        | `Notification`, `NotificationDelivery` | What to say, and each attempt to send it                           |
+| Balance, report, health score | None: calculated                       | Worked out from the entries, so they cannot disagree               |
 
 ### Domain model
 
@@ -109,6 +110,15 @@ classDiagram
     to_amount_minor
     fx_rate
     rate_source
+  }
+  class Capture {
+    +uuid id
+    +string status
+    +bigint amountMinor
+    +string words
+    +bool hasPicture
+    +confirm() Transaction
+    +discard()
   }
   class TransactionReceipt {
     path
@@ -155,6 +165,7 @@ classDiagram
   Account "1" --> "*" RecurringRule : receives entries from
   Transfer "1" *-- "2" Transaction : two sides
   Transaction "1" *-- "0..1" TransactionReceipt : slip
+  Capture "1" ..> "0..1" Transaction : becomes, with the same id
   SavingsGoal "1" *-- "*" GoalContribution : collects
   Notification "1" *-- "*" NotificationDelivery : sent as
 ```

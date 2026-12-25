@@ -14,30 +14,33 @@ Contents: [Your first five minutes](#your-first-five-minutes) · [How do I…](#
    continue with Google. With email, open the confirmation message and follow the link.
 2. Open **Accounts → New account**. Add one account for each place you keep money, with its
    currency and what is in it now.
-3. Press the **+** button. Say the expense, photograph the slip, or choose
-   **Type it instead**. Check the fields and save.
-4. Open **Settings** and set your language, payday and briefing time.
-5. Under **Settings → Notifications**, allow push on this device.
+3. Press the **+** button. Say the expense or photograph the slip, and leave. Or choose
+   **Type it instead**.
+4. Once a day, open **Check today**, correct what is unclear and press **Confirm all**.
+5. Open **Settings** and set your language, payday and briefing time.
+6. Under **Settings → Notifications**, allow push on this device.
 
 To install it, open the browser menu and choose **Install app** or **Add to Home Screen**.
 On an iPhone, push works only in the installed app.
 
 ## How do I…
 
-| I want to…                       | Do this                                                                |
-| -------------------------------- | ---------------------------------------------------------------------- |
-| Move money between accounts      | **Transactions → Detailed → Transfer**                                 |
-| Fix or delete an entry           | **Transactions**, then **⋯** on the row. A deleted entry can be undone |
-| Be warned before I overspend     | **Budgets → New budget**, then set the alert percentage                |
-| Record rent or salary by itself  | **Bills → New rule**                                                   |
-| Save for something               | **Goals → New goal**, then add contributions                           |
-| Bring in a bank statement        | **Imports**, choose the file and account, check the rows, confirm      |
-| Correct a balance that looks off | **Accounts → ⋯ → Reconcile**, then enter the real balance              |
-| See where the money went         | **Reports**, then choose the month                                     |
-| Change language or theme         | The account menu, top right                                            |
-| Change my photo or password      | **Settings → Profile**                                                 |
-| Get a copy of my data            | **Settings → Data**                                                    |
-| See how a figure is worked out   | **Help**                                                               |
+| I want to…                         | Do this                                                                |
+| ---------------------------------- | ---------------------------------------------------------------------- |
+| Check what I snapped or said today | **Check today**, on Home or under **More**                             |
+| Change the evening reminder        | **Settings → Profile → Evening reminder**                              |
+| Move money between accounts        | **Transactions → Detailed → Transfer**                                 |
+| Fix or delete an entry             | **Transactions**, then **⋯** on the row. A deleted entry can be undone |
+| Be warned before I overspend       | **Budgets → New budget**, then set the alert percentage                |
+| Record rent or salary by itself    | **Bills → New rule**                                                   |
+| Save for something                 | **Goals → New goal**, then add contributions                           |
+| Bring in a bank statement          | **Imports**, choose the file and account, check the rows, confirm      |
+| Correct a balance that looks off   | **Accounts → ⋯ → Reconcile**, then enter the real balance              |
+| See where the money went           | **Reports**, then choose the month                                     |
+| Change language or theme           | The account menu, top right                                            |
+| Change my photo or password        | **Settings → Profile**                                                 |
+| Get a copy of my data              | **Settings → Data**                                                    |
+| See how a figure is worked out     | **Help**                                                               |
 
 On a phone, pages that are not in the bottom bar are under **More**.
 
@@ -47,17 +50,18 @@ On a phone, pages that are not in the bottom bar are under **More**.
 
 ![Adding an entry, the transaction list and the accounts page on a phone](images/record.png)
 
-| Feature                 | What it does                                                                                         |
-| ----------------------- | ---------------------------------------------------------------------------------------------------- |
-| **Quick add**           | A keypad, or a phrase such as `coffee 2.5` or `lunch 8000 riel`                                      |
-| **Voice**               | Say the entry in Khmer or English, where the browser supports speech                                 |
-| **Payment slips**       | Photograph, upload or share a slip. It is read on your device and the picture is kept with the entry |
-| **Transfers**           | Between your own accounts, also dollars to riel. The rate you really got is stored                   |
-| **Expense with change** | Pay in one account and get change back in another                                                    |
-| **Accounts**            | Cash, bank and e-wallet accounts, with archive, and reconcile to match the real balance              |
-| **Statement import**    | CSV, XLSX or a supported PDF, with a preview. Rows already imported are skipped                      |
-| **Categories**          | A built-in list plus your own, with an icon and colour                                               |
-| **Offline**             | Without signal, expenses and income wait on the device and are sent once you are back online         |
+| Feature                 | What it does                                                                                                                                    |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Quick add**           | A keypad, or a phrase such as `coffee 2.5` or `lunch 8000 riel`                                                                                 |
+| **Voice**               | Say the entry in Khmer or English, where the browser supports speech                                                                            |
+| **Payment slips**       | Photograph, upload or share a slip and leave. It is read on your device in the background, and the picture is kept with the entry               |
+| **Check today**         | Everything you snapped or said, in one list. Nothing counts until you confirm it. An unclear amount is left for you, with the picture beside it |
+| **Transfers**           | Between your own accounts, also dollars to riel. The rate you really got is stored                                                              |
+| **Expense with change** | Pay in one account and get change back in another                                                                                               |
+| **Accounts**            | Cash, bank and e-wallet accounts, with archive, and reconcile to match the real balance                                                         |
+| **Statement import**    | CSV, XLSX or a supported PDF, with a preview. Rows already imported are skipped                                                                 |
+| **Categories**          | A built-in list plus your own, with an icon and colour                                                                                          |
+| **Offline**             | Without signal, expenses and income wait on the device and are sent once you are back online                                                    |
 
 ### Plan
 
@@ -83,7 +87,7 @@ On a phone, pages that are not in the bottom bar are under **More**.
 - **This week**, day by day.
 - **Insights:** a health score, a year of spending as a heatmap, logging streaks and small
   repeated expenses.
-- **Daily briefing** at the time you choose.
+- **Daily briefing** at the time you choose, and an **evening reminder** when something waits to be checked.
 
 ![The assistant, statement import and settings on a phone](images/assistant.png)
 

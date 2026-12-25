@@ -184,7 +184,7 @@ like buttons use `render={<Link href="…" />}`; `Button` detects this and sets 
 | `UserAvatar`                | `shell/` | A person's photo, with their initial behind it. Next to a page title, pass it as `media` to `PageHeader`                        |
 | `MoneyText`                 | `money/` | **Every** amount shown to the user                                                                                              |
 | `BrandMark`, `BrandLockup`  | `brand/` | Logo                                                                                                                            |
-| `VoiceInput`                | `voice/` | Speech-to-text button with its privacy note                                                                                     |
+| `VoiceInput`                | `voice/` | Speech-to-text button; the large form has a Khmer/English switch                                                                |
 
 ### Feature components — `src/features/<feature>/components/`
 

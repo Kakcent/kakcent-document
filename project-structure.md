@@ -98,6 +98,7 @@ Conventions:
 | `admin`         | Admin site                                              |
 | `assistant`     | Questions answered from the user's records              |
 | `auth`          | Sign-up, sign-in, passwords, redirects                  |
+| `captures`      | Snap or speak, background reading, Check today          |
 | `categories`    | Built-in and custom categories                          |
 | `dashboard`     | Home page, allowance, spendable estimate                |
 | `fx`            | Exchange rate for estimates                             |
@@ -109,7 +110,7 @@ Conventions:
 | `planning`      | Budgets, goals, bills                                   |
 | `profile`       | Preferences, photo, data export and account deletion    |
 | `reports`       | Month report, week view, statement, CSV                 |
-| `transactions`  | Entries, transfers, slips, quick add                    |
+| `transactions`  | Entries, transfers, slip pictures, quick add            |
 
 ## Known debt
 

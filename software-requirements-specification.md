@@ -167,7 +167,7 @@ The assistant must disclose missing data and avoid presenting estimates as guara
 
 ### FR-09 — Bilingual Voice Assistant
 
-> **Status:** Partly built. Voice entry, spoken questions and answers read aloud use the browser's speech features, in Khmer where the device supports it. Not built: a dedicated Khmer speech service, spoken briefings and the accuracy benchmark.
+> **Status:** Partly built. Voice entry (with a Khmer/English switch), spoken questions and answers read aloud use the browser's speech features, in Khmer where the device supports it. When speech fails, the user is told and can type. Not built: a dedicated Khmer speech service, spoken briefings and the accuracy benchmark.
 
 - English speech-to-text.
 - Khmer speech-to-text.
@@ -197,7 +197,7 @@ Bank-specific parsers must be tested against real, appropriately anonymized stat
 
 ### FR-11 — Receipt and Payment Slip Processing
 
-> **Status:** Built. A slip can be photographed, uploaded or shared to the installed app. Text is read on the device; amount, currency, merchant and reference are suggested, and the user confirms. The picture is then kept privately with the entry ([ADR-012](decision-log.md#adr-012-slip-pictures-in-storage)). Reading with AI is optional and off by default.
+> **Status:** Built. A slip can be photographed, uploaded or shared to the installed app. It is kept at once and read on the device in the background; an unclear amount is left empty, and the user confirms the day's items together ([ADR-016](decision-log.md#adr-016-capture-first-check-later)). Accuracy on real slips is not measured yet. The picture is kept privately with the entry ([ADR-012](decision-log.md#adr-012-slip-pictures-in-storage)). Reading with AI is optional and off by default.
 
 - Upload receipt images and supported payment slips.
 - Extract merchant, date, amount, currency, and reference where available.
@@ -222,7 +222,7 @@ A payment slip is evidence of a transaction, not proof that the user's bank acco
 
 ### FR-13 — Notifications
 
-> **Status:** Built. Inbox and bell; briefing, bill, budget and recurring notices, and messages from Kakcent; a choice of channel per kind; Web Push and email with status and retries. A push never shows an amount. Push and email need their keys on the server.
+> **Status:** Built. Inbox and bell; briefing, evening check, bill, budget and recurring notices, and messages from Kakcent; a choice of channel per kind; Web Push and email with status and retries. A push never shows an amount. Push and email need their keys on the server.
 
 - Scheduled daily briefings.
 - Upcoming bill reminders.
