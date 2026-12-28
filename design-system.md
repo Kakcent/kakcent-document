@@ -231,9 +231,11 @@ widget, move it down into `src/components/`.
 - **No "how it works" text on ordinary screens.** Explanations of how a figure is
   calculated go on the Help page (`help.topics` in the message files), in both languages.
   Pages have a title and no descriptive subtitle; the admin site is the exception.
-  Keep on the screen: errors and warnings, what is deleted or cannot be undone, consent and
-  what leaves the device, "≈" with its rate, source and date (or one tap away), an
+  Keep on the screen: errors and warnings, what is deleted or cannot be undone, "≈" with its rate, source and date (or one tap away), an
   "Estimate" badge on projected figures, and a field hint only when it prevents a mistake.
+- **AI is automatic.** No switch, checkbox or note asks people about AI or tells them which service
+  reads an entry. It works when it can, the app reads by itself when it cannot, and the Help page
+  says what is sent.
 - **Row actions:** list rows and item cards put edit, delete and any other per-item
   action in one `⋯` menu (`DropdownMenu`; `ItemActions` on planning cards), so the
   title and figures keep their width on a phone.

@@ -427,7 +427,7 @@ erDiagram
 - **Corrections are not spending.** A reconciliation adjustment changes the balance but is left out of spending, income, budgets and reports.
 - **Future entries wait.** An entry dated after today does not change today's balance.
 - **Profile photos are private too.** One file per user in the `avatars` bucket, visible to its owner and to administrators.
-- **Slip pictures are private.** A picture is kept in a private storage bucket, in the owner's folder, and opens only through a link that expires after a minute. With AI reading switched on by the user it is also sent to Google Gemini to be read.
+- **Slip pictures are private.** A picture is kept in a private storage bucket, in the owner's folder, and opens only through a link that expires after a minute. With Gemini on it is also sent to Google Gemini to be read.
 - **Recordings are not kept.** A recording for Gemini waits on the device until it is understood, then it is deleted. Only the words are stored.
 
 The schema itself is in `supabase/migrations`.

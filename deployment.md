@@ -12,7 +12,7 @@ limits change, so check the providers' pricing pages.
 | Google Cloud   | "Continue with Google"                        | Optional |
 | VAPID key pair | Push notifications                            | Optional |
 | Resend         | Email notifications and sign-in email         | Optional |
-| Google Gemini  | "Read with Gemini AI" and question matching   | Optional |
+| Google Gemini  | Reading entries and matching questions        | Optional |
 
 A missing optional setting switches that feature off. The app still builds and runs. Every
 variable is explained in the app's `.env.example`.

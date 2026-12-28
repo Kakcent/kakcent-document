@@ -77,20 +77,19 @@ that data sent to a provider is minimized.
 2. `answers.ts` and `answers-planning.ts` build the answer from the user’s own rows, read
    through the normal RLS-protected queries. Every amount is computed in application code.
 3. `classify.ts` can ask Gemini to pick the intent, through `src/lib/ai/gemini.ts`, the one file
-   that calls it. It runs only when `GEMINI_ENABLED` is exactly `true`, `GEMINI_API_KEY` is set
-   and the user ticks the consent box. Only the question text is sent, never ledger data. The
-   reply is accepted only if it names one allowed intent; a failed, rate-limited or unusable
-   reply falls back to the local matcher's answer. The consent box is hidden while it is off.
-4. Voice uses the browser’s own speech recognition and synthesis (`src/components/voice`), unless
-   the user switched Gemini on for the Add screen (see "Voice with Gemini" below).
+   that calls it. It runs only when `GEMINI_ENABLED` is exactly `true` and `GEMINI_API_KEY` is
+   set, then for every user without asking (see "Automatic" below). Only the question text is sent, never ledger data. The
+   reply is accepted only if it names one allowed intent; a failed, rate-limited or unusable reply,
+   or none within 8 seconds, falls back to the local matcher's answer.
+4. Voice uses the browser’s own speech recognition and synthesis (`src/components/voice`), except
+   while Gemini is on (see "Voice with Gemini" below).
 5. **AI capture**, so that recording can be by voice or by a picture instead of typing.
    `readEntryWithAiAction` (`src/features/transactions/ai-actions.ts`) sends a phrase, a recording
    or a picture shrunk in the browser, with the user's category names and currencies, and asks for
    one JSON draft. `parseDraftReply` (`ai-draft.ts`) trusts none of it: the amount must parse
    exactly in its currency through `lib/money`, the currency must be one the user has an account
    in, the category must be one of theirs, an implausible date is dropped. The draft only fills an
-   item under To check. It needs the server switch and the user's own "Read with Gemini AI" switch
-   on that device (off by default). When Gemini fails, words and pictures are read on the device.
+   item under To check. It needs only the server switch. When Gemini fails, words and pictures are read on the device.
 
 **Rules.** The model never computes an amount and never sees ledger rows, balances or
 account names. In the assistant it never states an amount at all. In capture it may
@@ -99,10 +98,18 @@ shown to the user to confirm; totals stay application code. New assistant abilit
 added as deterministic intents. No provider SDK is added:
 Gemini is called with `fetch`.
 
-**Voice with Gemini.** With the user's switch on, the Add screen records up to 20 seconds instead of
+**Voice with Gemini.** With Gemini on, the Add screen records up to 20 seconds instead of
 using the browser's speech service. The recording stays on the device until Gemini has understood
 it, then it is deleted; only the words and the draft are stored. While Gemini is busy or over its
-limit it is tried again later, and after a day it is handed to the user.
+limit it is tried again later, and after a day it is handed to the user. In the assistant the recording becomes the text of the question; when that fails, the browser's speech service is used from then on.
+
+`gemini-3.1-flash-lite` listens: with the app's instructions it understood all four Khmer and mixed test phrases (computer-made voices) in about 1.5 seconds. When it is busy or over its limit, `gemini-3.6-flash` stands in. The free tier allows that second model only 20 requests a day for the whole app, seen in December 2026.
+
+**Automatic (December 2026).** The first version asked each user with a checkbox on the Add screen and
+in the assistant. It was removed: people should only have to use the app. The Help page says what is
+sent and that Google may use it. The cost of this choice is that the server owner alone decides, so
+Gemini must stay off on a public site while the key is on the free tier, whose terms forbid personal
+data.
 
 **Reading instructions.** Pictures, phrases and recordings each have their own rules
 (`ai-draft.ts`), and the reply must follow a schema that holds only the user's own currencies and
@@ -257,7 +264,7 @@ for every entry. There is no budget for a paid reading service.
    visit.
 4. **A doubtful amount is left empty.** A total must be labelled or be the only sum of money, and
    two readings of the picture must agree. The user types it with the picture beside the field.
-5. Voice uses the browser's speech service, or Gemini when the user switched it on. Every attempt ends in words or in a message, and the
+5. Voice uses the browser's speech service, or Gemini when it is on. Every attempt ends in words or in a message, and the
    same words can be typed.
 6. The scheduler sends an evening reminder, at the user's own time, only when something waits.
 7. The reading step has one interface (`draft.ts`), which the optional Gemini reader also uses, so
