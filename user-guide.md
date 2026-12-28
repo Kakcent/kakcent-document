@@ -70,7 +70,8 @@ On a phone, pages that are not in the bottom bar are under **More**.
 - **Budgets** for the whole month or one category, with optional rollover.
 - **Spending alerts.** Choose a percentage of the budget (80% at first). When spending
   reaches it, Kakcent notifies you in the app and, if you turned them on, by push or email.
-- **Daily allowance:** what you can still spend today, and until payday.
+- **You can spend today:** what is left of today's share of your budget. Open the line below it
+  for the figure from your balances until payday.
 
 ![Savings goals, bills and the week view on a phone](images/bills.png)
 
@@ -84,7 +85,7 @@ On a phone, pages that are not in the bottom bar are under **More**.
 
 - **Reports** by month and category, compared with the month before, with a forecast, a
   printable statement and CSV export.
-- **This week**, day by day.
+- **This week**, day by day, compared with the same days of last week.
 - **Insights:** a health score, a year of spending as a heatmap, logging streaks and small
   repeated expenses.
 - **Daily briefing** at the time you choose, and an **evening reminder** when something waits to be checked.

@@ -97,14 +97,14 @@ the assistant, the notification bell and the account menu, where language and th
 
 ### UC-08 Read the daily briefing
 
-|                 |                                                                                                                                                                                      |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Actor**       | User                                                                                                                                                                                 |
-| **Goal**        | Know where they stand in one minute                                                                                                                                                  |
-| **Starts from** | Home                                                                                                                                                                                 |
-| **Sees**        | Balance per currency, the daily briefing (budget warnings, remaining budget, goal progress), today's allowance, days until payday, today and this month per currency, recent entries |
-| **Other paths** | Tap through to Budgets, Bills, Reports or Notifications. Set payday when it is missing. A balance that looks wrong leads to Reconcile                                                |
-| **Result**      | No change to data; the page is a reading of what was recorded and says so                                                                                                            |
+|                 |                                                                                                                                                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                                   |
+| **Goal**        | Know where they stand in one minute                                                                                                                                                                                    |
+| **Starts from** | Home                                                                                                                                                                                                                   |
+| **Sees**        | Balance per currency, the daily briefing (budget warnings, remaining budget, goal progress), what can be spent today (with the figure until payday folded below it), today and this month per currency, recent entries |
+| **Other paths** | Tap through to Budgets, Bills, Reports or Notifications. Set payday when it is missing. A balance that looks wrong leads to Reconcile                                                                                  |
+| **Result**      | No change to data; the page is a reading of what was recorded and says so                                                                                                                                              |
 
 ### UC-09 Set budgets
 

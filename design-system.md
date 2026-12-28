@@ -75,7 +75,10 @@ Rules:
 - Tinted panels use the token with opacity: `border-warning/40 bg-warning/10`.
 - `text-warning` fails contrast on white. Use `text-warning-strong` for words and icons.
 - A native `<progress>` is styled from tokens in `globals.css`. Its fill is the text
-  colour, so `text-expense` on the element turns an over-limit bar red.
+  colour: `text-warning-strong` for a budget that reached its alert, `text-expense` only for one
+  that is over its limit (`budgetTone`).
+- `expense` and `warning-strong` keep at least 4.5:1 as text on the page, cards, `muted` and
+  `accent`. Check all four before changing either.
 
 ## 3. Typography
 
@@ -176,7 +179,7 @@ like buttons use `render={<Link href="…" />}`; `Button` detects this and sets 
 | --------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | `PageHeader`                | `shell/` | Title, description and actions at the top of every page                                                                         |
 | `EmptyState`                | `shell/` | A list with nothing in it: icon, one sentence, one action                                                                       |
-| `Explainer`                 | `shell/` | One folded line of explanation. Home only, for the rate behind the estimates                                                    |
+| `Explainer`                 | `shell/` | One folded line. Home only: the rate behind the estimates, and the payday figure                                                |
 | `Field`                     | `forms/` | Label + control + hint or error for every form control                                                                          |
 | `SubmitButton`              | `forms/` | Submit with pending state                                                                                                       |
 | `NativeSelect`, `Textarea`  | `forms/` | Form controls styled to match `Input`                                                                                           |
@@ -197,7 +200,13 @@ widget, move it down into `src/components/`.
 - **Page:** `PageHeader`, then sections separated by `space-y-6`. Data sections sit in a
   `Suspense` boundary with a `Skeleton` that matches the final height.
 - **List row:** icon tile (`size-9 rounded-lg bg-accent text-accent-foreground`), title
-  and caption on the left, `MoneyText` on the right.
+  and caption on the left, `MoneyText` on the right. An entry's title is its note, or its
+  category without one; the caption is time, category, account, so what is cut off on a phone
+  matters least.
+- **One answer per question.** A screen gives one main figure for one question. A second way to
+  work it out is folded below, never a second card with another number.
+- **Compare like with like.** A period that is not over is compared with as many days of the one
+  before, and the label says so.
 - **Forms:** one column on phones. Validate with the feature's Zod schema; show field
   errors through `Field`, and action failures as a toast translated from the error code
   (`useActionErrorMessage`). Buttons stay enabled; the submit shows pending state.
@@ -253,6 +262,9 @@ widget, move it down into `src/components/`.
   so use the primitives).
 - Inputs have a visible `Label`; errors use `role="alert"` (built into `Field`).
 - Decorative icons get `aria-hidden="true"`.
+- A chart is a picture: it is hidden from assistive technology and not focusable
+  (`accessibilityLayer={false}`), with its figures in a list or table beside it.
+- An area that scrolls sideways without buttons in it gets `tabIndex={0}`, a label and the focus ring.
 - `html lang` follows the locale so screen readers pick the right voice.
 
 ## 9. Changing the system
