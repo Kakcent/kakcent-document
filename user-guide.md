@@ -121,3 +121,8 @@ On a phone, pages that are not in the bottom bar are under **More**.
 Administrators land here after signing in. They can manage users and roles, correct
 records, send announcements and watch the background jobs. Changes are written to an
 audit log.
+
+The overview starts with anything that needs attention, then shows how many entries were
+added each day and how: by voice, from a receipt or typed. In a list, open **⋯** on a row to
+edit, delete or restore it, and give the reason in the same window. **New notice** on the
+Notifications page writes to every user.

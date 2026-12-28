@@ -255,6 +255,13 @@ widget, move it down into `src/components/`.
 - **Row actions:** list rows and item cards put edit, delete and any other per-item
   action in one `⋯` menu (`DropdownMenu`; `ItemActions` on planning cards), so the
   title and figures keep their width on a phone.
+- **Admin lists** use one set of parts (`features/admin/components/`): `FilterPanel` keeps the
+  search in view and folds the other filters under "More filters"; `RowMenu` holds a row's
+  actions; `ConfirmDialog` asks before a change and takes the reason in the same dialog;
+  `EmptyState` when nothing is found. A form that sends or creates opens from the page's button.
+  The overview starts with what needs attention, then figures.
+- **Control height:** `Input`, `NativeSelect`, `DatePicker` and the default `Button` share one
+  height (`h-8`, `h-11` for fields on touch), so a row of fields lines up.
 - **Reference tables:** long day-by-day or audit tables fold into a collapsible card,
   closed by default, and scroll with the page rather than inside a box of their own.
 - **No account yet:** `FirstAccount` (`accounts/`) is the one empty state for it, with one-tap cash
