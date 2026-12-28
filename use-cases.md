@@ -56,7 +56,7 @@ the assistant, the notification bell and the account menu, where language and th
 | **Goal**        | Record a spend in seconds by saying it or showing it, and check it later; typing is the fallback                                                                                                               |
 | **Starts from** | The raised Add button, on any page. It opens the Add screen: a large microphone button with a Khmer/English switch, Photo, Upload and Type it, and the list To check                                           |
 | **Steps**       | 1. Say the entry, for example "lunch 8000 riel" (UC-14), or photograph the slip (UC-06). 2. "Got it" appears; leave, or add the next one. 3. Once a day, confirm the list To check on the same screen (UC-21). |
-| **Other paths** | Type it: the keypad, currency switch and category chips, or a typed phrase such as "coffee 2.5". Switch to Income. "Transfer, change or another date" opens the full form.                                     |
+| **Other paths** | Type it: the keypad, currency switch and category chips, or a typed phrase such as "coffee 2.5". Switch to Income. "More options" opens the full form (date, transfer, change) with what was entered.          |
 | **Afterwards**  | On Transactions: move between months, search notes, filter, edit an entry, delete it with undo. Deleting an expense also deletes the change recorded with it.                                                  |
 | **Result**      | A captured item waits under To check and counts nowhere until it is confirmed. A typed entry is saved at once. A repeated submit does not create a second entry                                                |
 
@@ -66,7 +66,7 @@ the assistant, the notification bell and the account menu, where language and th
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Actor**       | User                                                                                                                                        |
 | **Goal**        | Move money between two of their accounts, also between USD and KHR                                                                          |
-| **Starts from** | The Add screen, "Transfer, change or another date"                                                                                          |
+| **Starts from** | The Add screen, "Type it", then "More options"                                                                                              |
 | **Steps**       | 1. Choose the two accounts. 2. Enter the amount sent. 3. For different currencies, enter the amount received. 4. Save.                      |
 | **Rules**       | Both sides are written together or not at all. The stored rate is the one implied by the two amounts; a suggested rate is only a suggestion |
 | **Limits**      | Needs a connection; transfers are not queued offline                                                                                        |
@@ -97,14 +97,14 @@ the assistant, the notification bell and the account menu, where language and th
 
 ### UC-08 Read the daily briefing
 
-|                 |                                                                                                                                                                                                                        |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                                                                                                   |
-| **Goal**        | Know where they stand in one minute                                                                                                                                                                                    |
-| **Starts from** | Home                                                                                                                                                                                                                   |
-| **Sees**        | Balance per currency, the daily briefing (budget warnings, remaining budget, goal progress), what can be spent today (with the figure until payday folded below it), today and this month per currency, recent entries |
-| **Other paths** | Tap through to Budgets, Bills, Reports or Notifications. Set payday when it is missing. A balance that looks wrong leads to Reconcile                                                                                  |
-| **Result**      | No change to data; the page is a reading of what was recorded and says so                                                                                                                                              |
+|                 |                                                                                                                                                                                                        |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Actor**       | User                                                                                                                                                                                                   |
+| **Goal**        | Know where they stand in one minute                                                                                                                                                                    |
+| **Starts from** | Home                                                                                                                                                                                                   |
+| **Sees**        | Balance per currency, the daily briefing (a budget to watch, the next bill), what can be spent today (with the figure until payday folded below it), today and this month per currency, recent entries |
+| **Other paths** | Tap through to Budgets, Bills, Reports or Notifications. Set payday when it is missing. A balance that looks wrong leads to Reconcile                                                                  |
+| **Result**      | No change to data; the page is a reading of what was recorded and says so                                                                                                                              |
 
 ### UC-09 Set budgets
 

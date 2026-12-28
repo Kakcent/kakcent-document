@@ -117,7 +117,8 @@ Tailwind's 4px scale. The steps actually used:
   pages do not add their own outer padding).
 - Cards own their padding through `--card-spacing` (16px, or 12px with `size="sm"`).
 - Breakpoints: design for phone, then `sm` (640) for two-column forms, `md` (768) for
-  the sidebar layout. Avoid `lg` and up unless a table truly needs it.
+  the sidebar layout. Avoid `lg` and up unless a table truly needs it. Home is the exception: two
+  columns from `lg`, where they fit beside the sidebar.
 - Fixed bars respect the device edges with `pb-safe` / `pt-safe`. Page content keeps
   `pb-24` on phones so the tab bar never covers the last row.
 
@@ -203,6 +204,10 @@ widget, move it down into `src/components/`.
   and caption on the left, `MoneyText` on the right. An entry's title is its note, or its
   category without one; the caption is time, category, account, so what is cut off on a phone
   matters least.
+- **Say it once.** A list and its forecast, or a chart and its legend, never repeat the same rows:
+  fold the second one or leave it out. A chart with one value is not drawn.
+- **An action appears when it can do something.** A button for waiting items is hidden when nothing waits.
+- **One icon, one meaning.** `Bot` is the assistant, `Sparkles` is Insights.
 - **One answer per question.** A screen gives one main figure for one question. A second way to
   work it out is folded below, never a second card with another number.
 - **Compare like with like.** A period that is not over is compared with as many days of the one
@@ -224,8 +229,9 @@ widget, move it down into `src/components/`.
      entry form or show a second Add button.
   2. A new way to add (a new file type, a new form) becomes a choice on the Add screen, not
      a page, a menu item or a button elsewhere.
-  3. Order of the choices: voice, then the tiles Photo, Upload and Type it, then the
-     less common form as a `ghost` button. Text and voice exist once per screen.
+  3. Order of the choices: voice, then the tiles Photo, Upload and Type it. There is one form
+     for typing; the less common fields (date, transfer, change) open inside it with
+     "More options" and keep what was entered. Text and voice exist once per screen.
   4. One name for one thing, in both languages: "Add entry", "To check", "Type it". Do not
      bring back "Quick add", "From slip", "Detailed" or "Check today".
   5. Only one filled button in view: "Confirm all" when something is ready, otherwise the
@@ -233,7 +239,8 @@ widget, move it down into `src/components/`.
   6. When a page moves, its old address redirects: reminders and installed shortcuts keep it.
 - **Feedback:** `sonner` toast for the result of an action; an inline tinted panel for a
   condition that persists (stale balance, offline, budget warning).
-- **Phone navigation:** the tab bar holds two destinations either side of a raised
+- **Phone navigation:** on the Add screen the centre button is shown as selected, not filled.
+  The tab bar holds two destinations either side of a raised
   centre Add button that opens the Add screen. More opens a bottom sheet with every other
   page as a three-column launcher grid, within reach of the thumb; the sidebar is a
   desktop pattern and is not used on phones. The header shows the brand on phones.

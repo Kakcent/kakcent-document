@@ -108,7 +108,7 @@ It combines money tracking, automatic bills and notifications, voice and picture
 
 ### FR-05 — Daily Financial Briefing
 
-> **Status:** Partly built. The home page shows balances, today and this month, remaining budget, upcoming bills, goals, the daily allowance, spendable cash and how fresh the data is. A briefing notification arrives at the chosen time. Not built: a written or spoken summary, and one chosen insight on the home page.
+> **Status:** Partly built. The home page shows balances, today and this month, remaining budget, a budget to watch, the next bill, the daily allowance, spendable cash and how fresh the data is. A briefing notification arrives at the chosen time. Not built: a written or spoken summary, one chosen insight, and savings progress on the home page (it is on the Goals page).
 
 Generate a concise daily overview containing:
 

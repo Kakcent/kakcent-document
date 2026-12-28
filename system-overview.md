@@ -42,7 +42,7 @@ They follow the functional requirements in the [specification](software-requirem
 | UC-05 | Transfer between accounts          | User            | Moves money between two accounts, including USD to KHR. Both sides are saved together and the rate used is stored.                            | Built                                     |
 | UC-06 | Capture a payment slip             | User            | Photographs or shares a slip and leaves. The picture is kept privately and read in the background; an unclear amount is left for the user.    | Built                                     |
 | UC-07 | Import a bank statement            | User            | Uploads CSV, XLSX or a supported PDF, maps columns, previews rows and confirms. Duplicates are skipped.                                       | Built                                     |
-| UC-08 | Read the daily briefing            | User            | Opens the dashboard: balances per currency, today and this month, remaining budget, upcoming bills, goal progress and today's allowance.      | Built, except a written or spoken summary |
+| UC-08 | Read the daily briefing            | User            | Opens the dashboard: balances per currency, today and this month, remaining budget, the next bill and today's allowance.                      | Built, except a written or spoken summary |
 | UC-09 | Set budgets                        | User            | Sets a monthly limit for all spending or one category, with an alert threshold and optional rollover.                                         | Built                                     |
 | UC-10 | Save towards goals                 | User            | Creates a savings goal with a target and date, adds contributions and follows progress.                                                       | Built                                     |
 | UC-11 | Manage bills and recurring entries | User, Scheduler | Creates recurring income or expense rules; pauses, edits or ends them. The scheduler posts each due entry once.                               | Built                                     |
@@ -93,7 +93,7 @@ The most frequent task. One Add screen for every way in; only statements have th
 flowchart LR
   A([Add screen]) --> B{How?}
   B -- "Type it" --> C[Keypad or typed phrase]
-  B -- "Transfer, change or another date" --> D[Full form: expense, income, transfer]
+  C -- "More options" --> D[Full form: expense, income, transfer]
   B -- "Photo, upload or voice" --> E[Kept as a capture, read in the background]
   B -- Statement --> F[Upload file, map columns, preview]
   C --> G[Check amount, account, category]

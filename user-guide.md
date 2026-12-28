@@ -28,7 +28,7 @@ On an iPhone, push works only in the installed app.
 | I want to…                         | Do this                                                                |
 | ---------------------------------- | ---------------------------------------------------------------------- |
 | Check what I snapped or said today | The **+** button, then **To check**                                    |
-| Change the evening reminder        | **Settings → Profile → Evening reminder**                              |
+| Change the evening reminder        | **Settings → Notifications → Evening reminder**                        |
 | Move money between accounts        | The **+** button, then **Transfer, change or another date**            |
 | Fix or delete an entry             | **Transactions**, then **⋯** on the row. A deleted entry can be undone |
 | Be warned before I overspend       | **Budgets → New budget**, then set the alert percentage                |
@@ -52,7 +52,7 @@ On a phone, pages that are not in the bottom bar are under **More**.
 
 | Feature                 | What it does                                                                                                                                    |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Type it**             | A keypad, or a phrase such as `coffee 2.5` or `lunch 8000 riel`                                                                                 |
+| **Type it**             | A keypad, or a phrase such as `coffee 2.5` or `lunch 8000 riel`. **More options** adds a date, a transfer or change                             |
 | **Voice**               | Say the entry in Khmer or English, where the browser supports speech. Say several at once: "coffee 2 dollars and lunch 3 dollars"               |
 | **Payment slips**       | Photograph, upload or share a slip and leave. It is read on your device in the background, and the picture is kept with the entry               |
 | **To check**            | Everything you snapped or said, in one list. Nothing counts until you confirm it. An unclear amount is left for you, with the picture beside it |
