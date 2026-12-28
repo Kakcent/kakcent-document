@@ -21,5 +21,6 @@ The source code is in a private repository. File paths in these pages refer to i
 | Change a screen                    | [Design system](design-system.md), [Brand identity](brand-identity.md)     |
 | Put it online                      | [Deployment](deployment.md)                                                |
 
-These pages describe version 1.0.0. The code is the source of truth: when a page disagrees with
+These pages describe version 1.0.0 and the changes merged after it. Those changes are listed
+under "Unreleased" in the app's changelog. The code is the source of truth: when a page disagrees with
 it, the page needs a fix.

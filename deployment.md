@@ -15,8 +15,7 @@ limits change, so check the providers' pricing pages.
 | Google Gemini  | "Read with Gemini AI" and question matching   | Optional |
 
 A missing optional setting switches that feature off. The app still builds and runs. Every
-variable is explained in the app's
-`.env.example`.
+variable is explained in the app's `.env.example`.
 
 ## 1. Supabase
 
@@ -42,14 +41,14 @@ variable is explained in the app's
 
 1. Import the repository and add the environment variables:
 
-   | Variable                               | Value                                       |
-   | -------------------------------------- | ------------------------------------------- |
-   | `NEXT_PUBLIC_SUPABASE_URL`             | The project URL                             |
-   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The publishable key                         |
-   | `SUPABASE_SERVICE_ROLE_KEY`            | The secret key. Server only                 |
-   | `SUPABASE_FORWARD_CLIENT_IP`           | `true`, once step 1.4 is done               |
-   | `NEXT_PUBLIC_SITE_URL`                 | The app's public address                    |
-   | `CRON_SECRET`                          | A long random value: `openssl rand -hex 32` |
+   | Variable                               | Value                                                                                                                |
+   | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+   | `NEXT_PUBLIC_SUPABASE_URL`             | The project URL                                                                                                      |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | The publishable key                                                                                                  |
+   | `SUPABASE_SECRET_KEY`                  | The secret key (`sb_secret_…`). Server only. An older `service_role` key goes in `SUPABASE_SERVICE_ROLE_KEY` instead |
+   | `SUPABASE_FORWARD_CLIENT_IP`           | `true`, once step 1.4 is done                                                                                        |
+   | `NEXT_PUBLIC_SITE_URL`                 | The app's public address                                                                                             |
+   | `CRON_SECRET`                          | A long random value: `openssl rand -hex 32`                                                                          |
 
 2. `vercel.json` runs the functions in Singapore (`sin1`). Change it if your database is
    elsewhere: a page makes several database calls, so distance is what users feel most.
@@ -90,7 +89,7 @@ only a paid plan does. It sends a warning email first, so read mail from Supabas
 
 ### Monitoring
 
-These pages and alerts come with the first release after 1.0.0. Point an uptime monitor at both
+Point an uptime monitor at both
 pages, every 5 minutes. They need no sign-in and show only `ok` or `unavailable`.
 
 | Page               | Answers 503 when                                  |
@@ -109,7 +108,8 @@ details are under **Admin → Background jobs**.
   Changing the keys later disconnects every device.
 - **Email:** set `RESEND_API_KEY` and `NOTIFICATIONS_EMAIL_FROM`, from a domain verified in
   Resend.
-- **AI:** keep `GEMINI_ENABLED` off on the public site while the key is on the free tier. Read [ADR-004](decision-log.md#adr-004-ai-model-integration)
+- **AI:** set `GEMINI_ENABLED=true` and `GEMINI_API_KEY`; `GEMINI_MODEL` is optional. A key alone
+  enables nothing. Keep it off on the public site while the key is on the free tier. Read [ADR-004](decision-log.md#adr-004-ai-model-integration)
   first: slips can show names and account numbers, and the free tier forbids personal data.
 
 ## 5. The first administrator

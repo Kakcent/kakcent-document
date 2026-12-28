@@ -8,7 +8,7 @@ hold. _Open_: not decided. A new decision gets the next number and is added in t
 pull request as the code that implements it. Decisions are not deleted; a replaced one is
 marked _Superseded by ADR-nnn_.
 
-Last reviewed against the code: 24 December 2026 (version 1.0.0).
+Last reviewed against the code: 28 December 2026 (version 1.0.0 and the changes after it).
 
 | ID      | Topic                        | Decision                                                                                                                                                                                                      | Status   | Still open                                       |
 | ------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------ |
@@ -81,26 +81,23 @@ that data sent to a provider is minimized.
    and the user ticks the consent box. Only the question text is sent, never ledger data. The
    reply is accepted only if it names one allowed intent; a failed, rate-limited or unusable
    reply falls back to the local matcher's answer. The consent box is hidden while it is off.
-4. Voice uses the browser’s own speech recognition and synthesis
-   (`src/components/voice`); no speech provider is integrated.
-5. **AI capture**, so that recording can be by voice or by a picture instead of typing. `draftEntryWithAiAction`
-   (`src/features/transactions/ai-actions.ts`) sends the transcript, or the picture
-   shrunk in the browser, with the user's category names and currencies, and asks for
-   one JSON draft. `parseDraftReply` (`ai-draft.ts`) trusts none of it: the amount must
-   parse exactly in its currency through `lib/money`, the currency must be one the user
-   has an account in, the category must be one of theirs, an implausible date is
-   dropped. The draft only pre-fills the confirmation form. It needs the server switch
-   and the user's own "Read with Gemini AI" switch on that device (off by default). When the
-   Gemini fails, the transcript is parsed on the device and a picture can be read on
-   the device as before.
+4. Voice uses the browser’s own speech recognition and synthesis (`src/components/voice`), unless
+   the user switched Gemini on for the Add screen (see "Voice with Gemini" below).
+5. **AI capture**, so that recording can be by voice or by a picture instead of typing.
+   `readEntryWithAiAction` (`src/features/transactions/ai-actions.ts`) sends a phrase, a recording
+   or a picture shrunk in the browser, with the user's category names and currencies, and asks for
+   one JSON draft. `parseDraftReply` (`ai-draft.ts`) trusts none of it: the amount must parse
+   exactly in its currency through `lib/money`, the currency must be one the user has an account
+   in, the category must be one of theirs, an implausible date is dropped. The draft only fills an
+   item under To check. It needs the server switch and the user's own "Read with Gemini AI" switch
+   on that device (off by default). When Gemini fails, words and pictures are read on the device.
 
 **Rules.** The model never computes an amount and never sees ledger rows, balances or
 account names. In the assistant it never states an amount at all. In capture it may
 copy the one amount written on a slip or said in a phrase, which is then validated and
 shown to the user to confirm; totals stay application code. New assistant abilities are
 added as deterministic intents. No provider SDK is added:
-Gemini is called with `fetch`. Do not turn the flag on in a shared environment
-until the open points below are settled.
+Gemini is called with `fetch`.
 
 **Voice with Gemini.** With the user's switch on, the Add screen records up to 20 seconds instead of
 using the browser's speech service. The recording stays on the device until Gemini has understood
@@ -197,7 +194,7 @@ rule.
 1. A private bucket `receipts`, JPEG only, 2 MB per file. The picture is shrunk in the browser (longest side 1600px) before upload.
 2. Path `<user id>/<transaction id>.jpg`. Storage policies let a signed-in user read, add, replace and remove only objects under their own folder. Administrators get no policy: a slip can show names and account numbers.
 3. `transaction_receipts` links one picture to one entry. A row can only be written by the owner, for an entry that is theirs, with exactly that path (a check constraint).
-4. The picture is uploaded after the entry is saved, with the user's own session, so the policies decide and not application code. An entry queued offline is saved without its picture.
+4. The picture is uploaded with the user's own session, so the policies decide and not application code. Since [ADR-016](#adr-016-capture-first-check-later) it is uploaded with the capture, before the entry exists, and the capture's id becomes the entry's id. Without a connection it waits on the device.
 5. Viewing uses a signed URL that expires after 60 seconds; nothing is public.
 6. Deleting an account (by the user or by an administrator) removes the files through the Storage API first, then the rows go by cascade. The data export lists the stored pictures.
 
@@ -260,11 +257,11 @@ for every entry. There is no budget for a paid reading service.
    visit.
 4. **A doubtful amount is left empty.** A total must be labelled or be the only sum of money, and
    two readings of the picture must agree. The user types it with the picture beside the field.
-5. Voice uses the browser's speech service. Every attempt ends in words or in a message, and the
+5. Voice uses the browser's speech service, or Gemini when the user switched it on. Every attempt ends in words or in a message, and the
    same words can be typed.
 6. The scheduler sends an evening reminder, at the user's own time, only when something waits.
-7. The reading step has one interface (`draft.ts`), which the optional AI reader already uses. A
-   paid service can replace it without changing the screens or the database.
+7. The reading step has one interface (`draft.ts`), which the optional Gemini reader also uses, so
+   the reader can change without changing the screens or the database.
 
 **Consequences.** There is no running cost. Free reading will leave some amounts for the user, and
 its accuracy has so far been measured only on made-up slips, not on real ones. Browser speech in

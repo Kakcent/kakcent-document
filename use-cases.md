@@ -8,7 +8,7 @@ the detailed version and uses the same UC numbers.
 role. _Scheduler_: the Supabase Cron job that calls the worker every 10 minutes.
 
 **Where things are on a phone.** The tab bar holds Home, Transactions, the raised Add
-button (voice and slip capture), Budgets and More. More opens a sheet with every other page. The header holds
+button (add entries and check them), Budgets and More. More opens a sheet with every other page. The header holds
 the assistant, the notification bell and the account menu, where language and theme are.
 
 ## Use cases
@@ -32,7 +32,7 @@ the assistant, the notification bell and the account menu, where language and th
 | **Actor**       | User                                                                                                                                                                                                                                                                                                         |
 | **Goal**        | Make the app speak their language and time, and stay in control of their data                                                                                                                                                                                                                                |
 | **Starts from** | More, Settings                                                                                                                                                                                                                                                                                               |
-| **Steps**       | 1. Upload a photo. 2. Set name, language, display currency, timezone, briefing time and payday. 3. Save.                                                                                                                                                                                                     |
+| **Steps**       | 1. Upload a photo. 2. Set name, language, display currency, timezone, briefing time, evening reminder and payday. 3. Save.                                                                                                                                                                                   |
 | **Other paths** | Remove the photo, or go back to the Google one. Change the password after entering the current one; a Google-only user gets a link by email instead. Set an own USD to KHR rate for estimates. Export all data as JSON. Delete the account after typing a confirmation; everything the user owns is removed. |
 | **Result**      | The interface switches language at once; briefings, the allowance and "today" follow the timezone and payday. Combined totals are estimates in the display currency only                                                                                                                                     |
 
@@ -209,7 +209,7 @@ the assistant, the notification bell and the account menu, where language and th
 | **Starts from** | More, Categories                                                                    |
 | **Steps**       | 1. Add category. 2. Choose expense or income, a name, an icon and a colour. 3. Save |
 | **Other paths** | Archive a category and restore it later; entries that used it keep it               |
-| **Result**      | The category appears in quick add, budgets and reports                              |
+| **Result**      | The category appears when adding or checking an entry, in budgets and in reports    |
 
 ### UC-18 Administer users
 
@@ -261,7 +261,7 @@ flowchart LR
   D --> E[Home is empty]
   E --> F[More, Accounts: add cash and bank]
   F --> G[Add button: first expense]
-  G --> H[Settings: language, payday, briefing time]
+  G --> H[Settings: language, payday, reminder times]
   H --> I[Allow notifications on this phone]
   I --> J([Home shows balances and the briefing])
 ```
@@ -297,7 +297,7 @@ flowchart LR
   B -- Transactions --> D[Month list, search, filters]
   B -- Budgets --> E[Budgets]
   B -- Add --> K[Add entries and check them]
-  B -- More --> F[Sheet with 11 pages]
+  B -- More --> F[Sheet with 12 pages]
   F --> G[Accounts, This week]
   F --> H[Goals, Bills, Reports, Insights]
   F --> I[Assistant, Categories, Imports, Notifications, Settings, Help]

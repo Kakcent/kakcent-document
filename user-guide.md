@@ -17,7 +17,7 @@ Contents: [Your first five minutes](#your-first-five-minutes) · [How do I…](#
 3. Press the **+** button. Say the expense or photograph the slip, and leave. Or choose
    **Type it**.
 4. Once a day, press **+** again, correct what is unclear under **To check** and press **Confirm all**.
-5. Open **Settings** and set your language, payday and briefing time.
+5. Open **Settings** and set your language, payday and reminder times.
 6. Under **Settings → Notifications**, allow push on this device.
 
 To install it, open the browser menu and choose **Install app** or **Add to Home Screen**.

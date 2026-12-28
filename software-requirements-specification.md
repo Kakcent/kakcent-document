@@ -1,12 +1,12 @@
 # Kakcent: Software Requirements Specification (SRS)
 
-|                |                                                  |
-| -------------- | ------------------------------------------------ |
-| **Version**    | 2.0, 24 December 2026                            |
-| **Describes**  | Kakcent 1.0.0                                    |
-| **Platform**   | Responsive web application, installable as a PWA |
-| **Languages**  | Khmer and English                                |
-| **Currencies** | USD and KHR                                      |
+|                |                                                           |
+| -------------- | --------------------------------------------------------- |
+| **Version**    | 2.1, 28 December 2026                                     |
+| **Describes**  | Kakcent 1.0.0 and the unreleased changes in the changelog |
+| **Platform**   | Responsive web application, installable as a PWA          |
+| **Languages**  | Khmer and English                                         |
+| **Currencies** | USD and KHR                                               |
 
 FR-01 to FR-15 are the source of truth for scope. The status line under each one says what the
 code does today:
@@ -65,7 +65,7 @@ It combines money tracking, automatic bills and notifications, voice and picture
 
 ### FR-01 — Authentication and Profile
 
-> **Status:** Built. Email and password sign-up with an emailed code or link, Google sign-in, password reset and change, profile (photo, language, display currency, timezone, briefing time, payday, notifications), isolation by row-level security, account deletion, JSON export of everything and CSV export of entries.
+> **Status:** Built. Email and password sign-up with an emailed code or link, Google sign-in, password reset and change, profile (photo, language, display currency, timezone, briefing time, evening reminder, payday, notifications), isolation by row-level security, account deletion, JSON export of everything and CSV export of entries.
 
 - Email/password authentication and supported OAuth login.
 - Password reset and secure session management.
@@ -85,7 +85,7 @@ It combines money tracking, automatic bills and notifications, voice and picture
 
 ### FR-03 — Transaction Management
 
-> **Status:** Built. Expense, income, transfers with two sides saved together, expense with change, edit, search, filters, delete with undo, recurring entries, protection against duplicates. Anything read from text, voice or a slip opens in a form the user confirms.
+> **Status:** Built. Expense, income, transfers with two sides saved together, expense with change, edit, search, filters, delete with undo, recurring entries, protection against duplicates. A typed phrase fills a form; anything said or photographed waits under To check until the user confirms it.
 
 - Record expenses, income, and transfers.
 - Edit, categorize, search, filter, and soft-delete transactions.
@@ -149,7 +149,7 @@ If financial information is incomplete, the system must display an appropriate w
 
 ### FR-08 — AI Financial Assistant
 
-> **Status:** Built. A question is matched to a fixed list of read questions, and the app calculates every figure. An optional model can do the matching; it is off by default ([ADR-004](decision-log.md#adr-004-ai-model-integration)).
+> **Status:** Built. A question is matched to a fixed list of read questions, and the app calculates every figure. Google Gemini can do the matching; it is off by default ([ADR-004](decision-log.md#adr-004-ai-model-integration)).
 
 Users can ask questions such as:
 
@@ -167,7 +167,7 @@ The assistant must disclose missing data and avoid presenting estimates as guara
 
 ### FR-09 — Bilingual Voice Assistant
 
-> **Status:** Partly built. Voice entry (with a Khmer/English switch), spoken questions and answers read aloud use the browser's speech features, in Khmer where the device supports it. When speech fails, the user is told and can type. Not built: a dedicated Khmer speech service, spoken briefings and the accuracy benchmark.
+> **Status:** Partly built. Voice entry (with a Khmer/English switch), spoken questions and answers read aloud use the browser's speech features, in Khmer where the device supports it. When speech fails, the user is told and can type. On the Add screen, a recording can be understood by Google Gemini instead; that is optional and off by default. Not built: spoken briefings and the accuracy benchmark.
 
 - English speech-to-text.
 - Khmer speech-to-text.
@@ -197,7 +197,7 @@ Bank-specific parsers must be tested against real, appropriately anonymized stat
 
 ### FR-11 — Receipt and Payment Slip Processing
 
-> **Status:** Built. A slip can be photographed, uploaded or shared to the installed app. It is kept at once and read on the device in the background; an unclear amount is left empty, and the user confirms the day's items together ([ADR-016](decision-log.md#adr-016-capture-first-check-later)). Accuracy on real slips is not measured yet. The picture is kept privately with the entry ([ADR-012](decision-log.md#adr-012-slip-pictures-in-storage)). Reading with AI is optional and off by default.
+> **Status:** Built. A slip can be photographed, uploaded or shared to the installed app. It is kept at once and read on the device in the background; an unclear amount is left empty, and the user confirms the day's items together ([ADR-016](decision-log.md#adr-016-capture-first-check-later)). Accuracy on real slips is not measured yet. The picture is kept privately with the entry ([ADR-012](decision-log.md#adr-012-slip-pictures-in-storage)). Reading with Google Gemini is optional and off by default. The date printed on a slip is not used; the entry gets the time of capture.
 
 - Upload receipt images and supported payment slips.
 - Extract merchant, date, amount, currency, and reference where available.

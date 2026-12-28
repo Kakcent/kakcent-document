@@ -12,7 +12,7 @@ kakcent/
 │   │   ├── [locale]/(auth)/      Sign-in, sign-up, password reset
 │   │   ├── [locale]/(app)/       Signed-in product pages
 │   │   ├── [locale]/(admin)/     Admin site
-│   │   └── api/                  Route handlers: auth, avatar, export, jobs, keep-alive
+│   │   └── api/                  Route handlers: auth, avatar, captures, export, health, jobs, keep-alive
 │   ├── features/<feature>/       One folder per business capability
 │   ├── components/
 │   │   ├── ui/                   shadcn primitives (generic)
@@ -102,6 +102,7 @@ Conventions:
 | `categories`    | Built-in and custom categories                          |
 | `dashboard`     | Home page, allowance, spendable estimate                |
 | `fx`            | Exchange rate for estimates                             |
+| `help`          | The Help page: how figures are worked out               |
 | `imports`       | Bank statements                                         |
 | `insights`      | Health score, heatmap, streaks, small repeated expenses |
 | `landing`       | Public front page                                       |
@@ -110,7 +111,7 @@ Conventions:
 | `planning`      | Budgets, goals, bills                                   |
 | `profile`       | Preferences, photo, data export and account deletion    |
 | `reports`       | Month report, week view, statement, CSV                 |
-| `transactions`  | Entries, transfers, slip pictures, quick add            |
+| `transactions`  | Entries, transfers, slip pictures, reading by Gemini    |
 
 ## Known debt
 

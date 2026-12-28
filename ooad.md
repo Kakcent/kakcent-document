@@ -10,7 +10,7 @@ Contents: [How to read this](#how-to-read-this) · [Analysis](#analysis) ·
 
 Kakcent is written in TypeScript with **types, interfaces and functions, and very few
 classes**. The only classes are error types: `UnauthorizedError`, `MoneyError`,
-`VaultLockedError` and `DeliveryUnavailable`. The object-oriented ideas are still there, in
+`VaultLockedError`, `DeliveryUnavailable` and `UnreadableError`. The object-oriented ideas are still there, in
 another form:
 
 | Idea          | In Kakcent                                                                                         |
@@ -37,15 +37,16 @@ flowchart LR
   subgraph Kakcent
     U1(Create account and sign in)
     U2(Record income, expense, transfer)
-    U3(Capture a slip or import a statement)
+    U3(Snap or say a spend, then check the day)
     U4(Plan budgets, goals and bills)
     U5(Read reports and ask the assistant)
+    U9(Import a statement)
     U6(Manage profile, photo and data)
     U7(Manage users and records)
     U8(Post due bills and send notifications)
   end
   G --> U1
-  U --> U2 & U3 & U4 & U5 & U6
+  U --> U2 & U3 & U4 & U5 & U6 & U9
   A --> U7
   S --> U8
 ```
@@ -112,13 +113,15 @@ classDiagram
     rate_source
   }
   class Capture {
-    +uuid id
-    +string status
-    +bigint amountMinor
-    +string words
-    +bool hasPicture
-    +confirm() Transaction
-    +discard()
+    source
+    status
+    kind
+    amount_minor
+    currency
+    category
+    words
+    has_picture
+    captured_at
   }
   class TransactionReceipt {
     path
@@ -175,15 +178,16 @@ profile per user.
 
 ### Rules that must always hold
 
-| Rule                                           | Kept by                                              |
-| ---------------------------------------------- | ---------------------------------------------------- |
-| An entry has the currency of its account       | Trigger `transactions_enforce_account`               |
-| A transfer always has both sides               | `create_transfer()` and trigger `transfer_pair`      |
-| The same submission is saved once              | Unique `(user_id, idempotency_key)`                  |
-| Users see only their own rows                  | Row-level security                                   |
-| Users cannot change their own role             | Trigger `profiles_protect_role`                      |
-| A rule cannot run on an archived account       | Trigger `recurring_rules_active_account`             |
-| Balance corrections are not spending or income | The report functions leave out category `adjustment` |
+| Rule                                           | Kept by                                                                           |
+| ---------------------------------------------- | --------------------------------------------------------------------------------- |
+| An entry has the currency of its account       | Trigger `transactions_enforce_account`                                            |
+| A transfer always has both sides               | `create_transfer()` and trigger `transfer_pair`                                   |
+| The same submission is saved once              | Unique `(user_id, idempotency_key)`                                               |
+| Users see only their own rows                  | Row-level security                                                                |
+| Users cannot change their own role             | Trigger `profiles_protect_role`                                                   |
+| A rule cannot run on an archived account       | Trigger `recurring_rules_active_account`                                          |
+| A capture counts nowhere until it is confirmed | It is in `captures`, not `transactions`; `confirm_captures()` moves complete ones |
+| Balance corrections are not spending or income | The report functions leave out category `adjustment`                              |
 
 ## Design
 
@@ -329,6 +333,51 @@ classDiagram
 
 A sender is `null` when its channel is not configured. The rest of the code stays the same.
 
+### Reading a capture: one draft, three readers
+
+```mermaid
+classDiagram
+  class processCaptures {
+    <<module>>
+    +processCaptures(options)
+  }
+  class CaptureDraft {
+    <<value object>>
+    kind
+    amountMinor
+    currency
+    accountId
+    category
+    note
+  }
+  class OutboxItem {
+    IndexedDB, on this device
+    id
+    words
+    picture
+    recording
+  }
+  class draftFromWords {
+    phrase rules, on the device
+  }
+  class draftFromSlip {
+    Tesseract, on the device
+  }
+  class draftFromAi {
+    Google Gemini, optional
+  }
+  processCaptures ..> OutboxItem : sends
+  processCaptures ..> draftFromWords
+  processCaptures ..> draftFromSlip
+  processCaptures ..> draftFromAi
+  draftFromWords ..> CaptureDraft : creates
+  draftFromSlip ..> CaptureDraft : creates
+  draftFromAi ..> CaptureDraft : creates
+```
+
+Every reader returns the same `CaptureDraft`, so the list to check does not know which one was
+used. Only `lib/ai/gemini.ts` calls Gemini. An unclear amount is `null`, never a guess.
+
 ### Results instead of exceptions
 
 Every Server Action returns the same shape, `ActionResult<T>`: either `ok: true` with data, or
@@ -342,7 +391,7 @@ flowchart LR
   subgraph Device
     B["Browser or installed app"]
     SW["Service worker"]
-    IDB[("IndexedDB queue")]
+    IDB[("IndexedDB: offline entries, captures")]
   end
   subgraph Vercel["Vercel, Singapore"]
     N["Next.js server"]
@@ -361,6 +410,7 @@ flowchart LR
   CR -- "every 10 minutes" --> N
   N --> P["Push services"] --> SW
   N --> R["Resend"]
+  N -. "only when switched on" .-> GM["Google Gemini"]
 ```
 
 ## Behaviour
@@ -396,6 +446,35 @@ sequenceDiagram
   end
   F-->>U: Message in Khmer or English
 ```
+
+### Snap or say, then check
+
+```mermaid
+sequenceDiagram
+  actor U as User
+  participant S as Add screen
+  participant O as Outbox on the device
+  participant R as CaptureReader
+  participant A as /api/captures
+  participant D as PostgreSQL
+  U->>S: Photo or words
+  S->>O: addToOutbox(item)
+  S-->>U: Got it
+  Note over U: The user can leave
+  R->>A: POST, when online
+  A->>D: insert capture, status waiting or read
+  R->>A: GET what still waits
+  R->>R: read on the device, or by Gemini
+  R->>A: PATCH the draft
+  A->>D: status read
+  U->>S: Confirm all
+  S->>D: confirm_captures(ids)
+  Note over D: Insert the transaction with the same id, link the picture, delete the capture
+  D-->>S: ids that are entries now
+```
+
+A recording for Gemini takes one step more: it stays in the outbox until it is understood, and only
+then is the capture sent.
 
 ### Record without signal
 
@@ -454,6 +533,22 @@ stateDiagram-v2
 
 A temporary failure leaves the entry `pending`, up to five attempts.
 
+### Life of a capture
+
+```mermaid
+stateDiagram-v2
+  direction LR
+  [*] --> outbox: kept on the device
+  outbox --> waiting: sent, still to be read
+  outbox --> read: sent with its draft
+  waiting --> read: draft made
+  read --> read: corrected by the user
+  read --> [*]: confirmed, becomes a transaction
+  read --> [*]: discarded with its picture
+```
+
+A capture without a clear amount and account stays `read` until the user fills them in.
+
 ### Life of a delivery
 
 ```mermaid
@@ -488,17 +583,17 @@ paused by the user, when its account is archived, or when its end date has passe
 
 ## Principles and patterns
 
-| Principle or pattern  | Where to see it                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------- |
-| Single responsibility | `schemas.ts`, `queries.ts`, `actions.ts` and logic files in each feature                           |
-| Open for extension    | A new assistant answer is a new read intent; existing ones are not changed                         |
-| Substitution          | Any `EntryStore` works with `replay`, which is how it is tested                                    |
-| Small interfaces      | `EntryStore` has three operations                                                                  |
-| Dependency inversion  | `deliverPending` depends on `DeliveryStore` and `DeliverySenders`, not on Supabase or Resend       |
-| Value object          | `Money`                                                                                            |
-| Adapter               | `serviceStore`, `sendPush`, `sendEmail`                                                            |
-| Strategy              | Plain or encrypted store for the queue; local matcher or optional model for the assistant's intent |
-| Factory function      | `createClient`, `createServiceClient`, `createMemoryStore`                                         |
-| Result type           | `ActionResult<T>`                                                                                  |
-| Idempotent command    | The `idempotency_key` on entries, transfers, contributions and reconciliations                     |
-| Observer              | `subscribeQueue` tells open tabs that the queue changed                                            |
+| Principle or pattern  | Where to see it                                                                                                                    |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Single responsibility | `schemas.ts`, `queries.ts`, `actions.ts` and logic files in each feature                                                           |
+| Open for extension    | A new assistant answer is a new read intent; existing ones are not changed                                                         |
+| Substitution          | Any `EntryStore` works with `replay`, which is how it is tested                                                                    |
+| Small interfaces      | `EntryStore` has three operations                                                                                                  |
+| Dependency inversion  | `deliverPending` depends on `DeliveryStore` and `DeliverySenders`, not on Supabase or Resend                                       |
+| Value object          | `Money`                                                                                                                            |
+| Adapter               | `serviceStore`, `sendPush`, `sendEmail`                                                                                            |
+| Strategy              | Plain or encrypted store for the queue; local matcher or Gemini for the assistant's intent; device or Gemini for reading a capture |
+| Factory function      | `createClient`, `createServiceClient`, `createMemoryStore`                                                                         |
+| Result type           | `ActionResult<T>`                                                                                                                  |
+| Idempotent command    | The `idempotency_key` on entries, transfers, contributions and reconciliations                                                     |
+| Observer              | `subscribeQueue` tells open tabs that the queue changed                                                                            |
