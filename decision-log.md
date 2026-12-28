@@ -71,29 +71,33 @@ that data sent to a provider is minimized.
 
 **What exists (`src/features/assistant`).**
 
-1. `intent.ts` maps a question in English or Khmer to one of a fixed list of read intents
-   (balance, spending by period or category, comparison, bills, budgets, goals, allowance,
-   affordability, briefing) with keyword rules. No network call.
+1. `intent.ts` maps a question in English or Khmer to a request: one of a fixed list of read intents
+   (balance, spending, category, search, comparison, bills, budgets, goals, allowance,
+   affordability, briefing and others), with a period, a category or words to look for in the notes.
+   A period is today, yesterday, this or last week, month or year, or a named month; "week" is the
+   last seven days. Keyword rules, no network call.
 2. `answers.ts` and `answers-planning.ts` build the answer from the user’s own rows, read
    through the normal RLS-protected queries. Every amount is computed in application code.
-3. `classify.ts` can ask Gemini to pick the intent, through `src/lib/ai/gemini.ts`, the one file
+3. `classify.ts` can ask Gemini to fill in the same request, through `src/lib/ai/gemini.ts`, the one file
    that calls it. It runs only when `GEMINI_ENABLED` is exactly `true` and `GEMINI_API_KEY` is
-   set, then for every user without asking (see "Automatic" below). Only the question text is sent, never ledger data. The
-   reply is accepted only if it names one allowed intent; a failed, rate-limited or unusable reply,
-   or none within 8 seconds, falls back to the local matcher's answer.
+   set, then for every user without asking (see "Automatic" below). The question, today's date and the names of
+   the user's expense categories are sent, never ledger data. The reply is accepted only if the intent and period are
+   allowed, the category is the user's and the words to search are in the question; a failed,
+   rate-limited or unusable reply, or none within 8 seconds, falls back to the local matcher.
 4. Voice uses the browser’s own speech recognition and synthesis (`src/components/voice`), except
    while Gemini is on (see "Voice with Gemini" below).
 5. **AI capture**, so that recording can be by voice or by a picture instead of typing.
    `readEntryWithAiAction` (`src/features/transactions/ai-actions.ts`) sends a phrase, a recording
    or a picture shrunk in the browser, with the user's category names and currencies, and asks for
-   one JSON draft. `parseDraftReply` (`ai-draft.ts`) trusts none of it: the amount must parse
+   one JSON draft for a picture, or up to ten for words. `parseDraftReply` and `parseDraftReplies`
+   (`ai-draft.ts`) trust none of it: the amount must parse
    exactly in its currency through `lib/money`, the currency must be one the user has an account
    in, the category must be one of theirs, an implausible date is dropped. The draft only fills an
    item under To check. It needs only the server switch. When Gemini fails, words and pictures are read on the device.
 
 **Rules.** The model never computes an amount and never sees ledger rows, balances or
 account names. In the assistant it never states an amount at all. In capture it may
-copy the one amount written on a slip or said in a phrase, which is then validated and
+copy an amount written on a slip or said in a phrase, which is then validated and
 shown to the user to confirm; totals stay application code. New assistant abilities are
 added as deterministic intents. No provider SDK is added:
 Gemini is called with `fetch`.
@@ -123,6 +127,9 @@ accuracy; real slips and voices still have to be tested.
 | -------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Pictures and phrases | `gemini-3.5-flash-lite` | Amount and date right on 10 of 10 receipts and invoices (9 of 10 with the earlier instructions); about 1 second. Khmer shop names were sometimes misspelled |
 | Voice                | `gemini-3.6-flash`      | Both Khmer phrases word for word, about 15 seconds. The faster model misheard one of them                                                                   |
+
+**Questions and several entries (2026-12-28).** `gemini-3.5-flash-lite` read all 8 test questions and
+all 4 test phrases as intended, in English and Khmer, in 1 to 5 seconds. Made-up samples again.
 
 **Limits of the free tier.** Google may use what is sent to improve its products, and people may
 read it. Its terms forbid personal data on the unpaid service and forbid use in apps likely to be
@@ -269,6 +276,13 @@ for every entry. There is no budget for a paid reading service.
 6. The scheduler sends an evening reminder, at the user's own time, only when something waits.
 7. The reading step has one interface (`draft.ts`), which the optional Gemini reader also uses, so
    the reader can change without changing the screens or the database.
+8. **One phrase can hold several entries.** Each is a row in `captures` of its own. The ids of the
+   others are worked out from the id of the first (`entries.ts`), so sending or reading again
+   creates nothing twice. A phrase with two prices that cannot be told apart is one item without an
+   amount. A picture is always one entry.
+9. **The date that was read is used** at the time of day of the capture, when it is before the
+   capture and at most 31 days back. An older or future date is more likely a misreading, so the
+   day of capture stays.
 
 **Consequences.** There is no running cost. Free reading will leave some amounts for the user, and
 its accuracy has so far been measured only on made-up slips, not on real ones. Browser speech in

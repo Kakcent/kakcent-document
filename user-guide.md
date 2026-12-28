@@ -53,7 +53,7 @@ On a phone, pages that are not in the bottom bar are under **More**.
 | Feature                 | What it does                                                                                                                                    |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Type it**             | A keypad, or a phrase such as `coffee 2.5` or `lunch 8000 riel`                                                                                 |
-| **Voice**               | Say the entry in Khmer or English, where the browser supports speech                                                                            |
+| **Voice**               | Say the entry in Khmer or English, where the browser supports speech. Say several at once: "coffee 2 dollars and lunch 3 dollars"               |
 | **Payment slips**       | Photograph, upload or share a slip and leave. It is read on your device in the background, and the picture is kept with the entry               |
 | **To check**            | Everything you snapped or said, in one list. Nothing counts until you confirm it. An unclear amount is left for you, with the picture beside it |
 | **Transfers**           | Between your own accounts, also dollars to riel. The rate you really got is stored                                                              |
@@ -91,7 +91,8 @@ On a phone, pages that are not in the bottom bar are under **More**.
 
 ![The assistant, statement import and settings on a phone](images/assistant.png)
 
-- **Assistant.** Ask "How much did I spend this week?" in Khmer or English. The app
+- **Assistant.** Ask "How much did I spend this week?", "How much on food in November?" or
+  "What did I spend at Brown Coffee last month?" in Khmer or English. The app
   calculates every figure from your own records.
 
 ### Khmer, English, light and dark
