@@ -209,11 +209,23 @@ widget, move it down into `src/components/`.
 - **Long settings pages:** group sections into `Tabs` that follow the URL hash
   (`/settings#notifications`), so other pages can link straight to a section. Keep
   panels mounted so a half-filled form survives a tab switch.
+- **One place to add.** `/capture` ("Add entry") is the only screen where an entry starts, and
+  the list to check is on it. The rules:
+  1. Other pages link there with one `default` button named `nav.add`. They never open an
+     entry form or show a second Add button.
+  2. A new way to add (a new file type, a new form) becomes a choice on the Add screen, not
+     a page, a menu item or a button elsewhere.
+  3. Order of the choices: voice, then the tiles Photo, Upload and Type it, then the
+     less common form as a `ghost` button. Text and voice exist once per screen.
+  4. One name for one thing, in both languages: "Add entry", "To check", "Type it". Do not
+     bring back "Quick add", "From slip", "Detailed" or "Check today".
+  5. Only one filled button in view: "Confirm all" when something is ready, otherwise the
+     microphone.
+  6. When a page moves, its old address redirects: reminders and installed shortcuts keep it.
 - **Feedback:** `sonner` toast for the result of an action; an inline tinted panel for a
   condition that persists (stale balance, offline, budget warning).
 - **Phone navigation:** the tab bar holds two destinations either side of a raised
-  centre Add button that opens voice and slip capture (typing is one tap further, on
-  that screen). More opens a bottom sheet with every other
+  centre Add button that opens the Add screen. More opens a bottom sheet with every other
   page as a three-column launcher grid, within reach of the thumb; the sidebar is a
   desktop pattern and is not used on phones. The header shows the brand on phones.
 - **No "how it works" text on ordinary screens.** Explanations of how a figure is

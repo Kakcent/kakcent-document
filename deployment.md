@@ -12,7 +12,7 @@ limits change, so check the providers' pricing pages.
 | Google Cloud   | "Continue with Google"                        | Optional |
 | VAPID key pair | Push notifications                            | Optional |
 | Resend         | Email notifications and sign-in email         | Optional |
-| AI gateway     | "Read with AI" and question matching          | Optional |
+| Google Gemini  | "Read with Gemini AI" and question matching   | Optional |
 
 A missing optional setting switches that feature off. The app still builds and runs. Every
 variable is explained in the app's
@@ -109,8 +109,8 @@ details are under **Admin → Background jobs**.
   Changing the keys later disconnects every device.
 - **Email:** set `RESEND_API_KEY` and `NOTIFICATIONS_EMAIL_FROM`, from a domain verified in
   Resend.
-- **AI:** set the `ASSISTANT_` variables. Read [ADR-004](decision-log.md#adr-004-ai-model-integration)
-  first: slips can show names and account numbers.
+- **AI:** keep `GEMINI_ENABLED` off on the public site while the key is on the free tier. Read [ADR-004](decision-log.md#adr-004-ai-model-integration)
+  first: slips can show names and account numbers, and the free tier forbids personal data.
 
 ## 5. The first administrator
 

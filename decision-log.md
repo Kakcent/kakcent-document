@@ -10,24 +10,24 @@ marked _Superseded by ADR-nnn_.
 
 Last reviewed against the code: 24 December 2026 (version 1.0.0).
 
-| ID      | Topic                        | Decision                                                                                                                                                                                              | Status   | Still open                                                    |
-| ------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------- |
-| ADR-001 | Application architecture     | One Next.js application on Supabase; no separate backend service.                                                                                                                                     | Accepted | None                                                          |
-| ADR-002 | Sign-in and isolation        | Supabase Auth with email and password or Google. Access is checked on the server and again by row-level security on every user table.                                                                 | Accepted | None                                                          |
-| ADR-003 | USD and KHR                  | Exact whole minor units; currencies are never summed; estimates use the user's own or a daily market rate. [Detail](#adr-003-usdkhr-monetary-representation)                                          | Accepted | Terms of the market-rate provider                             |
-| ADR-004 | AI                           | The app calculates every figure. Two optional model steps, both off by default: choosing which question was asked, and reading a phrase or slip into a draft. [Detail](#adr-004-ai-model-integration) | Accepted | Where the gateway runs, provider privacy terms, Khmer quality |
-| ADR-005 | Offline entries              | A queue that needs no setup, for expenses and income, with safe replay and optional encryption. [Detail](#adr-005-offline-queue)                                                                      | Accepted | Whether transfers should queue                                |
-| ADR-006 | Background jobs              | One worker called every 10 minutes by Supabase Cron; Web Push and Resend, each optional. [Detail](#adr-006-background-jobs-and-notification-delivery)                                                 | Accepted | How long to keep old notifications and job logs               |
-| ADR-007 | Brand                        | Khmer-first identity, blue pig logo, steel blue and teal interface. [Brand identity](brand-identity.md)                                                                                               | Accepted | A vector version of the logo                                  |
-| ADR-008 | Scope                        | FR-01 to FR-15 stay in the specification, and are delivered in stages.                                                                                                                                | Accepted | Voice benchmark                                               |
-| ADR-009 | Transfers between currencies | Store the rate implied by the two amounts entered. [Detail](#adr-009-cross-currency-transfer-rates)                                                                                                   | Accepted | None                                                          |
-| ADR-010 | Language in the address      | `/km` and `/en`, Khmer by default. [Detail](#adr-010-locale-in-the-url)                                                                                                                               | Accepted | None                                                          |
-| ADR-011 | Branches                     | `main` is live, `develop` is integration. [Git workflow](git-workflow.md)                                                                                                                             | Accepted | A GitHub ruleset to enforce it                                |
-| ADR-012 | Slip pictures                | Kept with the entry in a private bucket, visible to the owner only. [Detail](#adr-012-slip-pictures-in-storage)                                                                                       | Accepted | How long to keep them                                         |
-| ADR-013 | Profile photos               | One private file per user, uploaded or copied from Google. [Detail](#adr-013-profile-photos)                                                                                                          | Accepted | None                                                          |
-| ADR-014 | Speed between pages          | Reuse visited pages for up to three minutes and run next to the database. [Detail](#adr-014-speed-between-pages)                                                                                      | Accepted | None                                                          |
-| ADR-015 | What counts as spending      | Corrections do not count; future entries wait; deleting an expense deletes its change. [Detail](#adr-015-what-counts-as-spending)                                                                     | Accepted | None                                                          |
-| ADR-016 | Capture first, check later   | Photos and spoken words are kept at once, read in the background and confirmed together. [Detail](#adr-016-capture-first-check-later)                                                                 | Accepted | Accuracy on real slips and voices; a paid reader              |
+| ID      | Topic                        | Decision                                                                                                                                                                                                      | Status   | Still open                                       |
+| ------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------ |
+| ADR-001 | Application architecture     | One Next.js application on Supabase; no separate backend service.                                                                                                                                             | Accepted | None                                             |
+| ADR-002 | Sign-in and isolation        | Supabase Auth with email and password or Google. Access is checked on the server and again by row-level security on every user table.                                                                         | Accepted | None                                             |
+| ADR-003 | USD and KHR                  | Exact whole minor units; currencies are never summed; estimates use the user's own or a daily market rate. [Detail](#adr-003-usdkhr-monetary-representation)                                                  | Accepted | Terms of the market-rate provider                |
+| ADR-004 | AI                           | The app calculates every figure. Two optional Google Gemini steps, both off by default: choosing which question was asked, and reading a phrase or slip into a draft. [Detail](#adr-004-ai-model-integration) | Accepted | Khmer quality, paid tier for real users          |
+| ADR-005 | Offline entries              | A queue that needs no setup, for expenses and income, with safe replay and optional encryption. [Detail](#adr-005-offline-queue)                                                                              | Accepted | Whether transfers should queue                   |
+| ADR-006 | Background jobs              | One worker called every 10 minutes by Supabase Cron; Web Push and Resend, each optional. [Detail](#adr-006-background-jobs-and-notification-delivery)                                                         | Accepted | How long to keep old notifications and job logs  |
+| ADR-007 | Brand                        | Khmer-first identity, blue pig logo, steel blue and teal interface. [Brand identity](brand-identity.md)                                                                                                       | Accepted | A vector version of the logo                     |
+| ADR-008 | Scope                        | FR-01 to FR-15 stay in the specification, and are delivered in stages.                                                                                                                                        | Accepted | Voice benchmark                                  |
+| ADR-009 | Transfers between currencies | Store the rate implied by the two amounts entered. [Detail](#adr-009-cross-currency-transfer-rates)                                                                                                           | Accepted | None                                             |
+| ADR-010 | Language in the address      | `/km` and `/en`, Khmer by default. [Detail](#adr-010-locale-in-the-url)                                                                                                                                       | Accepted | None                                             |
+| ADR-011 | Branches                     | `main` is live, `develop` is integration. [Git workflow](git-workflow.md)                                                                                                                                     | Accepted | A GitHub ruleset to enforce it                   |
+| ADR-012 | Slip pictures                | Kept with the entry in a private bucket, visible to the owner only. [Detail](#adr-012-slip-pictures-in-storage)                                                                                               | Accepted | How long to keep them                            |
+| ADR-013 | Profile photos               | One private file per user, uploaded or copied from Google. [Detail](#adr-013-profile-photos)                                                                                                                  | Accepted | None                                             |
+| ADR-014 | Speed between pages          | Reuse visited pages for up to three minutes and run next to the database. [Detail](#adr-014-speed-between-pages)                                                                                              | Accepted | None                                             |
+| ADR-015 | What counts as spending      | Corrections do not count; future entries wait; deleting an expense deletes its change. [Detail](#adr-015-what-counts-as-spending)                                                                             | Accepted | None                                             |
+| ADR-016 | Capture first, check later   | Photos and spoken words are kept at once, read in the background and confirmed together. [Detail](#adr-016-capture-first-check-later)                                                                         | Accepted | Accuracy on real slips and voices; a paid reader |
 
 ## ADR-003: USD/KHR monetary representation
 
@@ -60,10 +60,9 @@ Last reviewed against the code: 24 December 2026 (version 1.0.0).
 
 ## ADR-004: AI model integration
 
-**Status.** Provider chosen on 2026-12-11: AI features go through
-[FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi), a self-hosted,
-OpenAI-compatible router over the free tiers of many providers. The step stays off by
-default; no model is called by the running application in its default configuration.
+**Status.** Google Gemini is the only AI service since 2026-12-28. It replaces the generic
+OpenAI-compatible gateway (FreeLLMAPI) chosen on 2026-12-11. It stays off by default; no model
+is called by the running application in its default configuration.
 
 **Context.** FR-08 and FR-09 describe an assistant and voice features. The fixed rules
 from the SRS are that monetary totals come from deterministic calculations and never from
@@ -77,15 +76,11 @@ that data sent to a provider is minimized.
    affordability, briefing) with keyword rules. No network call.
 2. `answers.ts` and `answers-planning.ts` build the answer from the user’s own rows, read
    through the normal RLS-protected queries. Every amount is computed in application code.
-3. `provider.ts` can ask a model to pick the intent. It sends one OpenAI-style chat
-   completion to `ASSISTANT_AI_BASE_URL` (the FreeLLMAPI router's `/v1`), with
-   `ASSISTANT_AI_API_KEY` and the model `ASSISTANT_AI_MODEL` (default `auto`, the router
-   picks). It is reachable only when `ASSISTANT_EXTERNAL_AI_ENABLED` is exactly `true`,
-   the URL and key are set and the user ticks the consent box for that question
-   (`config.ts`). Only the question text is sent, never ledger data. The reply is
-   accepted only if it names one allowed intent; a failed, rate-limited or unusable
-   reply falls back to the local matcher's answer. The flag is off by default and the
-   consent box is hidden while it is off.
+3. `classify.ts` can ask Gemini to pick the intent, through `src/lib/ai/gemini.ts`, the one file
+   that calls it. It runs only when `GEMINI_ENABLED` is exactly `true`, `GEMINI_API_KEY` is set
+   and the user ticks the consent box. Only the question text is sent, never ledger data. The
+   reply is accepted only if it names one allowed intent; a failed, rate-limited or unusable
+   reply falls back to the local matcher's answer. The consent box is hidden while it is off.
 4. Voice uses the browser’s own speech recognition and synthesis
    (`src/components/voice`); no speech provider is integrated.
 5. **AI capture**, so that recording can be by voice or by a picture instead of typing. `draftEntryWithAiAction`
@@ -95,29 +90,43 @@ that data sent to a provider is minimized.
    parse exactly in its currency through `lib/money`, the currency must be one the user
    has an account in, the category must be one of theirs, an implausible date is
    dropped. The draft only pre-fills the confirmation form. It needs the server switch
-   and the user's own "Read with AI" switch on that device (off by default). When the
-   gateway fails, the transcript is parsed on the device and a picture can be read on
-   the device as before. `ASSISTANT_AI_VISION_MODEL` names the model for pictures.
+   and the user's own "Read with Gemini AI" switch on that device (off by default). When the
+   Gemini fails, the transcript is parsed on the device and a picture can be read on
+   the device as before.
 
 **Rules.** The model never computes an amount and never sees ledger rows, balances or
 account names. In the assistant it never states an amount at all. In capture it may
 copy the one amount written on a slip or said in a phrase, which is then validated and
 shown to the user to confirm; totals stay application code. New assistant abilities are
 added as deterministic intents. No provider SDK is added:
-the gateway is called with `fetch`. Do not turn the flag on in a shared environment
+Gemini is called with `fetch`. Do not turn the flag on in a shared environment
 until the open points below are settled.
 
-**Known limits of the gateway.** FreeLLMAPI describes itself as a tool for personal
-experimentation, not production: free tiers have no service guarantee, models change
-without notice and quality dips when daily caps are reached. The question text,
-and with AI capture the transcript or the slip picture, is forwarded to whichever free
-provider the router picks, each with its own data terms. A slip can show names and
-account numbers. A
-router on `localhost` cannot be reached by a deployed app; it needs its own host.
+**Voice with Gemini.** With the user's switch on, the Add screen records up to 20 seconds instead of
+using the browser's speech service. The recording stays on the device until Gemini has understood
+it, then it is deleted; only the words and the draft are stored. While Gemini is busy or over its
+limit it is tried again later, and after a day it is handed to the user.
 
-**Still to decide and record here:** where the router runs for production; which
-providers are enabled in it and how long each keeps a question; how intent picking is
-evaluated, especially in Khmer.
+**Reading instructions.** Pictures, phrases and recordings each have their own rules
+(`ai-draft.ts`), and the reply must follow a schema that holds only the user's own currencies and
+categories. Receipts: the final total, never a subtotal, tax, cash received or change; a total
+that is cut off is left empty. Notes are cleaned of phone, account and transaction numbers.
+
+**Models and first measurements (2026-12-28).** All on made-up samples, far too few to state an
+accuracy; real slips and voices still have to be tested.
+
+| Task                 | Model                   | Result                                                                                                                                                      |
+| -------------------- | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pictures and phrases | `gemini-3.5-flash-lite` | Amount and date right on 10 of 10 receipts and invoices (9 of 10 with the earlier instructions); about 1 second. Khmer shop names were sometimes misspelled |
+| Voice                | `gemini-3.6-flash`      | Both Khmer phrases word for word, about 15 seconds. The faster model misheard one of them                                                                   |
+
+**Limits of the free tier.** Google may use what is sent to improve its products, and people may
+read it. Its terms forbid personal data on the unpaid service and forbid use in apps likely to be
+used by people under 18. So the free key is for demonstrations and tests with made-up data, and
+Gemini stays off on the public site. Real users would need the paid tier and a review of the age
+rule.
+
+**Still to decide:** how intent picking and reading are evaluated, especially in Khmer.
 
 ## ADR-005: Offline queue
 
@@ -259,4 +268,19 @@ for every entry. There is no budget for a paid reading service.
 
 **Consequences.** There is no running cost. Free reading will leave some amounts for the user, and
 its accuracy has so far been measured only on made-up slips, not on real ones. Browser speech in
-Khmer depends on the phone. Items that are never confirmed stay in Check today.
+Khmer depends on the phone. Items that are never confirmed stay under To check.
+
+## ADR-017: One screen to add and check
+
+**Context.** An entry could be started from "Quick add", "Detailed", "From slip" and "Snap or
+speak", in different places, with two microphones that behaved differently. Checking had a page of
+its own. Users felt they had two pages for one task.
+
+**Decision.** `/capture` is the only place to add an entry, and the list to check is on the same
+page. Every other page links there with one "Add entry" button. The keypad and the full form
+open as dialogs on that page only. `/check` and `/transactions?add=` redirect, because reminders and
+installed shortcuts already point to them. The rule is in [design-system.md](design-system.md),
+section 7.
+
+**Consequences.** Typing from Home on a computer takes one more click than before. The installed
+"Add expense" shortcut still opens the keypad directly.

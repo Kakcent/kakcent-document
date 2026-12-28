@@ -50,15 +50,15 @@ the assistant, the notification bell and the account menu, where language and th
 
 ### UC-04 Record an expense or income
 
-|                 |                                                                                                                                                                                                                                  |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                                                                                                             |
-| **Goal**        | Record a spend in seconds by saying it or showing it, and check it later; typing is the fallback                                                                                                                                 |
-| **Starts from** | The raised Add button, on any page. It opens the Add screen: Take a photo, a large microphone button with a Khmer/English switch, Upload a picture, and Type it instead                                                          |
-| **Steps**       | 1. Say the entry, for example "lunch 8000 riel" (UC-14), or photograph the slip (UC-06). 2. "Got it" appears; leave, or add the next one. 3. Once a day, open Check today and confirm (UC-21).                                   |
-| **Other paths** | Type it instead: quick add with the keypad, currency switch and category chips, or a typed phrase such as "coffee 2.5". Switch to Income. Use the detailed form for another account, a transfer, or an expense paid with change. |
-| **Afterwards**  | On Transactions: move between months, search notes, filter, edit an entry, delete it with undo. Deleting an expense also deletes the change recorded with it.                                                                    |
-| **Result**      | A captured item waits in Check today and counts nowhere until it is confirmed. A typed entry is saved at once. A repeated submit does not create a second entry                                                                  |
+|                 |                                                                                                                                                                                                                |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                           |
+| **Goal**        | Record a spend in seconds by saying it or showing it, and check it later; typing is the fallback                                                                                                               |
+| **Starts from** | The raised Add button, on any page. It opens the Add screen: a large microphone button with a Khmer/English switch, Photo, Upload and Type it, and the list To check                                           |
+| **Steps**       | 1. Say the entry, for example "lunch 8000 riel" (UC-14), or photograph the slip (UC-06). 2. "Got it" appears; leave, or add the next one. 3. Once a day, confirm the list To check on the same screen (UC-21). |
+| **Other paths** | Type it: the keypad, currency switch and category chips, or a typed phrase such as "coffee 2.5". Switch to Income. "Transfer, change or another date" opens the full form.                                     |
+| **Afterwards**  | On Transactions: move between months, search notes, filter, edit an entry, delete it with undo. Deleting an expense also deletes the change recorded with it.                                                  |
+| **Result**      | A captured item waits under To check and counts nowhere until it is confirmed. A typed entry is saved at once. A repeated submit does not create a second entry                                                |
 
 ### UC-05 Transfer between accounts
 
@@ -66,7 +66,7 @@ the assistant, the notification bell and the account menu, where language and th
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Actor**       | User                                                                                                                                        |
 | **Goal**        | Move money between two of their accounts, also between USD and KHR                                                                          |
-| **Starts from** | Transactions, Detailed, Transfer                                                                                                            |
+| **Starts from** | The Add screen, "Transfer, change or another date"                                                                                          |
 | **Steps**       | 1. Choose the two accounts. 2. Enter the amount sent. 3. For different currencies, enter the amount received. 4. Save.                      |
 | **Rules**       | Both sides are written together or not at all. The stored rate is the one implied by the two amounts; a suggested rate is only a suggestion |
 | **Limits**      | Needs a connection; transfers are not queued offline                                                                                        |
@@ -78,8 +78,8 @@ the assistant, the notification bell and the account menu, where language and th
 | --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Actor**       | User                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | **Goal**        | Turn a slip, receipt or invoice into an entry without typing it, and keep the picture with the entry                                                                                                                                                                                                                                                                                                                                    |
-| **Starts from** | The Add button, then Take a photo or Upload a picture; or "From slip" on Transactions; or sharing an image to Kakcent from another app                                                                                                                                                                                                                                                                                                  |
-| **Steps**       | 1. Take or choose the picture. 2. "Got it" appears; the picture is kept on the device, sent to the private storage, and read in the background while Kakcent is open. 3. Confirm it in Check today (UC-21).                                                                                                                                                                                                                             |
+| **Starts from** | The Add button, then Photo or Upload; or sharing an image to Kakcent from another app                                                                                                                                                                                                                                                                                                                                                   |
+| **Steps**       | 1. Take or choose the picture. 2. "Got it" appears; the picture is kept on the device, sent to the private storage, and read in the background while Kakcent is open. 3. Confirm it under To check (UC-21).                                                                                                                                                                                                                             |
 | **Other paths** | If Kakcent is closed first, reading continues the next time it is opened. Without a connection the picture waits on the device. If AI finds no amount or does not answer, the picture is read on the phone. Open the picture later from the paperclip on the entry in Transactions                                                                                                                                                      |
 | **Rules**       | An amount that is not clear is left empty for the user, never guessed. AI reading is off until the server owner enables it and the user switches it on, on that device. What is sent then: the picture, the user's category names and currencies. Never balances, past entries or account names. The reply is checked: the amount must be exact for its currency, the category must be one the user has, an implausible date is dropped |
 | **Result**      | After confirming, one entry with its picture. The picture is in a private Supabase Storage bucket, in the user's own folder. It is removed when the item is discarded or the account is deleted                                                                                                                                                                                                                                         |
@@ -154,26 +154,26 @@ the assistant, the notification bell and the account menu, where language and th
 
 ### UC-13 Ask the assistant
 
-|                 |                                                                                                                                                                                                                |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                                                                                           |
-| **Goal**        | Get an answer in plain words                                                                                                                                                                                   |
-| **Starts from** | The assistant button in the header, or More, Assistant                                                                                                                                                         |
-| **Steps**       | 1. Tap a suggested question or type one, in English or Khmer. 2. The app matches it to one of its read tools. 3. The app calculates the answer from the user's records and shows the figures it used           |
-| **Other paths** | With the AI option switched on by the owner and the consent box ticked, the question text goes to the AI gateway, which only names the tool to use. If the gateway fails, the built-in matcher answers instead |
-| **Rules**       | The model never sees records and never produces an amount. The assistant reads; it does not change anything                                                                                                    |
-| **Result**      | An answer with its facts, or a help message listing what can be asked                                                                                                                                          |
+|                 |                                                                                                                                                                                                      |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                 |
+| **Goal**        | Get an answer in plain words                                                                                                                                                                         |
+| **Starts from** | The assistant button in the header, or More, Assistant                                                                                                                                               |
+| **Steps**       | 1. Tap a suggested question or type one, in English or Khmer. 2. The app matches it to one of its read tools. 3. The app calculates the answer from the user's records and shows the figures it used |
+| **Other paths** | With the AI option switched on by the owner and the consent box ticked, the question text goes to Google Gemini, which only names the tool to use. If it fails, the built-in matcher answers instead |
+| **Rules**       | The model never sees records and never produces an amount. The assistant reads; it does not change anything                                                                                          |
+| **Result**      | An answer with its facts, or a help message listing what can be asked                                                                                                                                |
 
 ### UC-14 Use voice
 
-|                 |                                                                                                                                                                                                                                          |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Actor**       | User                                                                                                                                                                                                                                     |
-| **Goal**        | Speak instead of type                                                                                                                                                                                                                    |
-| **Starts from** | The large microphone on the Add screen; also the microphone in quick add and in the assistant                                                                                                                                            |
-| **Steps**       | 1. Choose Khmer or English and tap the microphone. 2. Say the entry or the question. 3. On the Add screen the words are kept at once and wait in Check today; in quick add they fill the form; in the assistant they become the question |
-| **Limits**      | Uses the browser's own speech service, so it depends on the device and browser. When it does not work, a message says so and the same words can be typed                                                                                 |
-| **Result**      | A captured item, a filled form or a question, never a counted entry without a check                                                                                                                                                      |
+|                 |                                                                                                                                                                                                                                                                                                                      |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Actor**       | User                                                                                                                                                                                                                                                                                                                 |
+| **Goal**        | Speak instead of type                                                                                                                                                                                                                                                                                                |
+| **Starts from** | The large microphone on the Add screen; also the microphone in the assistant                                                                                                                                                                                                                                         |
+| **Steps**       | 1. Choose Khmer or English and tap the microphone. 2. Say the entry or the question. 3. On the Add screen the words are kept at once and wait under To check; in the assistant they become the question. With "Read with Gemini AI" on, the Add screen records the voice and Gemini understands it in the background |
+| **Limits**      | Uses the browser's own speech service, so it depends on the device and browser. When it does not work, a message says so and the same words can be typed                                                                                                                                                             |
+| **Result**      | A captured item or a question, never a counted entry without a check                                                                                                                                                                                                                                                 |
 
 ### UC-15 Receive notifications
 
@@ -194,7 +194,7 @@ the assistant, the notification bell and the account menu, where language and th
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Actor**       | User                                                                                                                                                           |
 | **Goal**        | Not lose an entry when there is no signal                                                                                                                      |
-| **Starts from** | Quick add, as usual                                                                                                                                            |
+| **Starts from** | The Add screen, Type it                                                                                                                                        |
 | **Steps**       | 1. Save an expense or income with no connection. 2. It is kept on the device and shown as waiting to sync. 3. When the connection returns it is sent by itself |
 | **Other paths** | "Sync now". An entry the server refuses is kept as "needs attention" to retry or discard. Optional passphrase encryption of the waiting entries, in Settings   |
 | **Rules**       | A waiting entry is not counted in balances. It is sent once, even after a reload or from two tabs. Sign-out warns while entries are waiting                    |
@@ -243,7 +243,7 @@ Not built. Only if a bank offers an authorized API; nothing depends on it.
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Actor**       | User                                                                                                                                                                |
 | **Goal**        | Go through the whole day's spending in about a minute                                                                                                               |
-| **Starts from** | The card on Home, More, Check today, the button on the Add screen, or the evening reminder                                                                          |
+| **Starts from** | The Add button, the card on Home, or the evening reminder                                                                                                           |
 | **Steps**       | 1. Look down the list; the total per currency is at the bottom. 2. Tap an item to correct it, with its picture beside the fields. 3. Confirm all                    |
 | **Other paths** | An item without a clear amount or account is marked and left out of Confirm all until it is filled in. Discard removes an item and its picture                      |
 | **Rules**       | Nothing here counts in balances, budgets or reports before it is confirmed. Confirming twice, or from two devices, creates one entry. Confirming needs a connection |
@@ -273,13 +273,13 @@ flowchart LR
   A([Any page]) --> B[Tap the raised Add button]
   B --> C[Add screen]
   C --> D{How to enter?}
-  D -- Speak --> F[Words fill the form; AI improves it when switched on]
-  D -- Photo or upload --> P[Picture read by AI, or on the phone]
-  D -- Type it instead --> E[Quick add: keypad, currency, category]
-  P --> G[Check every field]
+  D -- Speak --> F[Words or recording kept, understood in the background]
+  D -- Photo or upload --> P[Picture kept, read in the background]
+  D -- Type it --> E[Keypad, currency, category]
+  P --> G[To check, on the same screen: correct what is unclear]
   F --> G
-  E --> G
   G --> H[Confirm and save]
+  E --> H
   H --> I{Connection?}
   I -- Yes --> J[Entry saved]
   I -- No --> K[Waiting to sync on this phone]
@@ -296,8 +296,8 @@ flowchart LR
   B -- Home --> C[Dashboard]
   B -- Transactions --> D[Month list, search, filters]
   B -- Budgets --> E[Budgets]
-  B -- Add --> K[Voice and slip capture]
-  B -- More --> F[Sheet with 12 pages]
+  B -- Add --> K[Add entries and check them]
+  B -- More --> F[Sheet with 11 pages]
   F --> G[Accounts, This week]
   F --> H[Goals, Bills, Reports, Insights]
   F --> I[Assistant, Categories, Imports, Notifications, Settings, Help]
@@ -329,10 +329,10 @@ flowchart LR
   A([Have a slip or a file]) --> B{Which?}
   B -- Slip or invoice --> C[Add: take a photo, upload, or share the image to Kakcent]
   C --> C1([Got it: close the app])
-  C --> D{Read with AI on?}
-  D -- Yes --> D1[Read by the AI service in the background]
+  C --> D{Read with Gemini AI on?}
+  D -- Yes --> D1[Read by Google Gemini in the background]
   D -- No, or AI failed --> D2[Read on the phone in the background]
-  D1 --> E[Check today: correct what is unclear]
+  D1 --> E[To check: correct what is unclear]
   D2 --> E
   E --> F[Confirm and save]
   F --> F1[Picture stored privately with the entry]
@@ -374,7 +374,7 @@ flowchart LR
   B --> C[Built-in matcher picks a read tool]
   C --> D{AI option on and consent ticked?}
   D -- No --> F
-  D -- Yes --> E[Question text to the AI gateway, which names a tool]
+  D -- Yes --> E[Question text to Google Gemini, which names a tool]
   E -- Usable reply --> F[App reads the user's own records]
   E -- Failed or unusable --> F
   F --> G[App calculates every figure]
@@ -385,7 +385,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  A([Quick add, no connection]) --> B[Save]
+  A([Type it, no connection]) --> B[Save]
   B --> C[Kept on this phone, shown as waiting]
   C --> D{Connection back?}
   D -- Yes --> E[Sent with its original key]

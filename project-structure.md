@@ -23,7 +23,7 @@ kakcent/
 │   │   ├── auth/                 Session and admin guards
 │   │   ├── money/                Exact money arithmetic and formatting
 │   │   ├── fx/                   Display exchange rates
-│   │   └── ai/                   Optional AI gateway
+│   │   └── ai/                   Google Gemini, optional
 │   ├── i18n/                     next-intl routing and request config
 │   ├── hooks/                    Generic React hooks
 │   └── proxy.ts                  Locale routing and session refresh
@@ -98,7 +98,7 @@ Conventions:
 | `admin`         | Admin site                                              |
 | `assistant`     | Questions answered from the user's records              |
 | `auth`          | Sign-up, sign-in, passwords, redirects                  |
-| `captures`      | Snap or speak, background reading, Check today          |
+| `captures`      | The Add screen, background reading, To check            |
 | `categories`    | Built-in and custom categories                          |
 | `dashboard`     | Home page, allowance, spendable estimate                |
 | `fx`            | Exchange rate for estimates                             |

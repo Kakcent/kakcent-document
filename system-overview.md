@@ -87,18 +87,18 @@ flowchart LR
 
 ### 2. Record money
 
-The most frequent task. Four ways in. What is said or photographed on the Add screen is kept at once and checked later, together; nothing counts before it is confirmed.
+The most frequent task. One Add screen for every way in; only statements have their own page. What is said or photographed on the Add screen is kept at once and checked later, together; nothing counts before it is confirmed.
 
 ```mermaid
 flowchart LR
-  A([Add button]) --> B{How?}
-  B -- Quick add --> C[Keypad or typed phrase]
-  B -- Detailed --> D[Full form: expense, income, transfer]
-  B -- "Snap or speak" --> E[Kept as a capture, read in the background]
+  A([Add screen]) --> B{How?}
+  B -- "Type it" --> C[Keypad or typed phrase]
+  B -- "Transfer, change or another date" --> D[Full form: expense, income, transfer]
+  B -- "Photo, upload or voice" --> E[Kept as a capture, read in the background]
   B -- Statement --> F[Upload file, map columns, preview]
   C --> G[Check amount, account, category]
   D --> G
-  E --> M[Check today, once a day]
+  E --> M[To check, on the same screen, once a day]
   M --> I
   F --> G
   G --> H{Online?}
@@ -427,6 +427,6 @@ erDiagram
 - **Corrections are not spending.** A reconciliation adjustment changes the balance but is left out of spending, income, budgets and reports.
 - **Future entries wait.** An entry dated after today does not change today's balance.
 - **Profile photos are private too.** One file per user in the `avatars` bucket, visible to its owner and to administrators.
-- **Slip pictures are private.** A picture is kept with its entry in a private storage bucket, in the owner's folder, and opens only through a link that expires after a minute. With AI reading switched on by the user it is also sent to the AI service to be read.
+- **Slip pictures are private.** A picture is kept with its entry in a private storage bucket, in the owner's folder, and opens only through a link that expires after a minute. With AI reading switched on by the user it is also sent to Google Gemini to be read.
 
 The schema itself is in `supabase/migrations`.

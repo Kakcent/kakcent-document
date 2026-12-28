@@ -15,8 +15,8 @@ Contents: [Your first five minutes](#your-first-five-minutes) · [How do I…](#
 2. Open **Accounts → New account**. Add one account for each place you keep money, with its
    currency and what is in it now.
 3. Press the **+** button. Say the expense or photograph the slip, and leave. Or choose
-   **Type it instead**.
-4. Once a day, open **Check today**, correct what is unclear and press **Confirm all**.
+   **Type it**.
+4. Once a day, press **+** again, correct what is unclear under **To check** and press **Confirm all**.
 5. Open **Settings** and set your language, payday and briefing time.
 6. Under **Settings → Notifications**, allow push on this device.
 
@@ -27,9 +27,9 @@ On an iPhone, push works only in the installed app.
 
 | I want to…                         | Do this                                                                |
 | ---------------------------------- | ---------------------------------------------------------------------- |
-| Check what I snapped or said today | **Check today**, on Home or under **More**                             |
+| Check what I snapped or said today | The **+** button, then **To check**                                    |
 | Change the evening reminder        | **Settings → Profile → Evening reminder**                              |
-| Move money between accounts        | **Transactions → Detailed → Transfer**                                 |
+| Move money between accounts        | The **+** button, then **Transfer, change or another date**            |
 | Fix or delete an entry             | **Transactions**, then **⋯** on the row. A deleted entry can be undone |
 | Be warned before I overspend       | **Budgets → New budget**, then set the alert percentage                |
 | Record rent or salary by itself    | **Bills → New rule**                                                   |
@@ -52,10 +52,10 @@ On a phone, pages that are not in the bottom bar are under **More**.
 
 | Feature                 | What it does                                                                                                                                    |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Quick add**           | A keypad, or a phrase such as `coffee 2.5` or `lunch 8000 riel`                                                                                 |
+| **Type it**             | A keypad, or a phrase such as `coffee 2.5` or `lunch 8000 riel`                                                                                 |
 | **Voice**               | Say the entry in Khmer or English, where the browser supports speech                                                                            |
 | **Payment slips**       | Photograph, upload or share a slip and leave. It is read on your device in the background, and the picture is kept with the entry               |
-| **Check today**         | Everything you snapped or said, in one list. Nothing counts until you confirm it. An unclear amount is left for you, with the picture beside it |
+| **To check**            | Everything you snapped or said, in one list. Nothing counts until you confirm it. An unclear amount is left for you, with the picture beside it |
 | **Transfers**           | Between your own accounts, also dollars to riel. The rate you really got is stored                                                              |
 | **Expense with change** | Pay in one account and get change back in another                                                                                               |
 | **Accounts**            | Cash, bank and e-wallet accounts, with archive, and reconcile to match the real balance                                                         |
