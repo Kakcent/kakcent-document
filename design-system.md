@@ -257,6 +257,8 @@ widget, move it down into `src/components/`.
   title and figures keep their width on a phone.
 - **Reference tables:** long day-by-day or audit tables fold into a collapsible card,
   closed by default, and scroll with the page rather than inside a box of their own.
+- **No account yet:** `FirstAccount` (`accounts/`) is the one empty state for it, with one-tap cash
+  accounts. A page that needs an account shows it in place; do not send the user elsewhere.
 - **Loading and empty:** every list has a skeleton and an `EmptyState`. Never show a
   zero balance as a stand-in for "failed to load".
 - **Copy:** all text comes from `messages/en.json` and `messages/km.json`. No string

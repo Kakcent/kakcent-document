@@ -12,7 +12,8 @@ Contents: [Your first five minutes](#your-first-five-minutes) · [How do I…](#
 
 1. Open [kakcent.vercel.app](https://kakcent.vercel.app) and choose **Create account**, or
    continue with Google. With email, open the confirmation message and follow the link.
-2. Open **Accounts → New account**. Add one account for each place you keep money, with its
+2. Choose your cash: riel, dollars or both, in one tap. For a bank or e-wallet, open
+   **Accounts → New account**. Add one account for each place you keep money, with its
    currency and what is in it now.
 3. Press the **+** button. Say the expense or photograph the slip, and leave. Or choose
    **Type it**.
@@ -29,7 +30,7 @@ On an iPhone, push works only in the installed app.
 | ---------------------------------- | ---------------------------------------------------------------------- |
 | Check what I snapped or said today | The **+** button, then **To check**                                    |
 | Change the evening reminder        | **Settings → Notifications → Evening reminder**                        |
-| Move money between accounts        | The **+** button, then **Transfer, change or another date**            |
+| Move money between accounts        | The **+** button, **Type it**, then **More options**                   |
 | Fix or delete an entry             | **Transactions**, then **⋯** on the row. A deleted entry can be undone |
 | Be warned before I overspend       | **Budgets → New budget**, then set the alert percentage                |
 | Record rent or salary by itself    | **Bills → New rule**                                                   |

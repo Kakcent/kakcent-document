@@ -43,7 +43,7 @@ the assistant, the notification bell and the account menu, where language and th
 | **Actor**       | User                                                                                                                                                                                         |
 | **Goal**        | Mirror the places where their money really is                                                                                                                                                |
 | **Starts from** | More, Accounts                                                                                                                                                                               |
-| **Steps**       | 1. New account. 2. Choose cash, bank or e-wallet, the currency (USD or KHR) and the opening balance. 3. Save.                                                                                |
+| **Steps**       | The first time: one tap on cash in riel, in dollars or both. Otherwise: 1. New account. 2. Choose cash, bank or e-wallet, the currency (USD or KHR) and the opening balance. 3. Save.        |
 | **Other paths** | Reconcile: enter the real balance; the difference is recorded as an adjustment, which does not count as spending or income. Archive an account that is no longer used, and restore it later. |
 | **Rules**       | An entry's currency always equals its account's currency. USD and KHR are never added together; a combined figure is shown only as an estimate marked "≈" with the rate it used              |
 | **Result**      | Balances per currency on Accounts and on the dashboard                                                                                                                                       |
