@@ -28,6 +28,8 @@ Last reviewed against the code: 28 December 2026 (version 1.0.0 and the changes 
 | ADR-014 | Speed between pages          | Reuse visited pages for up to three minutes and run next to the database. [Detail](#adr-014-speed-between-pages)                                                                                              | Accepted | None                                             |
 | ADR-015 | What counts as spending      | Corrections do not count; future entries wait; deleting an expense deletes its change. [Detail](#adr-015-what-counts-as-spending)                                                                             | Accepted | None                                             |
 | ADR-016 | Capture first, check later   | Photos and spoken words are kept at once, read in the background and confirmed together. [Detail](#adr-016-capture-first-check-later)                                                                         | Accepted | Accuracy on real slips and voices; a paid reader |
+| ADR-017 | One Add screen               | Entries are added and checked on `/capture` only; other pages link to it. [Detail](#adr-017-one-screen-to-add-and-check)                                                                                      |
+| ADR-018 | Daily briefing               | Fixed rules choose what matters and the app fills in the figures of sentences written in advance; no model is called. [Detail](#adr-018-daily-briefing-in-prepared-sentences)                                 |
 
 ## ADR-003: USD/KHR monetary representation
 
@@ -75,13 +77,14 @@ that data sent to a provider is minimized.
    (balance, spending, category, search, comparison, bills, budgets, goals, allowance,
    affordability, briefing and others), with a period, a category or words to look for in the notes.
    A period is today, yesterday, this or last week, month or year, or a named month; "week" is the
-   last seven days. Keyword rules, no network call.
+   last seven days. Keyword rules, no network call. `follow-up.ts` reads a question that leans on
+   the one before (see "Follow-up questions" below).
 2. `answers.ts` and `answers-planning.ts` build the answer from the user’s own rows, read
    through the normal RLS-protected queries. Every amount is computed in application code.
 3. `classify.ts` can ask Gemini to fill in the same request, through `src/lib/ai/gemini.ts`, the one file
    that calls it. It runs only when `GEMINI_ENABLED` is exactly `true` and `GEMINI_API_KEY` is
    set, then for every user without asking (see "Automatic" below). The question, today's date and the names of
-   the user's expense categories are sent, never ledger data. The reply is accepted only if the intent and period are
+   the user's expense categories are sent, and for a follow-up what the question before was about, never ledger data. The reply is accepted only if the intent and period are
    allowed, the category is the user's and the words to search are in the question; a failed,
    rate-limited or unusable reply, or none within 8 seconds, falls back to the local matcher.
 4. Voice uses the browser’s own speech recognition and synthesis (`src/components/voice`), except
@@ -131,13 +134,43 @@ accuracy; real slips and voices still have to be tested.
 **Questions and several entries (2026-12-28).** `gemini-3.5-flash-lite` read all 8 test questions and
 all 4 test phrases as intended, in English and Khmer, in 1 to 5 seconds. Made-up samples again.
 
+**Follow-up questions (2026-12-31).** "And last month?", "what about transport?" or "ចុះខែមុនវិញ?" keep
+what the question before was about and change only what they name. The browser sends back how that
+question was read (tool, category or shop, period) and the server checks it like any other input.
+Gemini gets the same, never the answer or an amount. Without Gemini the app reads follow-ups itself.
+In a check with 12 made-up follow-ups, `gemini-3.5-flash-lite` read 11 as intended, mostly in 1 to 4
+seconds. For "the week before that" it chose the wrong week, which led to the next rule.
+
+**A time that cannot be shown (2026-12-31).** Some times are not a period the app can answer for: two
+weeks ago, the last 7 days, a weekday, a date, next month. The answer is then the help text, also when
+Gemini picked a period (`onlyForItsTime` in `intent.ts`). No figures are better than figures for
+another time.
+
+**Reading benchmark (2026-12-31).** `tests/benchmark` holds 70 phrases in Khmer, English and both, and
+20 pictures of 10 made-up slips, each clean and as a photo. `npm run benchmark` scores the app's own
+reader and costs nothing. `npm run benchmark:gemini` uses the key and keeps the answers, so a second
+run asks only what is missing. A wrong amount counts as worse than an empty one, because an empty one
+is noticed. The report never fails a build.
+
+| Reader                           | Amount right    | Amount wrong | Nothing to correct |
+| -------------------------------- | --------------- | ------------ | ------------------ |
+| Own reader, phrases              | 99% (69 of 70)  | 0%           | 84%                |
+| Own reader, slips                | 90% (18 of 20)  | 0%           | 80%                |
+| `gemini-3.5-flash-lite`, phrases | 100% (69 of 69) | 0%           | 91%                |
+| `gemini-3.5-flash-lite`, slips   | 100% (20 of 20) | 0%           | 95%                |
+
+Gemini gave no answer to one phrase, which is not counted. These scores flatter the app's own reader:
+its weak spots were found and fixed with the same set, and every sample is made up. They show whether a
+change makes reading better or worse, not how accurate it is for real users.
+
 **Limits of the free tier.** Google may use what is sent to improve its products, and people may
 read it. Its terms forbid personal data on the unpaid service and forbid use in apps likely to be
 used by people under 18. So the free key is for demonstrations and tests with made-up data, and
 Gemini stays off on the public site. Real users would need the paid tier and a review of the age
 rule.
 
-**Still to decide:** how intent picking and reading are evaluated, especially in Khmer.
+**Still to do:** measure real slips and real voices, especially in Khmer, and measure the choice of
+the assistant's tool with a larger fixed set of questions.
 
 ## ADR-005: Offline queue
 
@@ -285,7 +318,8 @@ for every entry. There is no budget for a paid reading service.
    day of capture stays.
 
 **Consequences.** There is no running cost. Free reading will leave some amounts for the user, and
-its accuracy has so far been measured only on made-up slips, not on real ones. Browser speech in
+its accuracy has so far been measured only on made-up slips, not on real ones ([ADR-004](#adr-004-ai-model-integration), "Reading benchmark"). The device's reader takes a slip for income only when
+it clearly says that money came in; that wording has not been tried on real bank slips. Browser speech in
 Khmer depends on the phone. Items that are never confirmed stay under To check.
 
 ## ADR-017: One screen to add and check
@@ -302,3 +336,26 @@ section 7.
 
 **Consequences.** Typing from Home on a computer takes one more click than before. The installed
 "Add expense" shortcut still opens the keypad directly.
+
+## ADR-018: Daily briefing in prepared sentences
+
+**Context.** FR-05 asks for a concise daily overview with a relevant insight, and FR-09 for one that can
+be heard. A language model could write it each morning, but it would need the user's figures, could
+state a wrong one, would cost money or need the free tier that forbids personal data, and would fail
+whenever the service is busy.
+
+**Decision (`src/features/dashboard/briefing.ts`).**
+
+1. Fixed rules over the recorded figures find what matters and rank it: a budget that is over or will
+   not last, a bill, no entries for some days, an unusually large entry, a week with much higher or
+   lower spending, and a savings goal that is nearly reached. At most three are shown, one of each kind.
+2. Each has three wordings in Khmer and in English in the message files. The app fills in every name
+   and figure.
+3. The sentences were drafted once with Gemini from made-up situations (`scripts/draft-briefing.mjs`)
+   and edited by hand. The running app calls no model for the briefing and sends nothing.
+4. A button reads it aloud with the browser's speech service.
+
+**Consequences.** It costs nothing, works without Gemini and never states a figure the app did not
+calculate. It can only say what a rule exists for; a new kind of insight is a new rule and new
+sentences. The Khmer sentences still have to be checked by a Khmer speaker, and Khmer speech depends on
+the device.

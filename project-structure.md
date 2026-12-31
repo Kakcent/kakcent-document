@@ -33,6 +33,7 @@ kakcent/
 │   └── tests/                    pgTAP: access rules and ledger rules
 ├── tests/
 │   ├── unit/                     Cross-cutting unit tests
+│   ├── benchmark/                How well phrases and slips are read (`npm run benchmark`)
 │   └── e2e/                      Playwright
 ├── public/                       Icons, service worker and offline page
 ├── scripts/                      Setup and job scripts
@@ -92,26 +93,26 @@ Conventions:
 
 ## Features
 
-| Folder          | Capability                                              |
-| --------------- | ------------------------------------------------------- |
-| `accounts`      | Money accounts, balances, reconciliation                |
-| `admin`         | Admin site                                              |
-| `assistant`     | Questions answered from the user's records              |
-| `auth`          | Sign-up, sign-in, passwords, redirects                  |
-| `captures`      | The Add screen, background reading, To check            |
-| `categories`    | Built-in and custom categories                          |
-| `dashboard`     | Home page, allowance, spendable estimate                |
-| `fx`            | Exchange rate for estimates                             |
-| `help`          | The Help page: how figures are worked out               |
-| `imports`       | Bank statements                                         |
-| `insights`      | Health score, heatmap, streaks, small repeated expenses |
-| `landing`       | Public front page                                       |
-| `notifications` | Inbox, preferences, push and email delivery             |
-| `offline`       | Queue for entries made without signal                   |
-| `planning`      | Budgets, goals, bills                                   |
-| `profile`       | Preferences, photo, data export and account deletion    |
-| `reports`       | Month report, week view, statement, CSV                 |
-| `transactions`  | Entries, transfers, slip pictures, reading by Gemini    |
+| Folder          | Capability                                               |
+| --------------- | -------------------------------------------------------- |
+| `accounts`      | Money accounts, balances, reconciliation                 |
+| `admin`         | Admin site                                               |
+| `assistant`     | Questions answered from the user's records               |
+| `auth`          | Sign-up, sign-in, passwords, redirects                   |
+| `captures`      | The Add screen, background reading, To check             |
+| `categories`    | Built-in and custom categories                           |
+| `dashboard`     | Home page, daily briefing, allowance, spendable estimate |
+| `fx`            | Exchange rate for estimates                              |
+| `help`          | The Help page: how figures are worked out                |
+| `imports`       | Bank statements                                          |
+| `insights`      | Health score, heatmap, streaks, small repeated expenses  |
+| `landing`       | Public front page                                        |
+| `notifications` | Inbox, preferences, push and email delivery              |
+| `offline`       | Queue for entries made without signal                    |
+| `planning`      | Budgets, goals, bills                                    |
+| `profile`       | Preferences, photo, data export and account deletion     |
+| `reports`       | Month report, week view, statement, CSV                  |
+| `transactions`  | Entries, transfers, slip pictures, reading by Gemini     |
 
 ## Known debt
 
@@ -120,5 +121,7 @@ Conventions:
   overwrite that edit. Regenerate from the local stack, then remove the hand-written types.
 - `offline` and `transactions` import each other. The queue rules in `queue-core.ts` are
   already independent; only the browser wiring in `queue.ts` imports the action.
-- One browser test, "offline vault encrypts capture", is switched off. It describes an earlier
-  design and needs rewriting.
+- Signed-in browser tests run in CI only when the repository variable `E2E_SUPABASE` is `true`.
+  Until then they have to be run by hand.
+- The reading benchmark holds only made-up slips and phrases. Real, anonymized ones are still needed.
+- The Khmer sentences of the daily briefing have not been checked by a Khmer speaker yet.

@@ -108,7 +108,7 @@ It combines money tracking, automatic bills and notifications, voice and picture
 
 ### FR-05 — Daily Financial Briefing
 
-> **Status:** Partly built. The home page shows balances, today and this month, remaining budget, a budget to watch, the next bill, the daily allowance, spendable cash and how fresh the data is. A briefing notification arrives at the chosen time. Not built: a written or spoken summary, one chosen insight, and savings progress on the home page (it is on the Goals page).
+> **Status:** Mostly built. The home page shows balances, today and this month, remaining budget, the daily allowance, spendable cash and how fresh the data is. A written briefing in Khmer or English says up to three things that matter today, such as a budget, a bill, unusual spending or missing entries, and can be read aloud ([ADR-018](decision-log.md#adr-018-daily-briefing-in-prepared-sentences)). A briefing notification arrives at the chosen time. Not built: savings progress on the home page for every goal; the briefing names one that is nearly reached, the rest is on the Goals page.
 
 Generate a concise daily overview containing:
 
@@ -149,7 +149,7 @@ If financial information is incomplete, the system must display an appropriate w
 
 ### FR-08 — AI Financial Assistant
 
-> **Status:** Built. A question is matched to a fixed list of read questions, and the app calculates every figure. Google Gemini can do the matching; it is off by default ([ADR-004](decision-log.md#adr-004-ai-model-integration)).
+> **Status:** Built. A question is matched to a fixed list of read questions, and the app calculates every figure. A short follow-up such as "and last month?" keeps the subject of the question before. For a time it cannot show, it says what it can answer. Google Gemini can do the matching; it is off by default ([ADR-004](decision-log.md#adr-004-ai-model-integration)).
 
 Users can ask questions such as:
 
@@ -167,7 +167,7 @@ The assistant must disclose missing data and avoid presenting estimates as guara
 
 ### FR-09 — Bilingual Voice Assistant
 
-> **Status:** Partly built. Voice entry (with a Khmer/English switch), spoken questions and answers read aloud use the browser's speech features, in Khmer where the device supports it. When speech fails, the user is told and can type. On the Add screen, a recording can be understood by Google Gemini instead; that is optional and off by default. Not built: spoken briefings and the accuracy benchmark.
+> **Status:** Partly built. Voice entry (with a Khmer/English switch), spoken questions and answers read aloud use the browser's speech features, in Khmer where the device supports it. When speech fails, the user is told and can type. On the Add screen, a recording can be understood by Google Gemini instead; that is optional and off by default. The daily briefing can be read aloud with a button. Not built: an accuracy benchmark for speech. The reading of written phrases is measured ([ADR-004](decision-log.md#adr-004-ai-model-integration)).
 
 - English speech-to-text.
 - Khmer speech-to-text.
@@ -197,7 +197,7 @@ Bank-specific parsers must be tested against real, appropriately anonymized stat
 
 ### FR-11 — Receipt and Payment Slip Processing
 
-> **Status:** Built. A slip can be photographed, uploaded or shared to the installed app. It is kept at once and read on the device in the background; an unclear amount is left empty, and the user confirms the day's items together ([ADR-016](decision-log.md#adr-016-capture-first-check-later)). Accuracy on real slips is not measured yet. The picture is kept privately with the entry ([ADR-012](decision-log.md#adr-012-slip-pictures-in-storage)). Reading with Google Gemini is optional and off by default. The date printed on a slip is not used; the entry gets the time of capture.
+> **Status:** Built. A slip can be photographed, uploaded or shared to the installed app. It is kept at once and read on the device in the background; an unclear amount is left empty, and the user confirms the day's items together ([ADR-016](decision-log.md#adr-016-capture-first-check-later)). Accuracy is measured on made-up slips ([ADR-004](decision-log.md#adr-004-ai-model-integration)), not yet on real ones. The picture is kept privately with the entry ([ADR-012](decision-log.md#adr-012-slip-pictures-in-storage)). Reading with Google Gemini is optional and off by default. The entry gets the date printed on the slip when it is at most 31 days back, otherwise the day of capture. A slip that clearly says money was received becomes income.
 
 - Upload receipt images and supported payment slips.
 - Extract merchant, date, amount, currency, and reference where available.
