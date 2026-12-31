@@ -89,13 +89,16 @@ On a phone, pages that are not in the bottom bar are under **More**.
 - **This week**, day by day, compared with the same days of last week.
 - **Insights:** a health score, a year of spending as a heatmap, logging streaks and small
   repeated expenses.
-- **Daily briefing** at the time you choose, and an **evening reminder** when something waits to be checked.
+- **Daily briefing** on Home: up to three sentences about what matters today, such as a budget that
+  will not last or a bill that is due. Tap the speaker to hear it. A notice comes at the time you
+  choose, and an **evening reminder** when something waits to be checked.
 
 ![The assistant, statement import and settings on a phone](images/assistant.png)
 
 - **Assistant.** Ask "How much did I spend this week?", "How much on food in November?" or
   "What did I spend at Brown Coffee last month?" in Khmer or English. The app
-  calculates every figure from your own records.
+  calculates every figure from your own records. Go on with a short question: "And last month?",
+  "What about transport?" or "ចុះខែមុនវិញ?".
 
 ### Khmer, English, light and dark
 
